@@ -1,0 +1,228 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme inline {
+  --color-paper: var(--color-bg-canvas);
+  --color-linen: var(--color-surface-warm);
+  --color-forest: var(--color-surface-deep);
+
+  --color-ink: var(--color-text-primary);
+  --color-stone: var(--color-text-secondary);
+  --color-rule: var(--color-border-subtle);
+
+  --color-olive: var(--color-olive);
+  --color-clay: var(--color-clay);
+
+  --font-sans: var(--font-ibm-plex-sans-thai-looped), "Sarabun", sans-serif;
+  --font-serif: var(--font-newsreader), var(--font-noto-serif-thai), Georgia, serif;
+  --font-latin-serif: var(--font-newsreader), Georgia, serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg-canvas);
+    color: var(--color-text-primary);
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    position: relative;
+    background-color: var(--color-bg-canvas);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-size: var(--font-size-base);
+    font-weight: 400;
+    line-height: var(--line-height-body);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Subtle tactile cotton-paper grain overlay (barely perceptible luxury texture) */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.026;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Headings inherit text color so utility classes like text-white ALWAYS win */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    line-height: var(--line-height-heading);
+    font-weight: 400;
+    letter-spacing: -0.005em;
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--font-size-h1);
+  }
+
+  h2 {
+    font-size: var(--font-size-h2);
+  }
+
+  h3 {
+    font-size: var(--font-size-h3);
+  }
+}
+
+/* Editorial Hairline Meta Label */
+.editorial-meta {
+  font-size: var(--font-size-meta);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--color-text-secondary);
+}
+
+/* Editorial Underlined Text Link — Sweeping Hairline Craft */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  transition: color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0.65rem;
+  left: 0;
+  height: 1px;
+  background-color: var(--color-border-strong);
+  transform: scaleX(1);
+  transform-origin: right center;
+  transition:
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover {
+  color: var(--color-olive);
+}
+
+.editorial-link:hover::after {
+  background-color: var(--color-olive);
+  transform: scaleX(0.42);
+  transform-origin: left center;
+}
+
+/* Tactile physical press feedback for buttons & controls */
+.tactile-press {
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    opacity 220ms ease;
+}
+
+.tactile-press:active {
+  transform: scale(0.985);
+}
+
+/* Luxury Upward Curtain-Fill Button */
+.btn-curtain {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-curtain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--curtain-fill, #191816);
+  transform: translateY(101%);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-curtain:hover::before,
+.btn-curtain:focus-visible::before {
+  transform: translateY(0%);
+}
+
+.btn-curtain:active {
+  transform: scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-link::after,
+  .tactile-press,
+  .btn-curtain,
+  .btn-curtain::before {
+    transition: none;
+  }
+
+  .tactile-press:active,
+  .btn-curtain:active {
+    transform: none;
+  }
+}
+
+/* Accessible high-contrast focus ring */
+:focus-visible {
+  outline: 2px solid var(--color-olive);
+  outline-offset: 3px;
+  border-radius: 0px;
+}
+
+/* Luminous natural botanical film grading (per sensory-olfactory-storytelling) */
+.editorial-film {
+  filter: brightness(1.01) contrast(1.04) saturate(1.03);
+}
+
+/* Hide scrollbar on horizontal mobile tab rails while keeping swipe/scroll accessible */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Skip to main content link */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--color-surface-deep);
+  color: #ffffff;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}

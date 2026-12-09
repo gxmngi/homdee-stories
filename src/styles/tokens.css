@@ -1,0 +1,65 @@
+/*
+ * Homdee Stories — Crisp Warm Gallery Paper Design System
+ * Master Editorial Rail: 1220px | High-Contrast All-Ages Thai Readability
+ */
+
+:root {
+  /* Refined Crisp Gallery Paper Palette */
+  --color-top-bar: #1c241e; /* Deep Botanical Ink (Top Anchor & Footer) */
+  --color-top-bar-ink: #f5f2eb;
+
+  --color-bg-canvas: #fcfbf8; /* Crisp Warm Ivory */
+  --color-surface-primary: #fcfbf8;
+  --color-surface-warm: #f2efe9; /* Soft Warm Linen */
+  --color-surface-deep: #1c241e;
+  --color-text-on-deep: #eae5dc;
+
+  --color-text-primary: #191816; /* Pure Editorial Charcoal */
+  --color-text-secondary: #5e5951; /* Muted Warm Stone */
+  --color-text-muted: #6b655c;
+
+  --color-olive: #465645; /* Subtle Muted Olive Accent */
+  --color-olive-hover: #364435;
+  --color-olive-soft: #ebeef0;
+
+  --color-clay: #9a6b4c;
+  --color-clay-text: #7e5438;
+
+  --color-border-subtle: #e5e0d6; /* 1px Crisp Warm Rule */
+  --color-border-strong: #191816;
+
+  /* Global Font Scale System (scaled uniformly via html root font-size) */
+  --font-scale: 1;
+  --font-size-base: 1.125rem; /* 18px all-ages crisp print base (per global-universal-uxui) */
+  --font-size-meta: 0.875rem; /* 14px comfortable metadata */
+  --font-size-sm: 1rem; /* 16px secondary UI & captions */
+  --font-size-lg: 1.25rem;
+  --font-size-h1: 2.25rem;
+  --font-size-h2: 1.75rem;
+  --font-size-h3: 1.3125rem;
+
+  /* Thai Editorial Rhythm (extra headroom for Thai upper vowels & tone marks) */
+  --line-height-body: 1.85;
+  --line-height-heading: 1.38;
+  --measure-prose: 65ch;
+
+  /* Single Master Grid Rail */
+  --container-max: 1260px;
+  --radius-none: 0px;
+  --touch-target-min: 3rem;
+}
+
+html[data-font-scale="normal"] {
+  --font-scale: 1;
+  font-size: 100%;
+}
+
+html[data-font-scale="large"] {
+  --font-scale: 1.125;
+  font-size: 112.5%;
+}
+
+html[data-font-scale="xlarge"] {
+  --font-scale: 1.25;
+  font-size: 125%;
+}
