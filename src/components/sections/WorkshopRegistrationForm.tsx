@@ -3,7 +3,6 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
-import { LineOaLink } from "@/components/ui/LineOaLink";
 import { readStoredAttribution } from "@/lib/attribution";
 
 export interface WorkshopSession {
@@ -99,23 +98,19 @@ export function WorkshopRegistrationForm({ sessions }: WorkshopRegistrationFormP
         <h3 className="font-serif text-2xl font-normal">
           ขอบคุณที่ลงทะเบียนร่วมกิจกรรม Discover Your Scent
         </h3>
-        <p className="text-[var(--font-size-sm)] text-[var(--color-text-secondary)]">
+        <p className="text-[length:var(--font-size-sm)] text-[var(--color-text-secondary)]">
           รหัสอ้างอิงของคุณคือ{" "}
           <strong className="font-mono text-[var(--color-text-primary)]">{submittedRef}</strong>{" "}
           (รอบ {sessionId}) ทีมหอมดีจะติดต่อกลับเพื่อยืนยันที่นั่งและส่งแผนที่ให้ภายใน 24 ชั่วโมงครับ
         </p>
         <div className="flex flex-wrap items-center gap-6 pt-2">
-          <LineOaLink
-            fallbackContentId={sessionId}
-            prefillMessage={`สวัสดีครับ/ค่ะ ลงทะเบียน Workshop รอบ ${sessionId} แล้ว รหัสอ้างอิง ${submittedRef}`}
-            className="editorial-link text-[var(--font-size-sm)] font-medium"
-          >
-            แจ้งยืนยันหรือสอบถามเพิ่มเติมทาง LINE OA →
-          </LineOaLink>
+          <Link href="/contact" className="editorial-link text-[length:var(--font-size-sm)] font-medium">
+            เขียนถึงทีมหอมดี
+          </Link>
           <button
             type="button"
             onClick={() => setSubmittedRef(null)}
-            className="editorial-link text-[var(--font-size-sm)] text-[var(--color-text-secondary)]"
+            className="editorial-link text-[length:var(--font-size-sm)] text-[var(--color-text-secondary)]"
           >
             ลงทะเบียนเพิ่มอีกรายการ
           </button>
@@ -133,7 +128,7 @@ export function WorkshopRegistrationForm({ sessions }: WorkshopRegistrationFormP
       <div className="space-y-2 border-b border-[var(--color-border-subtle)] pb-5">
         <p className="editorial-meta">Reservation Form · ลงทะเบียนเข้าร่วมกิจกรรม</p>
         <h2 className="font-serif text-2xl font-normal">แสดงความสนใจและสำรองที่นั่ง</h2>
-        <p className="text-[var(--font-size-sm)] text-[var(--color-text-secondary)]">
+        <p className="text-[length:var(--font-size-sm)] text-[var(--color-text-secondary)]">
           กรอกข้อมูลเบื้องต้นเพื่อให้ทีมงานยืนยันที่นั่ง (ยังไม่เรียกเก็บเงินในขั้นตอนนี้)
         </p>
       </div>
@@ -227,7 +222,7 @@ export function WorkshopRegistrationForm({ sessions }: WorkshopRegistrationFormP
             onChange={(e) => setPhotoOptOut(e.target.checked)}
             className="mt-1 h-5 w-5 shrink-0 accent-[var(--color-olive)]"
           />
-          <span className="text-[var(--font-size-sm)] text-[var(--color-text-primary)]">
+          <span className="text-[length:var(--font-size-sm)] text-[var(--color-text-primary)]">
             ไม่ประสงค์ปรากฏตัวในภาพถ่ายบรรยากาศกิจกรรม
           </span>
         </label>
@@ -246,7 +241,7 @@ export function WorkshopRegistrationForm({ sessions }: WorkshopRegistrationFormP
               onChange={(e) => setConsentRequired(e.target.checked)}
               className="mt-1 h-5 w-5 shrink-0 accent-[var(--color-olive)]"
             />
-            <span className="text-[var(--font-size-sm)] text-[var(--color-text-primary)]">
+            <span className="text-[length:var(--font-size-sm)] text-[var(--color-text-primary)]">
               <strong>[จำเป็น]</strong> ข้าพเจ้ายอมรับ{" "}
               <Link
                 href="/privacy"
@@ -265,7 +260,7 @@ export function WorkshopRegistrationForm({ sessions }: WorkshopRegistrationFormP
               onChange={(e) => setConsentMarketing(e.target.checked)}
               className="mt-1 h-5 w-5 shrink-0 accent-[var(--color-olive)]"
             />
-            <span className="text-[var(--font-size-sm)] text-[var(--color-text-secondary)]">
+            <span className="text-[length:var(--font-size-sm)] text-[var(--color-text-secondary)]">
               <strong className="text-[var(--color-text-primary)]">[ไม่บังคับ]</strong>{" "}
               ยินยอมรับข่าวสารบทความและตารางกิจกรรมในอนาคต (สามารถยกเลิกได้ทุกเมื่อ)
             </span>
@@ -276,7 +271,7 @@ export function WorkshopRegistrationForm({ sessions }: WorkshopRegistrationFormP
       {errorMessage && (
         <p
           role="alert"
-          className="border-l-2 border-[var(--color-clay)] bg-[var(--color-surface-warm)] px-4 py-3 text-[var(--font-size-sm)] text-[var(--color-clay-text)]"
+          className="border-l-2 border-[var(--color-clay)] bg-[var(--color-surface-warm)] px-4 py-3 text-[length:var(--font-size-sm)] text-[var(--color-clay-text)]"
         >
           {errorMessage}
         </p>

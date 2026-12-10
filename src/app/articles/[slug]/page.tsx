@@ -2,13 +2,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { EditorialImage } from "@/components/ui/EditorialImage";
-import { LineOaLink } from "@/components/ui/LineOaLink";
 import { ReadingProgressBar } from "@/components/motion/ReadingProgressBar";
 import { mdxComponents } from "@/components/mdx/MdxComponents";
 import { getArticleCover } from "@/lib/media";
 import { formatThaiEditorialDate, formatThaiShortDate } from "@/lib/format-date";
 import { getAllArticles, getArticleBySlug, getRelatedArticles, PILLAR_LABELS } from "@/lib/mdx";
-import { buildArticleJsonLd, buildPageMetadata, SITE_CONFIG } from "@/lib/seo";
+import { BRAND_BYLINE, buildArticleJsonLd, buildBreadcrumbJsonLd, buildPageMetadata, SITE_CONFIG } from "@/lib/seo";
 
 interface ArticleDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -50,14 +49,21 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
   const coverPhoto = getArticleCover(article.slug);
   const relatedArticles = getRelatedArticles(article.slug, article.pillar, 3);
 
+  const articleUrl = new URL(`/articles/${article.slug}`, SITE_CONFIG.url).toString();
   const articleJsonLd = buildArticleJsonLd({
     title: article.title,
     description: article.excerpt,
-    url: new URL(`/articles/${article.slug}`, SITE_CONFIG.url).toString(),
+    url: articleUrl,
     datePublished: article.publishedAt,
     dateModified: article.updatedAt,
-    author: article.author,
+    author: BRAND_BYLINE,
+    image: new URL(coverPhoto.src, SITE_CONFIG.url).toString(),
   });
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "หน้าแรก", path: "/" },
+    { name: "คลังเรื่องเล่า", path: "/articles" },
+    { name: article.title, path: `/articles/${article.slug}` },
+  ]);
 
   return (
     <article className="bg-[#FCFBF8]">
@@ -65,6 +71,10 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
       <div className="mx-auto max-w-[1260px] px-6 pt-6 pb-20 md:px-12">
@@ -86,27 +96,28 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
         </nav>
 
         {/* TOAST-Inspired Centered Editorial Header */}
-        <header className="mx-auto mt-10 mb-12 max-w-[780px] space-y-4 text-center">
-          <p className="font-serif text-[0.9375rem] font-medium text-[#191816]">หอมดี มีเรื่องเล่า</p>
-
-          <time
-            dateTime={article.publishedAt}
-            className="block font-serif text-[0.9375rem] text-[#6B655C]"
-          >
-            {formatThaiEditorialDate(article.publishedAt)}
-          </time>
-
-          <h1 className="pt-1 font-serif text-[1.9375rem] font-normal leading-[1.36] text-[#191816] text-balance sm:text-[2.375rem]">
-            {article.title}
-          </h1>
-
-          <p className="pt-1">
+        <header className="mx-auto mt-10 mb-12 max-w-[40rem] space-y-4">
+          <p>
             <Link
               href={`/articles?pillar=${article.pillar}`}
-              className="inline-flex min-h-12 items-center text-[0.875rem] tracking-[0.06em] text-[#5E5951] transition-colors hover:text-[#191816]"
+              className="text-[0.9375rem] text-[#5E5951] hover:text-[#191816] hover:underline"
             >
               {PILLAR_LABELS[article.pillar].series}
             </Link>
+          </p>
+
+          <h1 className="font-serif text-[1.9375rem] font-normal leading-[1.42] text-[#191816] sm:text-[2.375rem]">
+            {article.title}
+          </h1>
+
+          <p className="max-w-[40rem] text-[1.0625rem] leading-[1.8] text-[#4A4640]">{article.excerpt}</p>
+
+          <p className="text-[0.9375rem] text-[#6B655C]">
+            {BRAND_BYLINE}
+            <span aria-hidden="true"> · </span>
+            <time dateTime={article.publishedAt}>{formatThaiEditorialDate(article.publishedAt)}</time>
+            <span aria-hidden="true"> · </span>
+            {article.readingTimeLabel}
           </p>
         </header>
 
@@ -127,34 +138,29 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
           {/* Whisper-Quiet Commerce Closing Line & Editorial Credits */}
           <footer className="mx-auto mt-14 max-w-[64ch] space-y-8">
             <p className="leading-[1.85] text-[#2C2A27]">
-              หากอยากทดลองสัมผัสโทนกลิ่นธรรมชาติด้วยตัวเอง สามารถดูตารางกิจกรรม{" "}
-              <Link
-                href="/workshop"
-                className="underline decoration-[#191816]/60 decoration-1 underline-offset-[5px] transition-colors hover:text-[#465645] hover:decoration-[#465645]"
-              >
-                Discover Your Scent
+              ถ้าอยากไล่โทนกลิ่นของตัวเอง ลอง{" "}
+              <Link href="/quiz" className="underline underline-offset-[5px] hover:text-[#465645]">
+                แบบสำรวจกลิ่น
               </Link>{" "}
-              สำรวจโทนกลิ่นประจำตัวผ่าน{" "}
-              <Link
-                href="/quiz"
-                className="underline decoration-[#191816]/60 decoration-1 underline-offset-[5px] transition-colors hover:text-[#465645] hover:decoration-[#465645]"
-              >
-                Scent Passport
+              หรือ{" "}
+              <Link href="/contact" className="underline underline-offset-[5px] hover:text-[#465645]">
+                เขียนถึงทีมหอมดี
               </Link>{" "}
-              หรือสอบถามทีมบรรณาธิการเพิ่มเติมได้ทาง{" "}
-              <LineOaLink
-                fallbackContentId={article.contentId}
-                prefillMessage={`สวัสดีครับ/ค่ะ อ่านบทความ "${article.title}" แล้วมีคำถามอยากสอบถามเพิ่มเติม`}
-                className="underline decoration-[#191816]/60 decoration-1 underline-offset-[5px] transition-colors hover:text-[#465645] hover:decoration-[#465645]"
-              >
-                LINE OA
-              </LineOaLink>
+              เมื่อมีคำถามเกี่ยวกับบทความนี้
             </p>
 
-            {/* Magazine Credits */}
-            <div className="space-y-1.5 border-t border-[#E5E0D6] pt-6 font-serif text-[0.9375rem] text-[#4A4640]">
-              <p>เรื่องโดย {article.author}</p>
-              <p>ภาพถ่ายโดย คลังภาพบรรณาธิการ หอมดี มีเรื่องเล่า</p>
+            <div className="space-y-1.5 border-t border-[#E5E0D6] pt-6 text-[0.9375rem] text-[#4A4640]">
+              <p>เรื่องโดย {BRAND_BYLINE}</p>
+              <p>
+                ภาพ: {coverPhoto.credit}{" "}
+                <a
+                  href={coverPhoto.sourceUrl}
+                  className="underline underline-offset-4 hover:text-[#465645]"
+                  rel="noopener noreferrer"
+                >
+                  แหล่งภาพ
+                </a>
+              </p>
             </div>
 
             {/* Quiet Compliance Note */}
@@ -212,7 +218,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
                     </div>
 
                     <div className="flex items-baseline justify-between gap-3 border-t border-[#DED8CC] pt-3">
-                      <span className="text-[0.875rem] tracking-[0.04em] text-[#5E5951]">
+                      <span className="text-[0.875rem] text-[#5E5951]">
                         {PILLAR_LABELS[related.pillar].series}
                       </span>
                       <time

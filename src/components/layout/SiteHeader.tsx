@@ -5,13 +5,11 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Menu, Search, X } from "lucide-react";
 import { FontScaleToggle } from "@/components/layout/FontScaleToggle";
-import { LineOaLink } from "@/components/ui/LineOaLink";
 
 const NAV_ITEMS = [
   { href: "/articles", label: "คลังเรื่องเล่า" },
-  { href: "/#scent-index", label: "สารบัญกลิ่น" },
+  { href: "/#scent-index", label: "วัตถุดิบ" },
   { href: "/quiz", label: "แบบสำรวจกลิ่น" },
-  { href: "/workshop", label: "Workshop" },
   { href: "/about", label: "เกี่ยวกับเรา" },
 ] as const;
 
@@ -48,13 +46,8 @@ export function SiteHeader() {
       {/* A. Top Anchor Bar (Deep Botanical Ink #1C241E, Master 1260px Rail) */}
       <div className="min-h-[34px] bg-[#1C241E] text-[#F2EFE9] antialiased">
         <div className="mx-auto flex min-h-[34px] max-w-[1260px] items-center justify-between gap-4 px-6 md:px-12">
-          <p className="truncate text-[0.8125rem] font-normal tracking-[0.02em] text-[#F2EFE9]">
-            <span className="sm:hidden">
-              หอมดี มีเรื่องเล่า · ฉบับที่ <span className="font-serif">01</span>
-            </span>
-            <span className="hidden sm:inline">
-              คลังความรู้เรื่องกลิ่นธรรมชาติและชีวิตประจำวัน · ฉบับที่ <span className="font-serif">01</span>
-            </span>
+          <p className="truncate text-[0.875rem] font-normal text-[#F2EFE9]">
+            คลังความรู้เรื่องกลิ่นจากพืช สำหรับทุกวัย
           </p>
 
           <div className="hidden shrink-0 sm:block">
@@ -77,13 +70,8 @@ export function SiteHeader() {
               onClick={() => setMobileMenuOpen(false)}
               className="inline-flex min-h-12 shrink-0 items-center gap-2.5 no-underline"
             >
-              <span className="font-serif text-[1.25rem] font-medium tracking-[0.18em] text-[#191816]">
-                HOMDEE
-              </span>
-              <span aria-hidden="true" className="text-[0.875rem] text-[#B8B1A5]">
-                |
-              </span>
-              <span className="font-serif text-[0.9375rem] font-medium text-[#2C2A27]">หอมดี</span>
+              <span className="font-serif text-[1.35rem] leading-none text-[#191816]">หอมดี</span>
+              <span className="text-[0.8125rem] text-[#5E5951]">มีเรื่องเล่า</span>
             </Link>
 
             <nav
@@ -135,14 +123,12 @@ export function SiteHeader() {
               </button>
             </form>
 
-            <LineOaLink
-              fallbackContentId="HEADER-LINE"
-              prefillMessage="สวัสดีครับ/ค่ะ ติดต่อจากเว็บไซต์หอมดี มีเรื่องเล่า"
-              className="inline-flex min-h-12 shrink-0 items-center gap-2 text-[0.875rem] font-normal text-[#191816] transition-colors duration-200 hover:text-[#465645]"
+            <Link
+              href="/contact"
+              className="inline-flex min-h-12 shrink-0 items-center text-[0.875rem] text-[#191816] hover:text-[#465645] hover:underline"
             >
-              <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#465645]" />
-              <span>คุยทาง LINE</span>
-            </LineOaLink>
+              เขียนถึงเรา
+            </Link>
           </div>
 
           {/* Mobile Controls (Strict >=48px Touch Targets) */}
@@ -216,14 +202,13 @@ export function SiteHeader() {
             </div>
 
             <div className="mt-8 border-t border-[#E5E0D6] pt-5">
-              <LineOaLink
-                fallbackContentId="MOBILE-MENU-LINE"
-                prefillMessage="สวัสดีครับ/ค่ะ ติดต่อจากเมนูมือถือเว็บไซต์หอมดี มีเรื่องเล่า"
-                className="inline-flex min-h-12 items-center gap-2 text-base text-[#191816] underline decoration-1 underline-offset-[6px]"
+              <Link
+                href="/contact"
+                onClick={() => setMobileMenuOpen(false)}
+                className="inline-flex min-h-12 items-center text-base text-[#191816] underline underline-offset-[6px]"
               >
-                <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#465645]" />
-                <span>คุยทาง LINE OA →</span>
-              </LineOaLink>
+                เขียนถึงทีมหอมดี
+              </Link>
             </div>
           </div>
         </div>

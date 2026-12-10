@@ -1,5 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
+import { notFound } from "next/navigation";
+import { WORKSHOP_ENABLED } from "@/lib/features";
 import { Container } from "@/components/ui/Container";
 import { EditorialImage } from "@/components/ui/EditorialImage";
 import { FadeIn } from "@/components/motion/FadeIn";
@@ -30,14 +32,22 @@ function getWorkshopSchedule(): WorkshopScheduleData {
   return JSON.parse(raw) as WorkshopScheduleData;
 }
 
-export const metadata = buildPageMetadata({
-  title: "Workshop · Discover Your Scent",
-  description:
-    "เวิร์กช็อป Discover Your Scent — กลิ่นแบบไหนที่เป็นคุณ? กิจกรรม 120 นาที รับจำกัด 20 คน/รอบ ได้ความรู้และ Scent Passport กลับบ้าน ไม่มีข้อบังคับซื้อสินค้า",
-  path: "/workshop",
-});
+export const metadata = WORKSHOP_ENABLED
+  ? buildPageMetadata({
+      title: "เวิร์กช็อป",
+      description: "หน้าเวิร์กช็อปถูกปิดไว้ชั่วคราว",
+      path: "/workshop",
+    })
+  : {
+      title: "ไม่พบหน้านี้",
+      robots: { index: false, follow: false },
+    };
 
 export default function WorkshopPage() {
+  if (!WORKSHOP_ENABLED) {
+    notFound();
+  }
+
   const data = getWorkshopSchedule();
 
   return (
@@ -52,21 +62,21 @@ export default function WorkshopPage() {
           <p className="text-[var(--color-text-secondary)]">{data.description}</p>
 
           <dl className="divide-y divide-[var(--color-border-subtle)] border-y border-[var(--color-border-subtle)]">
-            <div className="flex justify-between gap-4 py-3 text-[var(--font-size-sm)]">
+            <div className="flex justify-between gap-4 py-3 text-[length:var(--font-size-sm)]">
               <dt className="text-[var(--color-text-secondary)]">ระยะเวลา</dt>
               <dd className="font-medium">{data.durationMinutes} นาที</dd>
             </div>
-            <div className="flex justify-between gap-4 py-3 text-[var(--font-size-sm)]">
+            <div className="flex justify-between gap-4 py-3 text-[length:var(--font-size-sm)]">
               <dt className="text-[var(--color-text-secondary)]">จำนวนรับต่อรอบ</dt>
               <dd className="font-medium">จำกัด {data.capacityPerSession} ท่าน</dd>
             </div>
-            <div className="flex justify-between gap-4 py-3 text-[var(--font-size-sm)]">
+            <div className="flex justify-between gap-4 py-3 text-[length:var(--font-size-sm)]">
               <dt className="text-[var(--color-text-secondary)]">ค่าเข้าร่วมกิจกรรม</dt>
               <dd className="font-medium">{data.feeThb} บาท</dd>
             </div>
           </dl>
 
-          <p className="text-[var(--font-size-sm)] text-[var(--color-text-secondary)]">
+          <p className="text-[length:var(--font-size-sm)] text-[var(--color-text-secondary)]">
             {data.feeNote}
           </p>
         </FadeIn>
@@ -95,7 +105,7 @@ export default function WorkshopPage() {
               <p className="editorial-meta font-mono sm:col-span-3">{step.time}</p>
               <div className="space-y-1.5 sm:col-span-9">
                 <h3 className="font-serif text-xl font-normal">{step.title}</h3>
-                <p className="text-[var(--font-size-sm)] text-[var(--color-text-secondary)]">
+                <p className="text-[length:var(--font-size-sm)] text-[var(--color-text-secondary)]">
                   {step.detail}
                 </p>
               </div>
@@ -115,7 +125,7 @@ export default function WorkshopPage() {
                 <p className="font-medium text-[var(--color-text-primary)]">
                   0{idx + 1} · {item.title}
                 </p>
-                <p className="text-[var(--font-size-sm)] text-[var(--color-text-secondary)]">
+                <p className="text-[length:var(--font-size-sm)] text-[var(--color-text-secondary)]">
                   {item.detail}
                 </p>
               </li>
@@ -128,7 +138,7 @@ export default function WorkshopPage() {
             Safety &amp; Choice Standards
           </p>
           <h2 id="safety-heading">มาตรฐานความปลอดภัยและทางเลือก</h2>
-          <ul className="space-y-4 text-[var(--font-size-sm)] text-[var(--color-text-primary)]">
+          <ul className="space-y-4 text-[length:var(--font-size-sm)] text-[var(--color-text-primary)]">
             {data.safetyStandards.map((rule) => (
               <li key={rule} className="border-l border-[var(--color-clay)] pl-4 leading-relaxed">
                 {rule}
@@ -151,10 +161,10 @@ export default function WorkshopPage() {
                 รอบ {session.id} · ว่าง {session.seatsRemaining}/{session.seatsTotal} ที่
               </p>
               <h3 className="font-serif text-xl font-normal">{session.dateLabel}</h3>
-              <p className="text-[var(--font-size-sm)] text-[var(--color-text-secondary)]">
+              <p className="text-[length:var(--font-size-sm)] text-[var(--color-text-secondary)]">
                 {session.time}
               </p>
-              <p className="text-[var(--font-size-sm)] text-[var(--color-text-muted)]">
+              <p className="text-[length:var(--font-size-sm)] text-[var(--color-text-muted)]">
                 {session.location}
               </p>
             </div>

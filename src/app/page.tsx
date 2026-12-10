@@ -1,29 +1,15 @@
-import { HomeStudioIntro } from "@/components/motion/HomeStudioIntro";
-import { ToastMagazineHome } from "@/components/sections/ToastMagazineHome";
-import { BotanicalScentIndexSection } from "@/components/sections/BotanicalScentIndexSection";
-import { InteractiveOlfactoryPyramidSection } from "@/components/sections/InteractiveOlfactoryPyramidSection";
-import { ScentMemoryCommunitySection } from "@/components/sections/ScentMemoryCommunitySection";
-import { EditorialFeaturePairSection } from "@/components/sections/EditorialFeaturePairSection";
+import { HomeEditorial } from "@/components/home/HomeEditorial";
 import { getAllArticles } from "@/lib/mdx";
 import { buildPageMetadata, SITE_CONFIG } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "หน้าแรก",
+  title: "หอมดี มีเรื่องเล่า — คลังความรู้เรื่องกลิ่นจากพืช",
   description: SITE_CONFIG.tagline,
   path: "/",
+  absolute: true,
 });
 
 export default function HomePage() {
   const articles = getAllArticles();
-
-  return (
-    <>
-      <HomeStudioIntro />
-      <ToastMagazineHome articles={articles} />
-      <BotanicalScentIndexSection />
-      <InteractiveOlfactoryPyramidSection />
-      <ScentMemoryCommunitySection />
-      <EditorialFeaturePairSection />
-    </>
-  );
+  return <HomeEditorial articles={articles} />;
 }

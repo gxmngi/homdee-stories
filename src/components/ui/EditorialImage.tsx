@@ -42,7 +42,8 @@ export function EditorialImage({
           fill
           priority={priority}
           sizes={sizes}
-          className="editorial-film object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025]"
+          className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
+          style={{ objectPosition: photo.objectPosition ?? "center" }}
         />
       </div>
       {showCaption && (
