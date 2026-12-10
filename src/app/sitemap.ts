@@ -18,15 +18,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_CONFIG.url}/quiz`,
-      lastModified: new Date("2026-12-03"),
-      changeFrequency: "monthly",
-      priority: 0.85,
+      lastModified: new Date("2026-12-10"),
     },
     {
-      url: `${SITE_CONFIG.url}/workshop`,
-      lastModified: new Date("2026-12-03"),
-      changeFrequency: "weekly",
-      priority: 0.85,
+      url: `${SITE_CONFIG.url}/contact`,
+      lastModified: new Date("2026-12-10"),
     },
     {
       url: `${SITE_CONFIG.url}/about`,

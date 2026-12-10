@@ -40,7 +40,7 @@
 
   /* Thai Editorial Rhythm (extra headroom for Thai upper vowels & tone marks) */
   --line-height-body: 1.85;
-  --line-height-heading: 1.38;
+  --line-height-heading: 1.42;
   --measure-prose: 65ch;
 
   /* Single Master Grid Rail */

@@ -58,7 +58,7 @@ function readArticleFile(pillar: ArticlePillar, fileName: string): ArticleDocume
     excerpt: frontmatter.excerpt ?? "",
     publishedAt: frontmatter.publishedAt ?? "",
     updatedAt: frontmatter.updatedAt,
-    author: frontmatter.author ?? "ทีมบรรณาธิการ หอมดี มีเรื่องเล่า",
+    author: frontmatter.author ?? "ทีมหอมดี",
     tags: Array.isArray(frontmatter.tags) ? frontmatter.tags : [],
     contentId: frontmatter.contentId ?? `ART-${slug.toUpperCase()}`,
     safetyNote:
