@@ -1,46 +1,40 @@
-# หอมดี มีเรื่องเล่า
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-เว็บความรู้เรื่องกลิ่นจากพืช วิธีอยู่กับกลิ่นในบ้าน และข้อควรระวังสำหรับทุกวัย สร้างด้วย Next.js, React, Tailwind และ MDX
+## Getting Started
 
-หน้าสาธารณะไม่แสดงขวด โลโก้สินค้า หรือราคา
-
-## รันในเครื่อง
+First, run the development server:
 
 ```bash
-npm install
-cp .env.example .env.local
 npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
 ```
 
-เปิด http://localhost:3000
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-```bash
-npm run lint
-npm run build
-```
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-## ตัวแปรแวดล้อม
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-คัดลอกจาก `.env.example`
+## Learn More
 
-| ตัวแปร | ใช้ทำอะไร |
-| --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | โดเมนใน canonical, sitemap และ JSON-LD |
-| `CONTACT_TO_EMAIL` | กล่องที่รับแบบฟอร์มติดต่อ อ่านฝั่งเซิร์ฟเวอร์เท่านั้น |
-| `CONTACT_FROM_EMAIL` | ผู้ส่งที่ Resend ยอมรับ |
-| `RESEND_API_KEY` | คีย์ Resend สำหรับ `POST /api/contact` |
-| `WORKSHOP_ENABLED` | ปล่อยว่างหรือ `false` หน้าเวิร์กช็อปจะ 404 |
+To learn more about Next.js, take a look at the following resources:
 
-ถ้าคีย์หรือผู้รับยังไม่ตั้ง แบบฟอร์มจะไม่ขึ้นว่าส่งสำเร็จ
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-## เนื้อหา
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-บทความอยู่ที่ `content/articles/<หมวด>/<slug>.mdx`
+## Deploy on Vercel
 
-ภาพและเครดิตอยู่ที่ `public/images/editorial/` กับ `docs/IMAGE_CREDITS.md`
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-ฮีโร่วิดีโอสลับได้ที่ `src/lib/hero.ts` อ่าน `docs/HERO.md`
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
-เวิร์กช็อปถูกพักไว้ อ่าน `docs/WORKSHOP_PAUSED.md`
+## Brand accounts
 
-ช่องทางที่โชว์คือ TikTok `@homdee.story` และ Facebook ของแบรนด์ ยังไม่แสดง Instagram หรือ LINE
+The footer TikTok ([@homdee.story](https://www.tiktok.com/@homdee.story)) and Facebook links were verified as the brand's real accounts on 2026-12-10.

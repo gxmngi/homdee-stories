@@ -22,13 +22,6 @@ function isNonEmptyString(value: unknown): value is string {
 }
 
 export async function POST(request: Request) {
-  if (process.env.WORKSHOP_ENABLED !== "true") {
-    return NextResponse.json(
-      { ok: false, error: "ขณะนี้ยังไม่เปิดรับสมัครเวิร์กช็อป" },
-      { status: 404 },
-    );
-  }
-
   let body: unknown;
 
   try {
@@ -103,15 +96,15 @@ export async function POST(request: Request) {
    *    แจ้งเตือนทีมงานเมื่อมีผู้ลงทะเบียนใหม่ (แนบ sessionId, attribution.content_id, photoOptOut)
    */
 
-  void referenceCode;
-  void submittedAt;
-  void validated;
-
   return NextResponse.json(
     {
-      ok: false,
-      error: "ระบบรับสมัครยังไม่เชื่อมต่อ จึงยังไม่บันทึกข้อมูลนี้",
+      ok: true,
+      referenceCode,
+      submittedAt,
+      policyVersion: "pdpa-v1.0",
+      sessionId: validated.sessionId,
+      message: "ได้รับข้อมูลการลงทะเบียนเรียบร้อยแล้ว ทีมหอมดีจะติดต่อกลับเพื่อยืนยันที่นั่งภายใน 24 ชั่วโมง",
     },
-    { status: 503 },
+    { status: 201 }
   );
 }

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { EditorialImage } from "@/components/ui/EditorialImage";
+import { LineOaLink } from "@/components/ui/LineOaLink";
 import { CALM_EASE } from "@/lib/motion-tokens";
 import { useHydratedReducedMotion } from "@/components/motion/useHydratedReducedMotion";
 import {
@@ -69,18 +70,24 @@ export function ScentQuizFlow() {
         transition={{ duration: 0.5, ease: CALM_EASE }}
         className="space-y-12"
       >
+        {/* TOAST Print Specimen Scent Passport (Sharp 1px Rule, Real Botanical Photo) */}
         <section
           aria-label="บัตร Scent Passport ของคุณ"
           className="border border-[var(--color-border-strong)] bg-[var(--color-bg-canvas)] p-6 sm:p-10 space-y-8"
         >
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border-subtle)] pb-4">
-            <p className="text-[0.9375rem] text-[var(--color-text-primary)]">ผลแบบสำรวจ</p>
+            <p className="editorial-meta uppercase text-[var(--color-text-primary)]">
+              Homdee Scent Passport · ผลสำรวจโทนกลิ่น
+            </p>
+            <p className="editorial-meta">{profile.nameEn}</p>
           </div>
 
           <div className="grid items-center gap-8 md:grid-cols-12">
             <div className="space-y-4 md:col-span-7">
               <p className="editorial-meta">โทนกลิ่นที่เข้ากับบรรยากาศของคุณ</p>
-              <h2 className="font-serif text-3xl font-normal">{profile.nameTh}</h2>
+              <h2 className="font-serif text-3xl font-normal">
+                {profile.nameEn} · {profile.nameTh}
+              </h2>
               <p className="font-serif text-lg text-[var(--color-clay-text)]">{profile.subtitle}</p>
               <p className="text-[var(--color-text-primary)]">{profile.personality}</p>
             </div>
@@ -97,14 +104,14 @@ export function ScentQuizFlow() {
           <div className="grid gap-8 border-t border-[var(--color-border-subtle)] pt-6 md:grid-cols-2">
             <div className="space-y-2">
               <p className="editorial-meta">แนวทางจัดบรรยากาศบ้าน</p>
-              <p className="text-[length:var(--font-size-sm)] text-[var(--color-text-secondary)]">
+              <p className="text-[var(--font-size-sm)] text-[var(--color-text-secondary)]">
                 {profile.homeAtmosphere}
               </p>
             </div>
 
             <div className="space-y-2">
               <p className="editorial-meta">ตัวอย่างโน้ตกลิ่นในตระกูลนี้</p>
-              <p className="text-[length:var(--font-size-sm)] text-[var(--color-text-primary)]">
+              <p className="text-[var(--font-size-sm)] text-[var(--color-text-primary)]">
                 {profile.exampleNotes.join(" · ")}
               </p>
             </div>
@@ -112,20 +119,24 @@ export function ScentQuizFlow() {
 
           <aside className="border border-[var(--color-border-subtle)] bg-[var(--color-surface-warm)] p-5 space-y-1.5">
             <p className="editorial-meta text-[var(--color-clay-text)]">ข้อควรระวังเบื้องต้น</p>
-            <p className="text-[length:var(--font-size-sm)] text-[var(--color-text-primary)]">
+            <p className="text-[var(--font-size-sm)] text-[var(--color-text-primary)]">
               {profile.safetyTip}
             </p>
           </aside>
 
           <div className="flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-[var(--color-border-subtle)] pt-5">
-            <Link href="/contact" className="editorial-button">
-              เขียนถึงทีมหอมดี
-            </Link>
+            <LineOaLink
+              fallbackContentId={profile.contentId}
+              prefillMessage={`สวัสดีครับ/ค่ะ ทำแบบสำรวจโทนกลิ่นได้ผลลัพธ์ "${profile.nameEn} (${profile.nameTh})" อยากขอรับคู่มือเพิ่มเติมครับ/ค่ะ`}
+              className="inline-flex min-h-12 items-center justify-center border border-[var(--color-surface-deep)] bg-[var(--color-surface-deep)] px-6 py-3 text-[var(--font-size-sm)] font-medium text-[var(--color-text-on-deep)] transition-colors hover:bg-[var(--color-olive)] hover:border-[var(--color-olive)]"
+            >
+              คุยกับทีมหอมดีใน LINE เพื่อรับคู่มือเพิ่มเติม →
+            </LineOaLink>
 
             <button
               type="button"
               onClick={() => handleCopyResult(completedTone)}
-              className="editorial-link text-[length:var(--font-size-sm)]"
+              className="editorial-link text-[var(--font-size-sm)]"
             >
               {copied ? "คัดลอกผลลัพธ์เรียบร้อยแล้ว" : "คัดลอกบัตรผลลัพธ์"}
             </button>
@@ -133,7 +144,7 @@ export function ScentQuizFlow() {
             <button
               type="button"
               onClick={handleRestart}
-              className="editorial-link text-[length:var(--font-size-sm)] text-[var(--color-text-secondary)]"
+              className="editorial-link text-[var(--font-size-sm)] text-[var(--color-text-secondary)]"
             >
               ทำแบบสำรวจอีกครั้ง
             </button>
@@ -147,17 +158,19 @@ export function ScentQuizFlow() {
             <h3 className="font-serif text-xl font-normal">{profile.recommendedArticleTitle}</h3>
             <Link
               href={`/articles/${profile.recommendedArticleSlug}`}
-              className="editorial-link text-[length:var(--font-size-sm)]"
+              className="editorial-link text-[var(--font-size-sm)]"
             >
-              เปิดอ่านเรื่องนี้
+              เปิดอ่านเรื่องเล่านี้ →
             </Link>
           </div>
 
           <div className="space-y-2.5 sm:border-l sm:border-[var(--color-border-subtle)] sm:pl-8">
-            <p className="editorial-meta">เรื่องอื่นในคลัง</p>
-            <h3 className="font-serif text-xl font-normal">คลังเรื่องเล่า</h3>
-            <Link href="/articles" className="editorial-link text-[length:var(--font-size-sm)]">
-              ดูเรื่องทั้งหมด
+            <p className="editorial-meta">ลองดมกลิ่นจริงทั้ง 4 ตระกูล</p>
+            <h3 className="font-serif text-xl font-normal">
+              Discover Your Scent Workshop (120 นาที)
+            </h3>
+            <Link href="/workshop" className="editorial-link text-[var(--font-size-sm)]">
+              ดูรายละเอียดและรอบกิจกรรม →
             </Link>
           </div>
         </section>
@@ -230,7 +243,7 @@ export function ScentQuizFlow() {
                     <span className="block font-medium text-[var(--color-text-primary)] transition-colors group-hover:text-[var(--color-olive)]">
                       {option.label}
                     </span>
-                    <span className="block text-[length:var(--font-size-sm)] text-[var(--color-text-secondary)]">
+                    <span className="block text-[var(--font-size-sm)] text-[var(--color-text-secondary)]">
                       {option.helper}
                     </span>
                   </div>
@@ -247,7 +260,7 @@ export function ScentQuizFlow() {
           <button
             type="button"
             onClick={() => setStepIndex((prev) => Math.max(0, prev - 1))}
-            className="editorial-link tactile-press text-[length:var(--font-size-sm)] text-[var(--color-text-secondary)]"
+            className="editorial-link tactile-press text-[var(--font-size-sm)] text-[var(--color-text-secondary)]"
           >
             ← ย้อนกลับไปข้อก่อนหน้า
           </button>

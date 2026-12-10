@@ -1,8 +1,8 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "@/styles/globals.css";
 import { fontVariablesClass } from "@/lib/fonts";
-import { SITE_CONFIG, buildOrganizationJsonLd, buildWebsiteJsonLd } from "@/lib/seo";
+import { SITE_CONFIG, buildWebsiteJsonLd } from "@/lib/seo";
 import { Providers } from "@/components/layout/Providers";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -11,26 +11,21 @@ import { MobileQuietDock } from "@/components/layout/MobileQuietDock";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: SITE_CONFIG.name,
-    template: `%s | ${SITE_CONFIG.name}`,
+    default: `${SITE_CONFIG.name} (${SITE_CONFIG.nameEn})`,
+    template: `%s | ${SITE_CONFIG.name} (${SITE_CONFIG.nameEn})`,
   },
   description: SITE_CONFIG.tagline,
   openGraph: {
     type: "website",
     locale: SITE_CONFIG.locale,
-    siteName: SITE_CONFIG.name,
-    title: SITE_CONFIG.name,
+    siteName: `${SITE_CONFIG.name} (${SITE_CONFIG.nameEn})`,
+    title: `${SITE_CONFIG.name} (${SITE_CONFIG.nameEn})`,
     description: SITE_CONFIG.tagline,
   },
 };
 
-export const viewport: Viewport = {
-  themeColor: "#1C241E",
-};
-
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   const websiteJsonLd = buildWebsiteJsonLd();
-  const organizationJsonLd = buildOrganizationJsonLd();
 
   return (
     <html
@@ -46,10 +41,6 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
         <Providers>
           <SiteHeader />
