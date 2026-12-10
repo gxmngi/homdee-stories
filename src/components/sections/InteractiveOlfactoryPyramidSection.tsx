@@ -196,7 +196,8 @@ export function InteractiveOlfactoryPyramidSection() {
                     }`}
                   >
                     <span>
-                      <span className="font-serif italic">{layer.index}</span> {layer.titleEn.split(" ")[0]}
+                      <span className="font-serif italic">{layer.index}</span>{" "}
+                      {layer.titleEn.split(" ")[0]}
                     </span>
                     {isActive && (
                       <motion.span

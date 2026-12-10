@@ -53,8 +53,7 @@ export function SiteHeader() {
               หอมดี มีเรื่องเล่า · ฉบับที่ <span className="font-serif">01</span>
             </span>
             <span className="hidden sm:inline">
-              คลังความรู้เรื่องกลิ่นธรรมชาติและชีวิตประจำวัน · ฉบับที่{" "}
-              <span className="font-serif">01</span>
+              คลังความรู้เรื่องกลิ่นธรรมชาติและชีวิตประจำวัน · ฉบับที่ <span className="font-serif">01</span>
             </span>
           </p>
 
@@ -67,9 +66,7 @@ export function SiteHeader() {
       {/* B. Single-Row Main Header (Matte Crisp Warm Ivory #FCFBF8, Master 1260px Rail) */}
       <div
         className={`border-b bg-[#FCFBF8] transition-[border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          isScrolled
-            ? "border-[#D6D0C4] shadow-[0_1px_0_rgba(25,24,22,0.04)]"
-            : "border-[#E5E0D6]"
+          isScrolled ? "border-[#D6D0C4] shadow-[0_1px_0_rgba(25,24,22,0.04)]" : "border-[#E5E0D6]"
         }`}
       >
         <div className="mx-auto flex h-16 max-w-[1260px] items-center justify-between gap-4 px-6 md:px-12">
@@ -113,7 +110,11 @@ export function SiteHeader() {
 
           {/* Right: Minimal Underline Search + Clean LINE Link with Subtle Olive Dot */}
           <div className="hidden shrink-0 items-center gap-5 lg:flex xl:gap-6">
-            <form onSubmit={handleSearchSubmit} role="search" className="relative flex items-center">
+            <form
+              onSubmit={handleSearchSubmit}
+              role="search"
+              className="relative flex items-center"
+            >
               <label htmlFor="header-search" className="sr-only">
                 ค้นหาเรื่องกลิ่น
               </label>
@@ -139,10 +140,7 @@ export function SiteHeader() {
               prefillMessage="สวัสดีครับ/ค่ะ ติดต่อจากเว็บไซต์หอมดี มีเรื่องเล่า"
               className="inline-flex min-h-12 shrink-0 items-center gap-2 text-[0.875rem] font-normal text-[#191816] transition-colors duration-200 hover:text-[#465645]"
             >
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#465645]"
-              />
+              <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#465645]" />
               <span>คุยทาง LINE</span>
             </LineOaLink>
           </div>

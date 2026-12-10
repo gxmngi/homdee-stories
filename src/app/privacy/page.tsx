@@ -41,11 +41,15 @@ export default function PrivacyPage() {
           <p>เราแยกความยินยอมออกเป็น 2 ส่วนอย่างชัดเจนและไม่ติ๊กเลือกล่วงหน้า:</p>
           <ul className="list-disc space-y-2 pl-6 text-[var(--color-text-secondary)]">
             <li>
-              <strong className="text-[var(--color-text-primary)]">เพื่อการประสานงานกิจกรรม (จำเป็น):</strong>{" "}
+              <strong className="text-[var(--color-text-primary)]">
+                เพื่อการประสานงานกิจกรรม (จำเป็น):
+              </strong>{" "}
               ใช้ยืนยันที่นั่ง แจ้งรายละเอียดสถานที่ และจัดเตรียมอุปกรณ์ในรอบ Workshop ที่ท่านสมัครเท่านั้น
             </li>
             <li>
-              <strong className="text-[var(--color-text-primary)]">เพื่อรับข่าวสารบทความและรอบกิจกรรมใหม่ (ไม่บังคับ):</strong>{" "}
+              <strong className="text-[var(--color-text-primary)]">
+                เพื่อรับข่าวสารบทความและรอบกิจกรรมใหม่ (ไม่บังคับ):
+              </strong>{" "}
               ส่งข่าวสารเฉพาะกรณีที่ท่านเลือกติ๊กยินยอมเพิ่มเติมเท่านั้น และยกเลิกได้ทุกเมื่อ
             </li>
           </ul>
@@ -54,8 +58,8 @@ export default function PrivacyPage() {
         <section className="space-y-3">
           <h2>3. การจดจำขนาดตัวอักษรและรหัสอ้างอิงเบื้องต้น</h2>
           <p className="text-[var(--color-text-secondary)]">
-            เว็บไซต์ใช้ <code>localStorage</code> เพื่อจดจำขนาดตัวอักษร (ก / ก+ / ก++) ที่ท่านเลือก
-            และใช้ <code>sessionStorage</code> เพื่อส่งต่อรหัสอ้างอิงบทความหรือแหล่งที่มา (UTM / Content ID)
+            เว็บไซต์ใช้ <code>localStorage</code> เพื่อจดจำขนาดตัวอักษร (ก / ก+ / ก++) ที่ท่านเลือก และใช้{" "}
+            <code>sessionStorage</code> เพื่อส่งต่อรหัสอ้างอิงบทความหรือแหล่งที่มา (UTM / Content ID)
             โดยไม่จัดเก็บข้อมูลระบุตัวตนและไม่ติดตั้งคุกกี้โฆษณาติดตามข้ามเว็บไซต์
           </p>
         </section>
@@ -81,8 +85,8 @@ export default function PrivacyPage() {
         <section className="border border-[var(--color-border-subtle)] bg-[var(--color-surface-warm)] p-6 space-y-3">
           <h2 className="text-xl">6. ช่องทางติดต่อขอใช้สิทธิ / ถอนความยินยอม</h2>
           <p className="text-[var(--font-size-sm)] text-[var(--color-text-secondary)]">
-            หากท่านต้องการสอบถาม แก้ไข ถอนความยินยอม หรือขอลบข้อมูลส่วนบุคคล
-            สามารถแจ้งทีมหอมดี มีเรื่องเล่าได้โดยตรงทาง LINE OA เราจะดำเนินการภายใน 7 วันทำการครับ
+            หากท่านต้องการสอบถาม แก้ไข ถอนความยินยอม หรือขอลบข้อมูลส่วนบุคคล สามารถแจ้งทีมหอมดี
+            มีเรื่องเล่าได้โดยตรงทาง LINE OA เราจะดำเนินการภายใน 7 วันทำการครับ
           </p>
           <LineOaLink
             fallbackContentId="PRIVACY-PDPA"

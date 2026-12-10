@@ -16,6 +16,7 @@ export function ReadingProgressBar() {
   const scaleX = useSpring(scrollYProgress, PROGRESS_SPRING);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- client-only progress bar mount gate
     setMounted(true);
   }, []);
 

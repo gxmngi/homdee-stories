@@ -29,7 +29,9 @@ export function CurtainReveal({ children, className = "", delay = 0 }: CurtainRe
       <motion.div
         initial={{ scale: 1.06, opacity: 0.88 }}
         animate={revealed ? { scale: 1, opacity: 1 } : { scale: 1.06, opacity: 0.88 }}
-        transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.9, delay, ease: CALM_EASE }}
+        transition={
+          prefersReducedMotion ? { duration: 0 } : { duration: 0.9, delay, ease: CALM_EASE }
+        }
         className="h-full w-full"
       >
         {children}
@@ -39,7 +41,9 @@ export function CurtainReveal({ children, className = "", delay = 0 }: CurtainRe
         aria-hidden="true"
         initial={{ scaleY: 1 }}
         animate={revealed ? { scaleY: 0 } : { scaleY: 1 }}
-        transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.82, delay, ease: CALM_EASE }}
+        transition={
+          prefersReducedMotion ? { duration: 0 } : { duration: 0.82, delay, ease: CALM_EASE }
+        }
         style={{ transformOrigin: "top center" }}
         className="pointer-events-none absolute inset-0 z-10 bg-[#F2EFE9]"
       />
@@ -76,7 +80,9 @@ export function MaskedTextReveal({
       <motion.span
         initial={{ y: "18%", opacity: 0.98 }}
         animate={shouldShow ? { y: "0%", opacity: 1 } : { y: "18%", opacity: 0.98 }}
-        transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.72, delay, ease: CALM_EASE }}
+        transition={
+          prefersReducedMotion ? { duration: 0 } : { duration: 0.72, delay, ease: CALM_EASE }
+        }
         className="block"
       >
         {children}
@@ -96,11 +102,7 @@ interface ParallaxFrameProps {
  * Shifts inner photography subtly (-intensity to +intensity px) while scrolling.
  * Disabled after mount under prefers-reduced-motion (SSR-hydration safe).
  */
-export function ParallaxFrame({
-  children,
-  className = "",
-  intensity = 16,
-}: ParallaxFrameProps) {
+export function ParallaxFrame({ children, className = "", intensity = 16 }: ParallaxFrameProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useHydratedReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -140,7 +142,9 @@ export function HairlineRuleDraw({ className = "", delay = 0 }: HairlineRuleDraw
       <motion.div
         initial={{ scaleX: 0 }}
         animate={revealed ? { scaleX: 1 } : { scaleX: 0 }}
-        transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.8, delay, ease: CALM_EASE }}
+        transition={
+          prefersReducedMotion ? { duration: 0 } : { duration: 0.8, delay, ease: CALM_EASE }
+        }
         style={{ transformOrigin: "left center" }}
         className={`h-px w-full bg-[#E5E0D6] ${className}`}
       />

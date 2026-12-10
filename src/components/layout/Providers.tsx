@@ -7,10 +7,7 @@ import { extractAttributionFromSearch, persistAttribution } from "@/lib/attribut
 
 function AttributionCapture() {
   useEffect(() => {
-    const incoming = extractAttributionFromSearch(
-      window.location.search,
-      window.location.pathname
-    );
+    const incoming = extractAttributionFromSearch(window.location.search, window.location.pathname);
     persistAttribution(incoming);
   }, []);
 

@@ -8,7 +8,7 @@ import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import { EDITORIAL_PHOTOS, getArticleCover } from "@/lib/media";
 import { PILLAR_LABELS, type ArticlePillar, type ArticleSummary } from "@/lib/article-types";
 import { formatThaiShortDate } from "@/lib/format-date";
-import { CALM_EASE, DURATION, HERO_EASE, TAB_SPRING } from "@/lib/motion-tokens";
+import { CALM_EASE, HERO_EASE, TAB_SPRING } from "@/lib/motion-tokens";
 import { useHydratedReducedMotion } from "@/components/motion/useHydratedReducedMotion";
 import {
   CurtainReveal,
@@ -86,6 +86,7 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
   const heroParallaxY = useTransform(heroScrollProgress, [0, 1], [0, 40]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- client-only hero progress mount gate
     setMounted(true);
   }, []);
 
@@ -158,7 +159,10 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
         {/* Clean Magazine Masthead (Enhanced 4-Framework Scale Contrast + Terracotta Accent) */}
         <header className="pt-5 pb-4 text-center sm:pt-6 sm:pb-5 lg:pt-6 lg:pb-5">
           <p className="inline-flex items-center gap-2 font-serif text-[0.875rem] italic tracking-[0.08em] text-[#8E5634]">
-            <span aria-hidden="true" className="inline-block h-1.5 w-1.5 rounded-full bg-[#C48A5A]" />
+            <span
+              aria-hidden="true"
+              className="inline-block h-1.5 w-1.5 rounded-full bg-[#C48A5A]"
+            />
             <span>Issue 01 — Botanical Journal</span>
           </p>
           <h1 className="mt-1 font-serif text-[2.35rem] font-normal leading-[1.3] tracking-[-0.018em] text-[#191816] sm:text-[2.95rem] lg:text-[3.5rem]">
@@ -167,7 +171,11 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
           <motion.p
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.68, delay: 0.08, ease: CALM_EASE }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 0.68, delay: 0.08, ease: CALM_EASE }
+            }
             className="mx-auto mt-1.5 max-w-[540px] text-[1.125rem] font-normal leading-[1.82] text-[#4A4640]"
           >
             บันทึกเรื่องกลิ่นจากพืชธรรมชาติ และจังหวะอันเงียบสงบของบ้าน
@@ -392,9 +400,7 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
                   aria-selected={isActive}
                   onClick={() => setActiveFilter(tab.key)}
                   className={`tactile-press relative inline-flex min-h-12 shrink-0 whitespace-nowrap items-center transition-colors ${
-                    isActive
-                      ? "font-medium text-[#191816]"
-                      : "text-[#5E5951] hover:text-[#191816]"
+                    isActive ? "font-medium text-[#191816]" : "text-[#5E5951] hover:text-[#191816]"
                   }`}
                 >
                   <span>{tab.label}</span>
@@ -556,7 +562,8 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
               <div className="border-l border-[#C48A5A]/70 pl-5 md:col-span-8 md:pl-8">
                 <p className="text-[1.125rem] font-normal leading-[1.85] text-[#4A4640]">
                   “หอมดี มีเรื่องเล่า เกิดจากความตั้งใจอยากชวนคุยเรื่องกลิ่นธรรมชาติเหมือนเพื่อนที่ชอบค้นคว้าเล่าให้กันฟัง —
-                  ให้คุณเข้าใจที่มาของพืช รู้วิธีใช้ให้พอดีกับเด็ก ผู้ใหญ่ และสัตว์เลี้ยงในบ้าน ก่อนตัดสินใจเลือกกลิ่นใดๆ ในจังหวะที่คุณพร้อมเสมอครับ”
+                  ให้คุณเข้าใจที่มาของพืช รู้วิธีใช้ให้พอดีกับเด็ก ผู้ใหญ่ และสัตว์เลี้ยงในบ้าน ก่อนตัดสินใจเลือกกลิ่นใดๆ
+                  ในจังหวะที่คุณพร้อมเสมอครับ”
                 </p>
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
                   <span className="font-serif text-[0.9375rem] italic text-[#6B655C]">

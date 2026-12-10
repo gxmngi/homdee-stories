@@ -109,9 +109,7 @@ export function PhotoDiptych({
             fill
             sizes="(max-width: 640px) 100vw, 514px"
             className={`object-cover ${
-              leftMonochrome
-                ? "grayscale contrast-[1.06] brightness-[0.99]"
-                : "editorial-film"
+              leftMonochrome ? "grayscale contrast-[1.06] brightness-[0.99]" : "editorial-film"
             }`}
           />
         </div>
@@ -122,9 +120,7 @@ export function PhotoDiptych({
             fill
             sizes="(max-width: 640px) 100vw, 514px"
             className={`object-cover ${
-              rightMonochrome
-                ? "grayscale contrast-[1.06] brightness-[0.99]"
-                : "editorial-film"
+              rightMonochrome ? "grayscale contrast-[1.06] brightness-[0.99]" : "editorial-film"
             }`}
           />
         </div>
@@ -147,10 +143,7 @@ interface SafetyCalloutProps {
  * Editorial Safety Note: crisp top & bottom hairline rules with subtle linen tint
  * so it remains immediately noticeable without looking like an SEO blog box.
  */
-export function SafetyCallout({
-  title = "ข้อควรระวังสำหรับทุกคนในบ้าน",
-  children,
-}: SafetyCalloutProps) {
+export function SafetyCallout({ title = "ข้อควรระวังสำหรับทุกคนในบ้าน", children }: SafetyCalloutProps) {
   return (
     <aside
       aria-label={title}
@@ -160,9 +153,7 @@ export function SafetyCallout({
         <span aria-hidden="true" className="inline-block h-1.5 w-1.5 bg-[#9A6B4C]" />
         <span>{title}</span>
       </p>
-      <div className="space-y-2 text-[1.0625rem] leading-[1.85] text-[#191816]">
-        {children}
-      </div>
+      <div className="space-y-2 text-[1.0625rem] leading-[1.85] text-[#191816]">{children}</div>
     </aside>
   );
 }
@@ -201,10 +192,7 @@ interface KeyTakeawayProps {
   children: ReactNode;
 }
 
-export function KeyTakeaway({
-  title = "บทสรุปท้ายเรื่อง",
-  children,
-}: KeyTakeawayProps) {
+export function KeyTakeaway({ title = "บทสรุปท้ายเรื่อง", children }: KeyTakeawayProps) {
   return (
     <aside
       aria-label={title}
@@ -237,10 +225,7 @@ export const mdxComponents = {
     />
   ),
   p: (props: React.HTMLAttributes<HTMLParagraphElement>) => (
-    <p
-      className="mx-auto mb-6 max-w-[64ch] font-normal leading-[1.9] text-[#191816]"
-      {...props}
-    />
+    <p className="mx-auto mb-6 max-w-[64ch] font-normal leading-[1.9] text-[#191816]" {...props} />
   ),
   ul: (props: React.HTMLAttributes<HTMLUListElement>) => (
     <ul
@@ -254,16 +239,12 @@ export const mdxComponents = {
       {...props}
     />
   ),
-  li: (props: React.HTMLAttributes<HTMLLIElement>) => (
-    <li className="text-[#191816]" {...props} />
-  ),
+  li: (props: React.HTMLAttributes<HTMLLIElement>) => <li className="text-[#191816]" {...props} />,
   blockquote: (props: React.HTMLAttributes<HTMLQuoteElement>) => (
     <blockquote
       className="mx-auto my-10 max-w-[58ch] text-center font-serif text-[1.375rem] leading-[1.7] text-[#2C2A27] sm:text-[1.5rem]"
       {...props}
     />
   ),
-  hr: () => (
-    <hr className="mx-auto my-12 max-w-[64ch] border-0 border-t border-[#E5E0D6]" />
-  ),
+  hr: () => <hr className="mx-auto my-12 max-w-[64ch] border-0 border-t border-[#E5E0D6]" />,
 };

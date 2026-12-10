@@ -28,7 +28,12 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   const websiteJsonLd = buildWebsiteJsonLd();
 
   return (
-    <html lang="th" data-font-scale="normal" suppressHydrationWarning className={fontVariablesClass}>
+    <html
+      lang="th"
+      data-font-scale="normal"
+      suppressHydrationWarning
+      className={fontVariablesClass}
+    >
       <body className="flex min-h-screen flex-col">
         <a href="#main-content" className="skip-link">
           ข้ามไปยังเนื้อหาหลัก

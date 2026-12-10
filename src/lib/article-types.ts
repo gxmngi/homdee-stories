@@ -1,8 +1,4 @@
-export const ARTICLE_PILLARS = [
-  "scent-knowledge",
-  "everyday-lifestyle",
-  "myth-safety",
-] as const;
+export const ARTICLE_PILLARS = ["scent-knowledge", "everyday-lifestyle", "myth-safety"] as const;
 
 export type ArticlePillar = (typeof ARTICLE_PILLARS)[number];
 

@@ -33,7 +33,7 @@ function getWorkshopSchedule(): WorkshopScheduleData {
 export const metadata = buildPageMetadata({
   title: "Workshop · Discover Your Scent",
   description:
-    "เวิร์กชอป Discover Your Scent — กลิ่นแบบไหนที่เป็นคุณ? กิจกรรม 120 นาที รับจำกัด 20 คน/รอบ ได้ความรู้และ Scent Passport กลับบ้าน ไม่มีข้อบังคับซื้อสินค้า",
+    "เวิร์กช็อป Discover Your Scent — กลิ่นแบบไหนที่เป็นคุณ? กิจกรรม 120 นาที รับจำกัด 20 คน/รอบ ได้ความรู้และ Scent Passport กลับบ้าน ไม่มีข้อบังคับซื้อสินค้า",
   path: "/workshop",
 });
 
@@ -124,14 +124,13 @@ export default function WorkshopPage() {
         </section>
 
         <section aria-labelledby="safety-heading" className="space-y-6 lg:pl-12">
-          <p className="editorial-meta text-[var(--color-clay-text)]">Safety &amp; Choice Standards</p>
+          <p className="editorial-meta text-[var(--color-clay-text)]">
+            Safety &amp; Choice Standards
+          </p>
           <h2 id="safety-heading">มาตรฐานความปลอดภัยและทางเลือก</h2>
           <ul className="space-y-4 text-[var(--font-size-sm)] text-[var(--color-text-primary)]">
             {data.safetyStandards.map((rule) => (
-              <li
-                key={rule}
-                className="border-l border-[var(--color-clay)] pl-4 leading-relaxed"
-              >
+              <li key={rule} className="border-l border-[var(--color-clay)] pl-4 leading-relaxed">
                 {rule}
               </li>
             ))}
@@ -164,7 +163,7 @@ export default function WorkshopPage() {
       </section>
 
       {/* Registration Form */}
-      <section id="register" aria-label="ฟอร์มลงทะเบียนเข้าร่วมเวิร์กชอป" className="max-w-3xl">
+      <section id="register" aria-label="ฟอร์มลงทะเบียนเข้าร่วมเวิร์กช็อป" className="max-w-3xl">
         <WorkshopRegistrationForm sessions={data.sessions} />
       </section>
     </Container>

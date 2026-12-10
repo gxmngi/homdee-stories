@@ -17,12 +17,7 @@ export function LineOaLink({
   prefillMessage,
   className = "",
 }: LineOaLinkProps) {
-  const baseHref = buildLineOaUrl(
-    SITE_CONFIG.lineOaUrl,
-    {},
-    fallbackContentId,
-    prefillMessage
-  );
+  const baseHref = buildLineOaUrl(SITE_CONFIG.lineOaUrl, {}, fallbackContentId, prefillMessage);
   const [href, setHref] = useState(baseHref);
 
   useEffect(() => {
