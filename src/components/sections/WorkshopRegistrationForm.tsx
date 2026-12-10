@@ -93,29 +93,29 @@ export function WorkshopRegistrationForm({ sessions }: WorkshopRegistrationFormP
         aria-live="polite"
         className="border border-[var(--color-border-strong)] bg-[var(--color-surface-warm)] p-7 sm:p-10 space-y-5"
       >
-        <p className="editorial-meta text-[var(--color-olive)]">
-          Registration Received · ได้รับข้อมูลเรียบร้อยแล้ว
+        <p className="editorial-meta text-[color:var(--color-olive)]">
+          ได้รับข้อมูลเรียบร้อยแล้ว
         </p>
         <h3 className="font-serif text-2xl font-normal">
           ขอบคุณที่ลงทะเบียนร่วมกิจกรรม Discover Your Scent
         </h3>
-        <p className="text-[var(--font-size-sm)] text-[var(--color-text-secondary)]">
+        <p className="text-[length:var(--font-size-sm)] text-[color:var(--color-text-secondary)]">
           รหัสอ้างอิงของคุณคือ{" "}
-          <strong className="font-mono text-[var(--color-text-primary)]">{submittedRef}</strong>{" "}
+          <strong className="font-mono text-[color:var(--color-text-primary)]">{submittedRef}</strong>{" "}
           (รอบ {sessionId}) ทีมหอมดีจะติดต่อกลับเพื่อยืนยันที่นั่งและส่งแผนที่ให้ภายใน 24 ชั่วโมงครับ
         </p>
         <div className="flex flex-wrap items-center gap-6 pt-2">
           <LineOaLink
             fallbackContentId={sessionId}
             prefillMessage={`สวัสดีครับ/ค่ะ ลงทะเบียน Workshop รอบ ${sessionId} แล้ว รหัสอ้างอิง ${submittedRef}`}
-            className="editorial-link text-[var(--font-size-sm)] font-medium"
+            className="editorial-link text-[length:var(--font-size-sm)] font-medium"
           >
             แจ้งยืนยันหรือสอบถามเพิ่มเติมทาง LINE OA →
           </LineOaLink>
           <button
             type="button"
             onClick={() => setSubmittedRef(null)}
-            className="editorial-link text-[var(--font-size-sm)] text-[var(--color-text-secondary)]"
+            className="editorial-link text-[length:var(--font-size-sm)] text-[color:var(--color-text-secondary)]"
           >
             ลงทะเบียนเพิ่มอีกรายการ
           </button>
@@ -131,9 +131,9 @@ export function WorkshopRegistrationForm({ sessions }: WorkshopRegistrationFormP
       noValidate
     >
       <div className="space-y-2 border-b border-[var(--color-border-subtle)] pb-5">
-        <p className="editorial-meta">Reservation Form · ลงทะเบียนเข้าร่วมกิจกรรม</p>
+        <p className="editorial-meta">แบบลงทะเบียน · ลงทะเบียนเข้าร่วมกิจกรรม</p>
         <h2 className="font-serif text-2xl font-normal">แสดงความสนใจและสำรองที่นั่ง</h2>
-        <p className="text-[var(--font-size-sm)] text-[var(--color-text-secondary)]">
+        <p className="text-[length:var(--font-size-sm)] text-[color:var(--color-text-secondary)]">
           กรอกข้อมูลเบื้องต้นเพื่อให้ทีมงานยืนยันที่นั่ง (ยังไม่เรียกเก็บเงินในขั้นตอนนี้)
         </p>
       </div>
@@ -147,7 +147,7 @@ export function WorkshopRegistrationForm({ sessions }: WorkshopRegistrationFormP
             id="ws-session"
             value={sessionId}
             onChange={(e) => setSessionId(e.target.value)}
-            className="min-h-12 w-full border-b border-[var(--color-border-strong)] bg-transparent py-2.5 text-base text-[var(--color-text-primary)] focus:outline-none"
+            className="min-h-12 w-full border-b border-[var(--color-border-strong)] bg-transparent py-2.5 text-base text-[color:var(--color-text-primary)] focus:outline-none"
           >
             {sessions.map((session) => (
               <option key={session.id} value={session.id}>
@@ -169,7 +169,7 @@ export function WorkshopRegistrationForm({ sessions }: WorkshopRegistrationFormP
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               placeholder="เช่น คุณสมใจ ใจดี"
-              className="min-h-12 w-full border-b border-[var(--color-border-strong)] bg-transparent py-2.5 text-base text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none"
+              className="min-h-12 w-full border-b border-[var(--color-border-strong)] bg-transparent py-2.5 text-base text-[color:var(--color-text-primary)] placeholder:text-[color:var(--color-text-muted)] focus:outline-none"
             />
           </div>
 
@@ -184,7 +184,7 @@ export function WorkshopRegistrationForm({ sessions }: WorkshopRegistrationFormP
               value={contact}
               onChange={(e) => setContact(e.target.value)}
               placeholder="เช่น 08x-xxx-xxxx หรือ @lineid"
-              className="min-h-12 w-full border-b border-[var(--color-border-strong)] bg-transparent py-2.5 text-base text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none"
+              className="min-h-12 w-full border-b border-[var(--color-border-strong)] bg-transparent py-2.5 text-base text-[color:var(--color-text-primary)] placeholder:text-[color:var(--color-text-muted)] focus:outline-none"
             />
           </div>
         </div>
@@ -200,7 +200,7 @@ export function WorkshopRegistrationForm({ sessions }: WorkshopRegistrationFormP
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@example.com"
-              className="min-h-12 w-full border-b border-[var(--color-border-subtle)] bg-transparent py-2.5 text-base text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-border-strong)] focus:outline-none"
+              className="min-h-12 w-full border-b border-[var(--color-border-subtle)] bg-transparent py-2.5 text-base text-[color:var(--color-text-primary)] placeholder:text-[color:var(--color-text-muted)] focus:border-[var(--color-border-strong)] focus:outline-none"
             />
           </div>
 
@@ -214,7 +214,7 @@ export function WorkshopRegistrationForm({ sessions }: WorkshopRegistrationFormP
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="เช่น แพ้กลิ่นดอกไม้บางชนิด หรือพาผู้สูงอายุมาด้วย"
-              className="min-h-12 w-full border-b border-[var(--color-border-subtle)] bg-transparent py-2.5 text-base text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-border-strong)] focus:outline-none"
+              className="min-h-12 w-full border-b border-[var(--color-border-subtle)] bg-transparent py-2.5 text-base text-[color:var(--color-text-primary)] placeholder:text-[color:var(--color-text-muted)] focus:border-[var(--color-border-strong)] focus:outline-none"
             />
           </div>
         </div>
@@ -227,14 +227,14 @@ export function WorkshopRegistrationForm({ sessions }: WorkshopRegistrationFormP
             onChange={(e) => setPhotoOptOut(e.target.checked)}
             className="mt-1 h-5 w-5 shrink-0 accent-[var(--color-olive)]"
           />
-          <span className="text-[var(--font-size-sm)] text-[var(--color-text-primary)]">
+          <span className="text-[length:var(--font-size-sm)] text-[color:var(--color-text-primary)]">
             ไม่ประสงค์ปรากฏตัวในภาพถ่ายบรรยากาศกิจกรรม
           </span>
         </label>
 
         {/* Unbundled PDPA Consent Checkboxes (Never pre-checked) */}
         <fieldset className="space-y-4 border-t border-[var(--color-border-subtle)] pt-6">
-          <legend className="editorial-meta mb-2 text-[var(--color-text-primary)]">
+          <legend className="editorial-meta mb-2 text-[color:var(--color-text-primary)]">
             ความยินยอมด้านข้อมูลส่วนบุคคล (PDPA)
           </legend>
 
@@ -246,11 +246,11 @@ export function WorkshopRegistrationForm({ sessions }: WorkshopRegistrationFormP
               onChange={(e) => setConsentRequired(e.target.checked)}
               className="mt-1 h-5 w-5 shrink-0 accent-[var(--color-olive)]"
             />
-            <span className="text-[var(--font-size-sm)] text-[var(--color-text-primary)]">
+            <span className="text-[length:var(--font-size-sm)] text-[color:var(--color-text-primary)]">
               <strong>[จำเป็น]</strong> ข้าพเจ้ายอมรับ{" "}
               <Link
                 href="/privacy"
-                className="underline decoration-1 underline-offset-4 hover:text-[var(--color-olive)]"
+                className="underline decoration-1 underline-offset-4 hover:text-[color:var(--color-olive)]"
               >
                 นโยบายความเป็นส่วนตัว (PDPA)
               </Link>
@@ -265,8 +265,8 @@ export function WorkshopRegistrationForm({ sessions }: WorkshopRegistrationFormP
               onChange={(e) => setConsentMarketing(e.target.checked)}
               className="mt-1 h-5 w-5 shrink-0 accent-[var(--color-olive)]"
             />
-            <span className="text-[var(--font-size-sm)] text-[var(--color-text-secondary)]">
-              <strong className="text-[var(--color-text-primary)]">[ไม่บังคับ]</strong>{" "}
+            <span className="text-[length:var(--font-size-sm)] text-[color:var(--color-text-secondary)]">
+              <strong className="text-[color:var(--color-text-primary)]">[ไม่บังคับ]</strong>{" "}
               ยินยอมรับข่าวสารบทความและตารางกิจกรรมในอนาคต (สามารถยกเลิกได้ทุกเมื่อ)
             </span>
           </label>
@@ -276,7 +276,7 @@ export function WorkshopRegistrationForm({ sessions }: WorkshopRegistrationFormP
       {errorMessage && (
         <p
           role="alert"
-          className="border-l-2 border-[var(--color-clay)] bg-[var(--color-surface-warm)] px-4 py-3 text-[var(--font-size-sm)] text-[var(--color-clay-text)]"
+          className="border-l-2 border-[var(--color-clay)] bg-[var(--color-surface-warm)] px-4 py-3 text-[length:var(--font-size-sm)] text-[color:var(--color-clay-text)]"
         >
           {errorMessage}
         </p>

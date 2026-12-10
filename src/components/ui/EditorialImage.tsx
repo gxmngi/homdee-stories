@@ -46,7 +46,7 @@ export function EditorialImage({
         />
       </div>
       {showCaption && (
-        <figcaption className="editorial-meta text-[var(--color-text-secondary)]">
+        <figcaption className="editorial-meta text-[color:var(--color-text-secondary)]">
           {photo.caption}
         </figcaption>
       )}

@@ -6,12 +6,13 @@ import { usePathname, useRouter } from "next/navigation";
 import { Menu, Search, X } from "lucide-react";
 import { FontScaleToggle } from "@/components/layout/FontScaleToggle";
 import { LineOaLink } from "@/components/ui/LineOaLink";
+import { WORKSHOP_ENABLED } from "@/lib/features";
 
 const NAV_ITEMS = [
   { href: "/articles", label: "คลังเรื่องเล่า" },
   { href: "/#scent-index", label: "สารบัญกลิ่น" },
   { href: "/quiz", label: "แบบสำรวจกลิ่น" },
-  { href: "/workshop", label: "Workshop" },
+  ...(WORKSHOP_ENABLED ? [{ href: "/workshop", label: "Workshop" }] : []),
   { href: "/about", label: "เกี่ยวกับเรา" },
 ] as const;
 
@@ -48,7 +49,7 @@ export function SiteHeader() {
       {/* A. Top Anchor Bar (Deep Botanical Ink #1C241E, Master 1260px Rail) */}
       <div className="min-h-[34px] bg-[#1C241E] text-[#F2EFE9] antialiased">
         <div className="mx-auto flex min-h-[34px] max-w-[1260px] items-center justify-between gap-4 px-6 md:px-12">
-          <p className="truncate text-[0.8125rem] font-normal tracking-[0.02em] text-[#F2EFE9]">
+          <p className="truncate text-[0.8125rem] font-normal text-[#F2EFE9]">
             <span className="sm:hidden">
               หอมดี มีเรื่องเล่า · ฉบับที่ <span className="font-serif">01</span>
             </span>
@@ -77,7 +78,7 @@ export function SiteHeader() {
               onClick={() => setMobileMenuOpen(false)}
               className="inline-flex min-h-12 shrink-0 items-center gap-2.5 no-underline"
             >
-              <span className="font-serif text-[1.25rem] font-medium tracking-[0.18em] text-[#191816]">
+              <span className="latin-track font-serif text-[1.25rem] font-medium text-[#191816]">
                 HOMDEE
               </span>
               <span aria-hidden="true" className="text-[0.875rem] text-[#B8B1A5]">

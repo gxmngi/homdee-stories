@@ -40,7 +40,7 @@ export default function ArticlesPage() {
 
       <Suspense
         fallback={
-          <div className="border-y border-[var(--color-border-subtle)] py-12 text-center text-[var(--color-text-secondary)]">
+          <div className="border-y border-[var(--color-border-subtle)] py-12 text-center text-[color:var(--color-text-secondary)]">
             กำลังจัดเรียงคลังเรื่องเล่า...
           </div>
         }

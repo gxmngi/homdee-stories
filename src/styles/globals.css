@@ -41,6 +41,8 @@
     font-size: var(--font-size-base);
     font-weight: 400;
     line-height: var(--line-height-body);
+    letter-spacing: 0;
+    font-synthesis: none;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
@@ -64,12 +66,15 @@
     font-family: var(--font-serif);
     line-height: var(--line-height-heading);
     font-weight: 400;
-    letter-spacing: -0.005em;
+    letter-spacing: 0;
+    word-break: keep-all;
+    line-break: strict;
+    text-wrap: pretty;
   }
 
   h1,
   h2 {
-    text-wrap: balance;
+    text-wrap: pretty;
   }
 
   h1 {
@@ -89,8 +94,17 @@
 .editorial-meta {
   font-size: var(--font-size-meta);
   font-weight: 500;
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
   color: var(--color-text-secondary);
+}
+
+.thai-phrase {
+  white-space: nowrap;
+}
+
+.latin-track {
+  letter-spacing: 0.18em;
+  font-synthesis: style;
 }
 
 /* Editorial Underlined Text Link — Sweeping Hairline Craft */
@@ -142,6 +156,56 @@
 
 .tactile-press:active {
   transform: scale(0.985);
+}
+
+/* One sitewide button. Secondary actions use .editorial-link. */
+.btn {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  border: 1px solid #191816;
+  background: transparent;
+  color: #191816;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+}
+
+.btn:hover {
+  background: #191816;
+  color: #fcfbf8;
+}
+
+.btn-primary {
+  background: #1c241e;
+  border-color: #1c241e;
+  color: #fcfbf8;
+}
+
+.btn-primary:hover {
+  background: #465645;
+  border-color: #465645;
+  color: #fcfbf8;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  background: transparent;
+}
+
+.btn-ghost:hover {
+  background: #f2efe9;
+  color: #191816;
 }
 
 /* Luxury Upward Curtain-Fill Button */

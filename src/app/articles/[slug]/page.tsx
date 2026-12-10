@@ -9,6 +9,8 @@ import { getArticleCover } from "@/lib/media";
 import { formatThaiEditorialDate, formatThaiShortDate } from "@/lib/format-date";
 import { getAllArticles, getArticleBySlug, getRelatedArticles, PILLAR_LABELS } from "@/lib/mdx";
 import { buildArticleJsonLd, buildPageMetadata, SITE_CONFIG } from "@/lib/seo";
+import { WORKSHOP_ENABLED } from "@/lib/features";
+import { ThaiPhrases } from "@/components/ui/ThaiText";
 
 interface ArticleDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -57,6 +59,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
     datePublished: article.publishedAt,
     dateModified: article.updatedAt,
     author: article.author,
+    image: new URL(coverPhoto.src, SITE_CONFIG.url).toString(),
   });
 
   return (
@@ -96,14 +99,14 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
             {formatThaiEditorialDate(article.publishedAt)}
           </time>
 
-          <h1 className="pt-1 font-serif text-[1.9375rem] font-normal leading-[1.36] text-[#191816] text-balance sm:text-[2.375rem]">
-            {article.title}
+          <h1 className="pt-1 font-serif text-[1.9375rem] font-normal leading-[1.36] text-[#191816] sm:text-[2.375rem]">
+            <ThaiPhrases text={article.title} />
           </h1>
 
           <p className="pt-1">
             <Link
               href={`/articles?pillar=${article.pillar}`}
-              className="inline-flex min-h-12 items-center text-[0.875rem] tracking-[0.06em] text-[#5E5951] transition-colors hover:text-[#191816]"
+              className="inline-flex min-h-12 items-center text-[0.875rem] text-[#5E5951] transition-colors hover:text-[#191816]"
             >
               {PILLAR_LABELS[article.pillar].series}
             </Link>
@@ -127,13 +130,18 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
           {/* Whisper-Quiet Commerce Closing Line & Editorial Credits */}
           <footer className="mx-auto mt-14 max-w-[64ch] space-y-8">
             <p className="leading-[1.85] text-[#2C2A27]">
-              หากอยากทดลองสัมผัสโทนกลิ่นธรรมชาติด้วยตัวเอง สามารถดูตารางกิจกรรม{" "}
-              <Link
-                href="/workshop"
-                className="underline decoration-[#191816]/60 decoration-1 underline-offset-[5px] transition-colors hover:text-[#465645] hover:decoration-[#465645]"
-              >
-                Discover Your Scent
-              </Link>{" "}
+              หากอยากทดลองสัมผัสโทนกลิ่นธรรมชาติด้วยตัวเอง{" "}
+              {WORKSHOP_ENABLED && (
+                <>
+                  สามารถดูตารางกิจกรรม{" "}
+                  <Link
+                    href="/workshop"
+                    className="underline decoration-[#191816]/60 decoration-1 underline-offset-[5px] transition-colors hover:text-[#465645] hover:decoration-[#465645]"
+                  >
+                    Discover Your Scent
+                  </Link>{" "}
+                </>
+              )}
               สำรวจโทนกลิ่นประจำตัวผ่าน{" "}
               <Link
                 href="/quiz"
@@ -144,24 +152,25 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
               หรือสอบถามทีมบรรณาธิการเพิ่มเติมได้ทาง{" "}
               <LineOaLink
                 fallbackContentId={article.contentId}
-                prefillMessage={`สวัสดีครับ/ค่ะ อ่านบทความ "${article.title}" แล้วมีคำถามอยากสอบถามเพิ่มเติม`}
+                prefillMessage={`สวัสดีครับ/ค่ะ อ่านบทความ “${article.title}” แล้วมีคำถามอยากสอบถามเพิ่มเติม`}
                 className="underline decoration-[#191816]/60 decoration-1 underline-offset-[5px] transition-colors hover:text-[#465645] hover:decoration-[#465645]"
               >
-                LINE OA
+                LINE
               </LineOaLink>
             </p>
 
             {/* Magazine Credits */}
             <div className="space-y-1.5 border-t border-[#E5E0D6] pt-6 font-serif text-[0.9375rem] text-[#4A4640]">
               <p>เรื่องโดย {article.author}</p>
-              <p>ภาพถ่ายโดย คลังภาพบรรณาธิการ หอมดี มีเรื่องเล่า</p>
+              <p>ภาพ: {coverPhoto.credit}</p>
             </div>
 
-            {/* Quiet Compliance Note */}
-            <aside className="border-t border-[#E5E0D6] pt-5 text-[0.875rem] leading-[1.8] text-[#6B655C]">
-              <span className="font-medium text-[#4A4640]">หมายเหตุด้านข้อมูล:</span>{" "}
-              {article.safetyNote}
-            </aside>
+            {article.safetyNote.includes("ปรึกษา") && (
+              <aside className="border-t border-[#E5E0D6] pt-5 text-[0.875rem] leading-[1.8] text-[#6B655C]">
+                <span className="font-medium text-[#4A4640]">หมายเหตุด้านข้อมูล:</span>{" "}
+                {article.safetyNote}
+              </aside>
+            )}
           </footer>
         </div>
       </div>
@@ -212,7 +221,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
                     </div>
 
                     <div className="flex items-baseline justify-between gap-3 border-t border-[#DED8CC] pt-3">
-                      <span className="text-[0.875rem] tracking-[0.04em] text-[#5E5951]">
+                      <span className="text-[0.875rem] text-[#5E5951]">
                         {PILLAR_LABELS[related.pillar].series}
                       </span>
                       <time

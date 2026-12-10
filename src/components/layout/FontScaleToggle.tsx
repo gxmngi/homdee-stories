@@ -36,7 +36,7 @@ export function FontScaleToggle({ variant = "light" }: FontScaleToggleProps) {
         type="button"
         onClick={() => setScale(nextMap[scale])}
         aria-label={`สลับขนาดตัวอักษร (ปัจจุบัน: ${labelMap[scale]})`}
-        className="tactile-press inline-flex min-h-12 min-w-12 items-center justify-center border border-[var(--color-border-subtle)] px-2.5 text-[0.875rem] font-medium text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-border-strong)]"
+        className="tactile-press inline-flex min-h-12 min-w-12 items-center justify-center border border-[var(--color-border-subtle)] px-2.5 text-[0.875rem] font-medium text-[color:var(--color-text-primary)] transition-colors hover:border-[var(--color-border-strong)]"
       >
         {labelMap[scale]}
       </button>
@@ -48,8 +48,8 @@ export function FontScaleToggle({ variant = "light" }: FontScaleToggleProps) {
   return (
     <div role="group" aria-label="ปรับขนาดตัวอักษร" className="inline-flex items-center gap-1">
       <span
-        className={`mr-1.5 text-[0.8125rem] font-normal tracking-[0.02em] antialiased ${
-          isDark ? "text-[#E5E0D6]" : "text-[var(--color-text-secondary)]"
+        className={`mr-1.5 text-[0.8125rem] font-normal antialiased ${
+          isDark ? "text-[#E5E0D6]" : "text-[color:var(--color-text-secondary)]"
         }`}
       >
         ขนาดอักษร:
@@ -73,8 +73,8 @@ export function FontScaleToggle({ variant = "light" }: FontScaleToggleProps) {
                   ? "font-semibold text-white underline decoration-[1.5px] underline-offset-4"
                   : "text-[#D7D2C7] hover:text-white"
                 : isActive
-                  ? "font-semibold text-[var(--color-text-primary)] underline decoration-[1.5px] underline-offset-4"
-                  : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
+                  ? "font-semibold text-[color:var(--color-text-primary)] underline decoration-[1.5px] underline-offset-4"
+                  : "text-[color:var(--color-text-secondary)] hover:text-[color:var(--color-text-primary)]"
             }`}
           >
             {option.label}

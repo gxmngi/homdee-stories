@@ -27,10 +27,10 @@ export function CurtainReveal({ children, className = "", delay = 0 }: CurtainRe
   return (
     <div ref={ref} className={`relative overflow-hidden ${className}`}>
       <motion.div
-        initial={{ scale: 1.06, opacity: 0.88 }}
-        animate={revealed ? { scale: 1, opacity: 1 } : { scale: 1.06, opacity: 0.88 }}
+        initial={{ scale: 1.02, opacity: 0.96 }}
+        animate={revealed ? { scale: 1, opacity: 1 } : { scale: 1.02, opacity: 0.96 }}
         transition={
-          prefersReducedMotion ? { duration: 0 } : { duration: 0.9, delay, ease: CALM_EASE }
+          prefersReducedMotion ? { duration: 0 } : { duration: 0.5, delay, ease: CALM_EASE }
         }
         className="h-full w-full"
       >
@@ -42,7 +42,7 @@ export function CurtainReveal({ children, className = "", delay = 0 }: CurtainRe
         initial={{ scaleY: 1 }}
         animate={revealed ? { scaleY: 0 } : { scaleY: 1 }}
         transition={
-          prefersReducedMotion ? { duration: 0 } : { duration: 0.82, delay, ease: CALM_EASE }
+          prefersReducedMotion ? { duration: 0 } : { duration: 0.48, delay, ease: CALM_EASE }
         }
         style={{ transformOrigin: "top center" }}
         className="pointer-events-none absolute inset-0 z-10 bg-[#F2EFE9]"
@@ -78,10 +78,10 @@ export function MaskedTextReveal({
   return (
     <span ref={ref} className={`block overflow-hidden py-2 -my-1.5 ${className}`}>
       <motion.span
-        initial={{ y: "18%", opacity: 0.98 }}
-        animate={shouldShow ? { y: "0%", opacity: 1 } : { y: "18%", opacity: 0.98 }}
+        initial={{ y: "8%", opacity: 0.98 }}
+        animate={shouldShow ? { y: "0%", opacity: 1 } : { y: "8%", opacity: 0.98 }}
         transition={
-          prefersReducedMotion ? { duration: 0 } : { duration: 0.72, delay, ease: CALM_EASE }
+          prefersReducedMotion ? { duration: 0 } : { duration: 0.42, delay, ease: CALM_EASE }
         }
         className="block"
       >
@@ -102,7 +102,7 @@ interface ParallaxFrameProps {
  * Shifts inner photography subtly (-intensity to +intensity px) while scrolling.
  * Disabled after mount under prefers-reduced-motion (SSR-hydration safe).
  */
-export function ParallaxFrame({ children, className = "", intensity = 16 }: ParallaxFrameProps) {
+export function ParallaxFrame({ children, className = "", intensity = 6 }: ParallaxFrameProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useHydratedReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -115,7 +115,7 @@ export function ParallaxFrame({ children, className = "", intensity = 16 }: Para
     <div ref={containerRef} className={`relative overflow-hidden ${className}`}>
       <motion.div
         style={prefersReducedMotion ? { y: 0 } : { y }}
-        className={`h-full w-full ${prefersReducedMotion ? "" : "scale-[1.07]"}`}
+        className={`h-full w-full ${prefersReducedMotion ? "" : "scale-[1.03]"}`}
       >
         {children}
       </motion.div>

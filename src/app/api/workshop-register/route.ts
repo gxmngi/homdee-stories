@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { WORKSHOP_ENABLED } from "@/lib/features";
 
 interface WorkshopRegistrationPayload {
   fullName: string;
@@ -22,6 +23,10 @@ function isNonEmptyString(value: unknown): value is string {
 }
 
 export async function POST(request: Request) {
+  if (!WORKSHOP_ENABLED) {
+    return NextResponse.json({ ok: false, error: "ไม่พบหน้านี้" }, { status: 404 });
+  }
+
   let body: unknown;
 
   try {
@@ -85,16 +90,43 @@ export async function POST(request: Request) {
         : undefined,
   };
 
+  const webhook = process.env.WORKSHOP_REGISTRATION_WEBHOOK_URL;
+  if (!webhook) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: "ระบบลงทะเบียนยังไม่บันทึกข้อมูลจริง จึงยังรับสำรองที่นั่งไม่ได้",
+      },
+      { status: 503 }
+    );
+  }
+
   const submittedAt = new Date().toISOString();
   const referenceCode = `HD-${validated.sessionId}-${Date.now().toString(36).toUpperCase().slice(-5)}`;
 
-  /*
-   * INTEGRATION POINT (Production Hook):
-   * 1. Google Sheets Webhook / Apps Script:
-   *    ส่ง `validated`, `referenceCode`, `submittedAt`, และ `policyVersion: "pdpa-v1.0"` ไปเก็บใน Sheet
-   * 2. LINE Messaging API / LINE Notify:
-   *    แจ้งเตือนทีมงานเมื่อมีผู้ลงทะเบียนใหม่ (แนบ sessionId, attribution.content_id, photoOptOut)
-   */
+  try {
+    const upstream = await fetch(webhook, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        ...validated,
+        referenceCode,
+        submittedAt,
+        policyVersion: "pdpa-v1.0",
+      }),
+    });
+    if (!upstream.ok) {
+      return NextResponse.json(
+        { ok: false, error: "ยังบันทึกข้อมูลไม่สำเร็จ กรุณาลองใหม่หรือทักทาง LINE" },
+        { status: 502 }
+      );
+    }
+  } catch {
+    return NextResponse.json(
+      { ok: false, error: "ยังเชื่อมต่อระบบบันทึกข้อมูลไม่ได้ กรุณาลองใหม่หรือทักทาง LINE" },
+      { status: 502 }
+    );
+  }
 
   return NextResponse.json(
     {

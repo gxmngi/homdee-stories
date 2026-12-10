@@ -1,6 +1,8 @@
 # Public Images — Homdee Stories
 
-วางภาพถ่ายจริงโทน **Warm Natural Light** ที่นี่ แล้วอัปเดต path ใน `src/lib/media.ts`
+วางภาพถ่ายจริงโทน **Warm Natural Light** ที่นี่ แล้วอัปเดต path และเครดิตใน `src/lib/media.ts`
+
+ไฟล์ที่อยู่ในโฟลเดอร์นี้ตอนนี้ไม่มีข้อมูลผู้ถ่ายใน EXIF ดู `docs/IMAGE_CREDITS.md`
 
 ## ข้อกำหนดภาพถ่าย (Compliance & Editorial)
 - ใช้แสงธรรมชาติ ผิวสัมผัสอบอุ่น (ไม้ ผ้าลินิน เซรามิก กระดาษ ใบไม้ ดอกไม้ มุมบ้าน)

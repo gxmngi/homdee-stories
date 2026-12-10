@@ -5,6 +5,7 @@ import { LineOaLink } from "@/components/ui/LineOaLink";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { EDITORIAL_PHOTOS } from "@/lib/media";
 import { buildPageMetadata } from "@/lib/seo";
+import { WORKSHOP_ENABLED } from "@/lib/features";
 
 export const metadata = buildPageMetadata({
   title: "เกี่ยวกับเรา & ความโปร่งใส",
@@ -44,9 +45,9 @@ export default function AboutPage() {
       {/* Editorial Opening */}
       <div className="grid items-center gap-12 lg:grid-cols-12">
         <FadeIn className="space-y-6 lg:col-span-6">
-          <p className="editorial-meta">About · เกี่ยวกับหอมดี มีเรื่องเล่า</p>
+          <p className="editorial-meta">เกี่ยวกับหอมดี มีเรื่องเล่า</p>
           <h1>พื้นที่เล็กๆ ที่อยากให้การเรียนรู้เรื่องกลิ่นเป็นเรื่องสบายใจสำหรับทุกคน</h1>
-          <p className="text-[var(--color-text-secondary)]">
+          <p className="text-[color:var(--color-text-secondary)]">
             หอมดี มีเรื่องเล่า เริ่มต้นจากความตั้งใจเรียบง่ายว่า
             ข้อมูลเรื่องกลิ่นธรรมชาติและน้ำมันหอมระเหยไม่ควรเต็มไปด้วยคำโฆษณาเกินจริงหรือความรู้สึกกดดัน
             เราจึงรวบรวมความรู้พื้นฐาน วิธีจัดบรรยากาศบ้าน และข้อควรระวังที่ตรวจสอบได้
@@ -68,7 +69,7 @@ export default function AboutPage() {
       {/* Brand Promises (2-Column Print Grid) */}
       <section aria-labelledby="promises-heading" className="space-y-8">
         <div className="border-b border-[var(--color-border-subtle)] pb-4">
-          <p className="editorial-meta">Editorial Charter</p>
+          <p className="editorial-meta">คำสัญญาของกองบรรณาธิการ</p>
           <h2 id="promises-heading">คำสัญญาของทีมหอมดี มีเรื่องเล่า</h2>
         </div>
 
@@ -80,7 +81,7 @@ export default function AboutPage() {
             >
               <p className="editorial-meta">{promise.index}</p>
               <h3 className="font-serif text-xl font-normal">{promise.title}</h3>
-              <p className="text-[var(--font-size-sm)] text-[var(--color-text-secondary)]">
+              <p className="text-[length:var(--font-size-sm)] text-[color:var(--color-text-secondary)]">
                 {promise.detail}
               </p>
             </div>
@@ -90,14 +91,15 @@ export default function AboutPage() {
 
       {/* Transparent Independent Advisor Disclosure */}
       <section
+        id="disclosure"
         aria-labelledby="disclosure-heading"
         className="border border-[var(--color-border-strong)] bg-[var(--color-surface-warm)] p-7 sm:p-12 space-y-4"
       >
-        <p className="editorial-meta text-[var(--color-clay-text)]">
-          Transparency Disclosure · การเปิดเผยบทบาทอย่างโปร่งใส
+        <p className="editorial-meta text-[color:var(--color-clay-text)]">
+          การเปิดเผยบทบาทอย่างโปร่งใส
         </p>
         <h2 id="disclosure-heading">บทบาทของผู้จัดทำเว็บไซต์</h2>
-        <p className="max-w-[66ch] text-[var(--color-text-primary)]">
+        <p className="max-w-[66ch] text-[color:var(--color-text-primary)]">
           เว็บไซต์นี้{" "}
           <strong>
             จัดทำโดยทีมหอมดี มีเรื่องเล่า ผู้แนะนำผลิตภัณฑ์ doTERRA อย่างอิสระ ไม่ใช่เว็บไซต์ทางการของบริษัท
@@ -114,9 +116,9 @@ export default function AboutPage() {
         aria-labelledby="contact-heading"
         className="border-t border-[var(--color-border-subtle)] pt-12 space-y-5"
       >
-        <p className="editorial-meta">Correspondence · ติดต่อเรา</p>
+        <p className="editorial-meta">ติดต่อเรา</p>
         <h2 id="contact-heading">คุยกับทีมหอมดี มีเรื่องเล่า</h2>
-        <p className="max-w-[58ch] text-[var(--color-text-secondary)]">
+        <p className="max-w-[58ch] text-[color:var(--color-text-secondary)]">
           มีคำถามเรื่องกลิ่นธรรมชาติ การจัดมุมพักในบ้าน รอบกิจกรรม Workshop หรือข้อเสนอแนะเกี่ยวกับบทความ
           สามารถทักมาคุยกันได้ทาง LINE OA อย่างสบายใจครับ
         </p>
@@ -128,9 +130,11 @@ export default function AboutPage() {
           >
             คุยกับเราทาง LINE OA →
           </LineOaLink>
-          <Link href="/workshop" className="editorial-link text-[var(--color-text-secondary)]">
-            ดูรายละเอียด Workshop →
-          </Link>
+          {WORKSHOP_ENABLED && (
+            <Link href="/workshop" className="editorial-link text-[color:var(--color-text-secondary)]">
+              ดูรายละเอียดเวิร์กช็อป
+            </Link>
+          )}
         </div>
       </section>
     </Container>
