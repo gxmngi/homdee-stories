@@ -67,10 +67,10 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
             role="tab"
             aria-selected={selectedPillar === "all"}
             onClick={() => setSelectedPillar("all")}
-            className={`tactile-press relative min-h-12 shrink-0 whitespace-nowrap py-2 text-[0.9375rem] tracking-[0.03em] transition-colors ${
+            className={`tactile-press relative min-h-12 shrink-0 whitespace-nowrap py-2 text-[0.9375rem] transition-colors ${
               selectedPillar === "all"
-                ? "font-medium text-[var(--color-text-primary)]"
-                : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
+                ? "font-medium text-[color:var(--color-text-primary)]"
+                : "text-[color:var(--color-text-secondary)] hover:text-[color:var(--color-text-primary)]"
             }`}
           >
             <span>ทั้งหมด ({articles.length})</span>
@@ -93,10 +93,10 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedPillar(pillar)}
-                className={`tactile-press relative min-h-12 shrink-0 whitespace-nowrap py-2 text-[0.9375rem] tracking-[0.03em] transition-colors ${
+                className={`tactile-press relative min-h-12 shrink-0 whitespace-nowrap py-2 text-[0.9375rem] transition-colors ${
                   active
-                    ? "font-medium text-[var(--color-text-primary)]"
-                    : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
+                    ? "font-medium text-[color:var(--color-text-primary)]"
+                    : "text-[color:var(--color-text-secondary)] hover:text-[color:var(--color-text-primary)]"
                 }`}
               >
                 <span>
@@ -120,7 +120,7 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
             ค้นหาบทความภาษาไทย
           </label>
           <Search
-            className="pointer-events-none absolute top-1/2 left-0 h-4 w-4 -translate-y-1/2 text-[var(--color-text-secondary)]"
+            className="pointer-events-none absolute top-1/2 left-0 h-4 w-4 -translate-y-1/2 text-[color:var(--color-text-secondary)]"
             aria-hidden="true"
           />
           <input
@@ -129,7 +129,7 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="ค้นหาเรื่องเล่า..."
-            className="min-h-12 w-full border-b border-[var(--color-border-strong)] bg-transparent py-2 pr-2 pl-7 text-[var(--font-size-sm)] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none"
+            className="min-h-12 w-full border-b border-[var(--color-border-strong)] bg-transparent py-2 pr-2 pl-7 text-[length:var(--font-size-sm)] text-[color:var(--color-text-primary)] placeholder:text-[color:var(--color-text-muted)] focus:outline-none"
           />
         </div>
       </div>
@@ -145,10 +145,10 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
         >
           {filteredArticles.length === 0 ? (
             <div className="border-y border-[var(--color-border-subtle)] py-16 text-center space-y-4">
-              <p className="font-serif text-2xl text-[var(--color-text-primary)]">
+              <p className="font-serif text-2xl text-[color:var(--color-text-primary)]">
                 ยังไม่พบเรื่องเล่าที่ตรงกับคำค้นนี้
               </p>
-              <p className="text-[var(--font-size-sm)] text-[var(--color-text-secondary)]">
+              <p className="text-[length:var(--font-size-sm)] text-[color:var(--color-text-secondary)]">
                 ลองเปลี่ยนคำค้น หรือเลือกเปิดอ่านเรื่องเล่าทั้งหมดในคลัง
               </p>
               <button
@@ -157,7 +157,7 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
                   setQuery("");
                   setSelectedPillar("all");
                 }}
-                className="editorial-link tactile-press text-[var(--font-size-sm)]"
+                className="editorial-link tactile-press text-[length:var(--font-size-sm)]"
               >
                 แสดงเรื่องเล่าทั้งหมด
               </button>
@@ -179,25 +179,25 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
                       <h2 className="font-serif text-[1.3125rem] font-normal leading-[1.42]">
                         <Link
                           href={`/articles/${article.slug}`}
-                          className="text-[var(--color-text-primary)] transition-colors duration-200 group-hover:text-[var(--color-olive)]"
+                          className="text-[color:var(--color-text-primary)] transition-colors duration-200 group-hover:text-[color:var(--color-olive)]"
                         >
                           {article.title}
                         </Link>
                       </h2>
 
-                      <p className="text-[1.0625rem] font-normal leading-[1.82] text-[var(--color-text-secondary)]">
+                      <p className="text-[1.0625rem] font-normal leading-[1.82] text-[color:var(--color-text-secondary)]">
                         {article.excerpt}
                       </p>
                     </div>
 
                     {/* TOAST Split Metadata Footer */}
                     <div className="flex items-baseline justify-between gap-3 border-t border-[var(--color-border-subtle)]/70 pt-3">
-                      <span className="text-[0.875rem] tracking-[0.04em] text-[var(--color-text-secondary)]">
+                      <span className="text-[0.875rem] text-[color:var(--color-text-secondary)]">
                         {PILLAR_LABELS[article.pillar].series}
                       </span>
                       <time
                         dateTime={article.publishedAt}
-                        className="shrink-0 font-serif text-[0.875rem] text-[var(--color-text-muted)]"
+                        className="shrink-0 font-serif text-[0.875rem] text-[color:var(--color-text-muted)]"
                       >
                         {formatThaiShortDate(article.publishedAt)}
                       </time>

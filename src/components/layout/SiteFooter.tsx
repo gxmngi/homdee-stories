@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LineOaLink } from "@/components/ui/LineOaLink";
-import { SITE_CONFIG } from "@/lib/seo";
+import { SITE_CONFIG, SOCIAL_PROFILES } from "@/lib/seo";
+import { WORKSHOP_ENABLED } from "@/lib/features";
 
 const JOURNAL_LINKS = [
   { href: "/", label: "หน้าแรก" },
@@ -12,18 +13,11 @@ const JOURNAL_LINKS = [
 
 const EXPERIENCE_LINKS = [
   { href: "/quiz", label: "แบบสำรวจโทนกลิ่น (2 นาที)" },
-  { href: "/workshop", label: "Workshop · Discover Your Scent" },
+  ...(WORKSHOP_ENABLED
+    ? [{ href: "/workshop", label: "เวิร์กช็อป Discover Your Scent" }]
+    : []),
   { href: "/about", label: "เกี่ยวกับเรา & ความโปร่งใส" },
   { href: "/privacy", label: "นโยบายความเป็นส่วนตัว (PDPA)" },
-] as const;
-
-const SOCIAL_CHANNELS = [
-  { label: "TikTok", href: "https://www.tiktok.com/@homdee.story" },
-  {
-    label: "Facebook",
-    href: "https://www.facebook.com/people/%E0%B8%AB%E0%B8%AD%E0%B8%A1%E0%B8%94%E0%B8%B5-%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%B2/61590656532902/",
-  },
-  { label: "Instagram", href: "https://www.instagram.com/homdeestories" },
 ] as const;
 
 export function SiteFooter() {
@@ -38,8 +32,8 @@ export function SiteFooter() {
               <p className="font-serif text-[1.5rem] font-normal text-[#F5F2EB]">
                 {SITE_CONFIG.name}
               </p>
-              <p className="mt-1 text-[0.75rem] font-medium tracking-[0.2em] uppercase text-[#B9B3A7]">
-                HOMDEE STORIES · SCENT &amp; LIVING
+              <p className="mt-1 text-[0.75rem] font-medium text-[#B9B3A7]">
+                หอมดี มีเรื่องเล่า · กลิ่นและบ้าน
               </p>
             </div>
             <p className="max-w-sm text-[1rem] leading-[1.82] text-[#D7D1C6]">
@@ -59,9 +53,7 @@ export function SiteFooter() {
 
           {/* Col 2 (3 cols): JOURNAL */}
           <nav aria-label="หมวดหมู่เรื่องเล่า" className="md:col-span-3">
-            <p className="mb-3 text-[0.75rem] font-medium tracking-[0.16em] uppercase text-[#C89B7B]">
-              JOURNAL
-            </p>
+            <p className="mb-3 text-[0.75rem] font-medium text-[#C89B7B]">เรื่องเล่า</p>
             <ul className="space-y-0">
               {JOURNAL_LINKS.map((link) => (
                 <li key={link.href}>
@@ -78,9 +70,7 @@ export function SiteFooter() {
 
           {/* Col 3 (3 cols): GATHERINGS & INFO */}
           <nav aria-label="กิจกรรมและนโยบาย" className="md:col-span-3">
-            <p className="mb-3 text-[0.75rem] font-medium tracking-[0.16em] uppercase text-[#C89B7B]">
-              GATHERINGS &amp; INFO
-            </p>
+            <p className="mb-3 text-[0.75rem] font-medium text-[#C89B7B]">กิจกรรมและข้อมูล</p>
             <ul className="space-y-0">
               {EXPERIENCE_LINKS.map((link) => (
                 <li key={link.href}>
@@ -97,11 +87,9 @@ export function SiteFooter() {
 
           {/* Col 4 (2 cols): CHANNELS */}
           <nav aria-label="ช่องทางติดตามทั้งหมด" className="md:col-span-2">
-            <p className="mb-3 text-[0.75rem] font-medium tracking-[0.16em] uppercase text-[#C89B7B]">
-              CHANNELS
-            </p>
+            <p className="mb-3 text-[0.75rem] font-medium text-[#C89B7B]">ช่องทาง</p>
             <ul className="space-y-0">
-              {SOCIAL_CHANNELS.map((channel) => (
+              {SOCIAL_PROFILES.filter((channel) => channel.label !== "LINE").map((channel) => (
                 <li key={channel.label}>
                   <a
                     href={channel.href}
@@ -128,13 +116,14 @@ export function SiteFooter() {
 
         {/* Transparency Disclosure */}
         <div className="space-y-2 border-t border-[#323D34] pt-7 text-[0.9375rem] leading-[1.82] text-[#D7D1C6]">
-          <p className="text-[0.8125rem] font-medium tracking-[0.06em] text-[#F5F2EB]">
-            การเปิดเผยบทบาทอย่างโปร่งใส · Transparency Disclosure
+          <p className="text-[0.8125rem] font-medium text-[#F5F2EB]">
+            การเปิดเผยบทบาทอย่างโปร่งใส
           </p>
           <p className="max-w-[78ch]">
-            จัดทำโดยทีมหอมดี มีเรื่องเล่า ผู้แนะนำผลิตภัณฑ์ doTERRA อย่างอิสระ ไม่ใช่เว็บไซต์ทางการของบริษัท
-            เนื้อหาทั้งหมดบนเว็บไซต์นี้จัดทำขึ้นเพื่อให้ความรู้ด้านกลิ่นธรรมชาติ การจัดบรรยากาศบ้าน
-            และข้อควรระวังเบื้องต้นเท่านั้น ไม่ใช่คำแนะนำทางการแพทย์ และไม่มีวัตถุประสงค์เพื่อวินิจฉัย บำบัด หรือรักษาโรค
+            เนื้อหาบนเว็บไซต์นี้จัดทำเพื่อให้ความรู้เรื่องกลิ่นและการจัดบรรยากาศบ้าน ไม่ใช่คำแนะนำทางการแพทย์{" "}
+            <Link href="/about#disclosure" className="text-[#F5F2EB] underline underline-offset-4">
+              อ่านบทบาทผู้จัดทำ
+            </Link>
           </p>
         </div>
 

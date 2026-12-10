@@ -149,7 +149,7 @@ export function SafetyCallout({ title = "ข้อควรระวังสำ
       aria-label={title}
       className="mx-auto my-11 max-w-[64ch] border-y border-[#191816] bg-[#F6F3EC] px-6 py-6 sm:px-7 space-y-2.5"
     >
-      <p className="flex items-center gap-2.5 text-[0.875rem] font-medium tracking-[0.05em] text-[#7E5438]">
+      <p className="flex items-center gap-2.5 text-[0.875rem] font-medium text-[#7E5438]">
         <span aria-hidden="true" className="inline-block h-1.5 w-1.5 bg-[#9A6B4C]" />
         <span>{title}</span>
       </p>
@@ -171,13 +171,13 @@ export function MythVsFact({ myth, fact }: MythVsFactProps) {
     >
       <div className="grid divide-y divide-[#E5E0D6] sm:grid-cols-2 sm:divide-x sm:divide-y-0">
         <div className="space-y-2 py-6 sm:pr-6">
-          <p className="text-[0.875rem] font-medium tracking-[0.05em] text-[#7E5438]">
+          <p className="text-[0.875rem] font-medium text-[#7E5438]">
             ความเชื่อที่พบบ่อย
           </p>
           <p className="text-[1.0625rem] leading-[1.82] text-[#191816]">{myth}</p>
         </div>
         <div className="space-y-2 py-6 sm:pl-6">
-          <p className="text-[0.875rem] font-medium tracking-[0.05em] text-[#465645]">
+          <p className="text-[0.875rem] font-medium text-[#465645]">
             ข้อเท็จจริงที่ควรรู้
           </p>
           <p className="text-[1.0625rem] leading-[1.82] text-[#191816]">{fact}</p>
@@ -198,7 +198,7 @@ export function KeyTakeaway({ title = "บทสรุปท้ายเรื�
       aria-label={title}
       className="mx-auto my-11 max-w-[64ch] space-y-3 border-y border-[#E5E0D6] py-7"
     >
-      <p className="text-[0.875rem] tracking-[0.06em] text-[#5E5951]">{title}</p>
+      <p className="text-[0.875rem] text-[#5E5951]">{title}</p>
       <div className="space-y-2 font-serif text-[1.25rem] leading-[1.72] text-[#191816]">
         {children}
       </div>

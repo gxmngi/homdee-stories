@@ -13,7 +13,7 @@ import { EDITORIAL_PHOTOS } from "@/lib/media";
 const SCENT_FAMILIES = [
   {
     index: "01",
-    titleEn: "Citrus & Fresh",
+    titleEn: "ตระกูลส้ม",
     titleTh: "ส้มและเปลือกผลไม้",
     sensoryNotes: "สว่าง · โปร่ง · ตื่นตัว",
     origin: "เปลือกผลไม้ซิตรัสสด — เหมาะกับแสงเช้าและห้องนั่งเล่น",
@@ -22,7 +22,7 @@ const SCENT_FAMILIES = [
   },
   {
     index: "02",
-    titleEn: "Floral & Soft",
+    titleEn: "ตระกูลดอกไม้",
     titleTh: "ดอกไม้และกลีบดอก",
     sensoryNotes: "นุ่มนวล · ละมุน · อ่อนโยน",
     origin: "ช่อดอกไม้ธรรมชาติ — เหมาะกับช่วงเย็นและมุมพักใจ",
@@ -31,7 +31,7 @@ const SCENT_FAMILIES = [
   },
   {
     index: "03",
-    titleEn: "Woody & Resin",
+    titleEn: "ตระกูลไม้",
     titleTh: "เนื้อไม้และยางไม้",
     sensoryNotes: "อบอุ่น · สงบ · มั่นคง",
     origin: "แก่นไม้และเปลือกไม้ — เหมาะกับมุมอ่านหนังสือยามบ่าย",
@@ -40,7 +40,7 @@ const SCENT_FAMILIES = [
   },
   {
     index: "04",
-    titleEn: "Herbal & Mint",
+    titleEn: "ตระกูลสมุนไพร",
     titleTh: "ใบสมุนไพรสด",
     sensoryNotes: "โปร่งเย็น · สะอาด · สดชื่น",
     origin: "ใบสมุนไพรและกิ่งเขียว — เหมาะกับโต๊ะทำงานระหว่างวัน",
@@ -61,7 +61,7 @@ export function BotanicalScentIndexSection() {
       <div className="mx-auto max-w-[1260px] space-y-12 px-6 md:px-12">
         <div className="grid items-end gap-5 lg:grid-cols-12">
           <div className="space-y-2 lg:col-span-7">
-            <p className="text-[0.875rem] tracking-[0.06em] text-[#5E5951]">สารบัญพืชหอม</p>
+            <p className="text-[0.875rem] text-[#5E5951]">สารบัญพืชหอม</p>
             <h2 id="scent-index-heading" className="text-[#191816]">
               <MaskedTextReveal>รู้จัก 4 ตระกูลกลิ่นจากพืชธรรมชาติ</MaskedTextReveal>
             </h2>
@@ -112,7 +112,7 @@ export function BotanicalScentIndexSection() {
                   <h3 className="font-serif text-[1.3125rem] font-normal leading-[1.38] text-[#191816] transition-colors duration-250 group-hover:text-[#465645]">
                     {family.titleTh}
                   </h3>
-                  <p className="text-[0.875rem] font-medium tracking-[0.03em] text-[#7E5438] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5">
+                  <p className="text-[0.875rem] font-medium text-[#7E5438] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5">
                     {family.sensoryNotes}
                   </p>
                   <p className="text-[1rem] font-normal leading-[1.78] text-[#4A4640]">

@@ -29,7 +29,7 @@ const NOTE_LAYERS: readonly [NoteLayer, ...NoteLayer[]] = [
     id: "top",
     index: "01",
     timeWindow: "0–15 นาทีแรก",
-    titleEn: "Top Notes",
+    titleEn: "กลิ่นต้น",
     titleTh: "กลิ่นต้น — คำทักทายแรกของอากาศ",
     sensory: "สว่าง · โปร่ง · ระเหยไว",
     botanicals: "เปลือกส้ม มะกรูด เลมอน ใบมิ้นต์สด",
@@ -44,7 +44,7 @@ const NOTE_LAYERS: readonly [NoteLayer, ...NoteLayer[]] = [
     id: "heart",
     index: "02",
     timeWindow: "15–60 นาที",
-    titleEn: "Heart Notes",
+    titleEn: "กลิ่นกลาง",
     titleTh: "กลิ่นกลาง — หัวใจที่ประคองความสมดุล",
     sensory: "นุ่มนวล · ละมุน · กลมกล่อม",
     botanicals: "ดอกลาเวนเดอร์ คาโมมายล์ เจอเรเนียม โรสแมรี",
@@ -59,7 +59,7 @@ const NOTE_LAYERS: readonly [NoteLayer, ...NoteLayer[]] = [
     id: "base",
     index: "03",
     timeWindow: "2–6 ชั่วโมง",
-    titleEn: "Base Notes",
+    titleEn: "กลิ่นฐาน",
     titleTh: "กลิ่นฐาน — ความสงบที่หลงเหลืออยู่ท้ายสุด",
     sensory: "อบอุ่น · นิ่งลึก · มั่นคง",
     botanicals: "แก่นไม้ซีดาร์ แซนดัลวูด รากหญ้าแฝก ยางไม้ธรรมชาติ",
@@ -98,9 +98,7 @@ export function InteractiveOlfactoryPyramidSection() {
       <div className="mx-auto max-w-[1260px] space-y-12 px-6 md:px-12">
         {/* Minimalist Asymmetric Header */}
         <div className="max-w-xl space-y-2.5">
-          <p className="font-serif text-[0.9375rem] italic text-[#6B655C]">
-            Olfactory Architecture
-          </p>
+          <p className="font-serif text-[0.9375rem] text-[#6B655C]">สถาปัตยกรรมของกลิ่น</p>
           <h2 id="olfactory-pyramid-heading" className="text-[#191816]">
             <MaskedTextReveal>จังหวะการคลี่คลายของกลิ่น ต้น กลาง และฐาน</MaskedTextReveal>
           </h2>
@@ -150,7 +148,7 @@ export function InteractiveOlfactoryPyramidSection() {
                       style={{
                         fontFamily: "var(--font-serif)",
                         fontSize: "12.5px",
-                        letterSpacing: "0.06em",
+                        letterSpacing: "0",
                       }}
                     >
                       {layer.index} · {layer.timeWindow}
@@ -163,7 +161,7 @@ export function InteractiveOlfactoryPyramidSection() {
                       style={{
                         fontFamily: "var(--font-serif)",
                         fontSize: "19px",
-                        fontStyle: isActive ? "italic" : "normal",
+                        fontStyle: "normal",
                       }}
                     >
                       {layer.titleEn}
@@ -196,8 +194,7 @@ export function InteractiveOlfactoryPyramidSection() {
                     }`}
                   >
                     <span>
-                      <span className="font-serif italic">{layer.index}</span>{" "}
-                      {layer.titleEn.split(" ")[0]}
+                      <span className="font-serif">{layer.index}</span> {layer.titleEn}
                     </span>
                     {isActive && (
                       <motion.span
@@ -237,7 +234,7 @@ export function InteractiveOlfactoryPyramidSection() {
                 </div>
                 <p className="flex items-center justify-between text-[0.875rem] text-[#6B655C]">
                   <span>{activeLayer.sensory}</span>
-                  <span className="font-serif italic">{activeLayer.titleEn}</span>
+                  <span className="font-serif">{activeLayer.titleEn}</span>
                 </p>
               </div>
 
@@ -252,7 +249,7 @@ export function InteractiveOlfactoryPyramidSection() {
                   <h3 className="font-serif text-[1.4375rem] font-normal leading-[1.38] text-[#191816]">
                     {activeLayer.titleTh}
                   </h3>
-                  <span className="shrink-0 font-serif text-[0.9375rem] italic text-[#7E5438]">
+                  <span className="shrink-0 font-serif text-[0.9375rem] text-[#7E5438]">
                     {activeLayer.timeWindow}
                   </span>
                 </div>
@@ -263,13 +260,13 @@ export function InteractiveOlfactoryPyramidSection() {
 
                 <dl className="grid grid-cols-1 gap-4 border-y border-[#E5E0D6] py-4 text-[1rem] sm:grid-cols-2 sm:gap-6">
                   <div>
-                    <dt className="text-[0.875rem] tracking-[0.04em] text-[#6B655C]">
+                    <dt className="text-[0.875rem] text-[#6B655C]">
                       ตัวอย่างพืชหอม
                     </dt>
                     <dd className="mt-1 text-[#191816]">{activeLayer.botanicals}</dd>
                   </div>
                   <div>
-                    <dt className="text-[0.875rem] tracking-[0.04em] text-[#6B655C]">
+                    <dt className="text-[0.875rem] text-[#6B655C]">
                       จังหวะที่เหมาะกับบ้าน
                     </dt>
                     <dd className="mt-1 text-[#191816]">{activeLayer.roomMoment}</dd>

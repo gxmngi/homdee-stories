@@ -5,7 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
-import { EDITORIAL_PHOTOS, getArticleCover } from "@/lib/media";
+import { getArticleCover } from "@/lib/media";
+import { WORKSHOP_ENABLED } from "@/lib/features";
+import { ThaiPhrases } from "@/components/ui/ThaiText";
 import { PILLAR_LABELS, type ArticlePillar, type ArticleSummary } from "@/lib/article-types";
 import { formatThaiShortDate } from "@/lib/format-date";
 import { CALM_EASE, HERO_EASE, TAB_SPRING } from "@/lib/motion-tokens";
@@ -27,8 +29,12 @@ const HERO_SLIDES = [
   {
     id: "slide-1",
     indexLabel: "01",
-    videoSrc: "/videos/hero-ritual-tea.mp4",
-    photo: EDITORIAL_PHOTOS.heroSlide1,
+    video: {
+      mp4: "/videos/hero-ritual-tea.mp4",
+      webm: "/videos/hero-ritual-tea.webm",
+      mobile: "/videos/hero-ritual-tea-sm.mp4",
+    },
+    poster: "/videos/posters/hero-ritual-tea.jpg",
     sensoryCue: "พิธีกรรมแสงเช้า · ชาร้อนสีอำพัน เปลือกส้ม และผ้าลินินทอมือ",
     title: "เพราะทุกกลิ่น มีเรื่องเล่าและเหตุผลในตัวเอง",
     ctaLabel: "อ่านเรื่องนี้",
@@ -37,8 +43,12 @@ const HERO_SLIDES = [
   {
     id: "slide-2",
     indexLabel: "02",
-    videoSrc: "/videos/hero-crystal-bloom.mp4",
-    photo: EDITORIAL_PHOTOS.heroSlide2,
+    video: {
+      mp4: "/videos/hero-crystal-bloom.mp4",
+      webm: "/videos/hero-crystal-bloom.webm",
+      mobile: "/videos/hero-crystal-bloom-sm.mp4",
+    },
+    poster: "/videos/posters/hero-crystal-bloom.jpg",
     sensoryCue: "แสงหักเหและละอองกลิ่น · 4 ตระกูลกลิ่นจากพืชธรรมชาติ",
     title: "รู้จัก 4 ตระกูลกลิ่นจากพืชธรรมชาติ และจังหวะของบ้าน",
     ctaLabel: "อ่านเรื่องนี้",
@@ -47,12 +57,16 @@ const HERO_SLIDES = [
   {
     id: "slide-3",
     indexLabel: "03",
-    videoSrc: "/videos/hero-morning-leaves.mp4",
-    photo: EDITORIAL_PHOTOS.heroSlide3,
+    video: {
+      mp4: "/videos/hero-morning-leaves.mp4",
+      webm: "/videos/hero-morning-leaves.webm",
+      mobile: "/videos/hero-morning-leaves-sm.mp4",
+    },
+    poster: "/videos/posters/hero-morning-leaves.jpg",
     sensoryCue: "แสงแดดผ่านใบไม้ · เวิร์กช็อปกลุ่มเล็กจำกัด 20 ที่นั่ง",
     title: "Discover Your Scent — ค้นหาโทนกลิ่นที่ใช่สำหรับคุณ",
-    ctaLabel: "ดูรายละเอียดกิจกรรม",
-    href: "/workshop",
+    ctaLabel: WORKSHOP_ENABLED ? "ดูรายละเอียดกิจกรรม" : "สำรวจโทนกลิ่น",
+    href: WORKSHOP_ENABLED ? "/workshop" : "/quiz",
   },
 ] as const;
 
@@ -83,11 +97,14 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
     target: heroContainerRef,
     offset: ["start start", "end start"],
   });
-  const heroParallaxY = useTransform(heroScrollProgress, [0, 1], [0, 40]);
+  const heroParallaxY = useTransform(heroScrollProgress, [0, 1], [0, 10]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- client-only hero progress mount gate
     setMounted(true);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setVideoPaused(true);
+    }
   }, []);
 
   const slide = HERO_SLIDES[activeSlide] ?? HERO_SLIDES[0];
@@ -158,15 +175,17 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
       <div className="mx-auto max-w-[1260px] px-6 md:px-12">
         {/* Clean Magazine Masthead (Enhanced 4-Framework Scale Contrast + Terracotta Accent) */}
         <header className="pt-5 pb-4 text-center sm:pt-6 sm:pb-5 lg:pt-6 lg:pb-5">
-          <p className="inline-flex items-center gap-2 font-serif text-[0.875rem] italic tracking-[0.08em] text-[#8E5634]">
+          <p className="inline-flex items-center gap-2 font-serif text-[0.875rem] text-[#8E5634]">
             <span
               aria-hidden="true"
               className="inline-block h-1.5 w-1.5 rounded-full bg-[#C48A5A]"
             />
-            <span>Issue 01 — Botanical Journal</span>
+            <span>ฉบับที่ 01 — บันทึกพฤกษศาสตร์</span>
           </p>
-          <h1 className="mt-1 font-serif text-[2.35rem] font-normal leading-[1.3] tracking-[-0.018em] text-[#191816] sm:text-[2.95rem] lg:text-[3.5rem]">
-            <MaskedTextReveal immediate>หอมดี มีเรื่องเล่า</MaskedTextReveal>
+          <h1 className="mt-1 font-serif text-[2.35rem] font-normal leading-[1.3] text-[#191816] sm:text-[2.95rem] lg:text-[3.5rem]">
+            <MaskedTextReveal immediate>
+              <ThaiPhrases text="หอมดี มีเรื่องเล่า" />
+            </MaskedTextReveal>
           </h1>
           <motion.p
             initial={{ opacity: 0, y: 6 }}
@@ -203,33 +222,35 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
           >
             <motion.div
               style={prefersReducedMotion ? { y: 0 } : { y: heroParallaxY }}
-              className={`absolute inset-0 ${prefersReducedMotion ? "" : "scale-[1.05]"}`}
+              className={`absolute inset-0 ${prefersReducedMotion ? "" : "scale-[1.02]"}`}
             >
               <AnimatePresence initial={false} mode="sync">
                 <motion.div
                   key={slide.id}
-                  initial={{ opacity: 0, scale: 1.03 }}
-                  animate={{ opacity: 1, scale: 1.0 }}
+                  initial={{ opacity: 1, scale: 1.015 }}
+                  animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{
-                    opacity: { duration: 0.85, ease: HERO_EASE },
-                    scale: { duration: 1.6, ease: CALM_EASE },
+                    opacity: { duration: 0.45, ease: HERO_EASE },
+                    scale: { duration: 0.7, ease: CALM_EASE },
                   }}
                   className="absolute inset-0"
                 >
                   <video
                     ref={activeVideoRef}
-                    key={slide.videoSrc}
+                    key={slide.id}
                     autoPlay={!videoPaused}
                     muted
                     loop
                     playsInline
-                    preload="auto"
-                    poster={slide.photo.src}
+                    preload={activeSlide === 0 ? "metadata" : "none"}
+                    poster={slide.poster}
                     aria-label={slide.sensoryCue}
-                    className="h-full w-full object-cover brightness-[0.92] contrast-[1.04] saturate-[1.04]"
+                    className="absolute inset-0 h-full w-full object-cover brightness-[0.92] contrast-[1.04] saturate-[1.04]"
                   >
-                    <source src={slide.videoSrc} type="video/mp4" />
+                    <source src={slide.video.mobile} type="video/mp4" media="(max-width: 767px)" />
+                    <source src={slide.video.webm} type="video/webm" media="(min-width: 768px)" />
+                    <source src={slide.video.mp4} type="video/mp4" media="(min-width: 768px)" />
                   </video>
                 </motion.div>
               </AnimatePresence>
@@ -239,20 +260,20 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
             <div className="absolute top-4 right-4 z-[3] md:top-6 md:right-6">
               <button
                 type="button"
-                onClick={() => setVideoPaused((p) => !p)}
-                aria-pressed={videoPaused}
+                onClick={() => setVideoPaused((paused) => !paused)}
+                aria-pressed={!videoPaused}
                 aria-label={videoPaused ? "เล่นวิดีโอพื้นหลัง" : "พักวิดีโอพื้นหลัง"}
-                className="tactile-press inline-flex min-h-11 items-center gap-2 rounded-full border border-white/30 bg-black/40 px-4 py-1.5 text-[0.8125rem] tracking-[0.03em] !text-white/95 backdrop-blur-md transition-colors hover:border-white/60 hover:bg-black/60"
+                className="tactile-press inline-flex min-h-11 items-center gap-2 rounded-full border border-white/30 bg-black/40 px-4 py-1.5 text-[0.8125rem] !text-white/95 backdrop-blur-md transition-colors hover:border-white/60 hover:bg-black/60"
               >
-                {videoPaused ? (
-                  <>
-                    <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>เล่นวิดีโอ</span>
-                  </>
-                ) : (
+                {!videoPaused ? (
                   <>
                     <Pause className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>พักวิดีโอ</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>เล่นวิดีโอ</span>
                   </>
                 )}
               </button>
@@ -272,15 +293,15 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
             <div className="absolute right-6 bottom-16 left-6 z-[2] max-w-[700px] sm:right-36 sm:bottom-12 md:bottom-12 md:left-12">
               <motion.div
                 key={slide.id}
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 1, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.56, ease: CALM_EASE }}
+                transition={{ duration: 0.4, ease: CALM_EASE }}
               >
-                <p className="mb-2.5 text-[0.875rem] font-normal tracking-[0.04em] !text-[#F2DEC8]">
-                  <span className="font-serif italic">{slide.indexLabel}</span> · {slide.sensoryCue}
+                <p className="mb-2.5 text-[0.875rem] font-normal !text-[#F2DEC8]">
+                  <span className="font-serif">{slide.indexLabel}</span> · {slide.sensoryCue}
                 </p>
-                <h2 className="font-serif text-[1.55rem] font-normal leading-[1.34] !text-white text-balance md:text-[2.25rem]">
-                  {slide.title}
+                <h2 className="font-serif text-[1.55rem] font-normal leading-[1.34] !text-white md:text-[2.25rem]">
+                  <ThaiPhrases text={slide.title} />
                 </h2>
                 <Link
                   href={slide.href}
@@ -388,7 +409,7 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
           <div
             role="tablist"
             aria-label="หมวดหมู่เรื่องเล่า"
-            className="no-scrollbar flex flex-nowrap items-center justify-start gap-x-8 overflow-x-auto py-1 text-[0.9375rem] tracking-[0.03em] md:justify-center md:gap-x-10"
+            className="no-scrollbar flex flex-nowrap items-center justify-start gap-x-8 overflow-x-auto py-1 text-[0.9375rem] md:justify-center md:gap-x-10"
           >
             {CATEGORY_TABS.map((tab) => {
               const isActive = activeFilter === tab.key;
@@ -430,7 +451,7 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
               <article className="group grid grid-cols-1 items-center gap-10 border-b border-[#E5E0D6] pb-14 lg:grid-cols-12">
                 <Link href={`/articles/${leadArticle.slug}`} className="block lg:col-span-7">
                   <CurtainReveal>
-                    <ParallaxFrame intensity={14} className="aspect-[3/2] w-full bg-[#F2EFE9]">
+                    <ParallaxFrame intensity={6} className="aspect-[3/2] w-full bg-[#F2EFE9]">
                       <Image
                         src={getArticleCover(leadArticle.slug).src}
                         alt={getArticleCover(leadArticle.slug).alt}
@@ -443,7 +464,7 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
                 </Link>
 
                 <div className="space-y-4 lg:col-span-5">
-                  <div className="flex items-baseline justify-between text-[0.875rem] tracking-[0.04em] text-[#5E5951]">
+                  <div className="flex items-baseline justify-between text-[0.875rem] text-[#5E5951]">
                     <span>{PILLAR_LABELS[leadArticle.pillar].series}</span>
                     <time
                       dateTime={leadArticle.publishedAt}
@@ -459,7 +480,7 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
                         href={`/articles/${leadArticle.slug}`}
                         className="transition-colors duration-200 group-hover:text-[#465645]"
                       >
-                        {leadArticle.title}
+                        <ThaiPhrases text={leadArticle.title} />
                       </Link>
                     </MaskedTextReveal>
                   </h2>
@@ -519,7 +540,7 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
                       </div>
 
                       <div className="flex items-baseline justify-between gap-3 border-t border-[#E5E0D6]/70 pt-3">
-                        <span className="text-[0.875rem] tracking-[0.04em] text-[#5E5951]">
+                        <span className="text-[0.875rem] text-[#5E5951]">
                           {PILLAR_LABELS[article.pillar].series}
                         </span>
                         <time
@@ -552,8 +573,8 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
           >
             <div className="mx-auto grid max-w-[960px] grid-cols-1 items-start gap-6 md:grid-cols-12">
               <div className="md:col-span-4">
-                <p className="font-serif text-[0.875rem] italic tracking-[0.06em] text-[#8E5634]">
-                  Editor&apos;s Note · ที่มาของหอมดีฯ
+                <p className="font-serif text-[0.875rem] text-[#8E5634]">
+                  บันทึกจากผู้จัดทำ · ที่มาของหอมดีฯ
                 </p>
                 <h2 className="mt-1.5 font-serif text-[1.5rem] font-normal leading-[1.35] text-[#191816]">
                   พื้นที่เรื่องกลิ่นที่เริ่มจากความอยากเข้าใจ ไม่ใช่การเร่งขาย
@@ -566,7 +587,7 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
                   ในจังหวะที่คุณพร้อมเสมอครับ”
                 </p>
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-                  <span className="font-serif text-[0.9375rem] italic text-[#6B655C]">
+                  <span className="font-serif text-[0.9375rem] text-[#6B655C]">
                     — ทีมบรรณาธิการ หอมดี มีเรื่องเล่า (ฉบับอภินันทนาการ 01)
                   </span>
                   <Link href="/about" className="editorial-link tactile-press text-[0.9375rem]">

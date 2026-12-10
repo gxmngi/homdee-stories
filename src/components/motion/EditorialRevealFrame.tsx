@@ -24,9 +24,9 @@ export function EditorialRevealFrame({ children, className = "" }: EditorialReve
   return (
     <div ref={ref} className="relative overflow-hidden">
       <motion.div
-        initial={{ scale: 1.05, opacity: 0.88 }}
-        animate={revealed ? { scale: 1, opacity: 1 } : { scale: 1.05, opacity: 0.88 }}
-        transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.88, ease: CALM_EASE }}
+        initial={{ scale: 1.02, opacity: 0.96 }}
+        animate={revealed ? { scale: 1, opacity: 1 } : { scale: 1.02, opacity: 0.96 }}
+        transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.48, ease: CALM_EASE }}
         className={className}
       >
         {children}
@@ -35,7 +35,7 @@ export function EditorialRevealFrame({ children, className = "" }: EditorialReve
         aria-hidden="true"
         initial={{ scaleY: 1 }}
         animate={revealed ? { scaleY: 0 } : { scaleY: 1 }}
-        transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.8, ease: CALM_EASE }}
+        transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.45, ease: CALM_EASE }}
         style={{ transformOrigin: "top center" }}
         className="pointer-events-none absolute inset-0 z-10 bg-[#F2EFE9]"
       />

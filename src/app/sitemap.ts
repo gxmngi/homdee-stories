@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllArticles } from "@/lib/mdx";
 import { SITE_CONFIG } from "@/lib/seo";
+import { WORKSHOP_ENABLED } from "@/lib/features";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -22,12 +23,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.85,
     },
-    {
-      url: `${SITE_CONFIG.url}/workshop`,
-      lastModified: new Date("2026-12-03"),
-      changeFrequency: "weekly",
-      priority: 0.85,
-    },
+    ...(WORKSHOP_ENABLED
+      ? [
+          {
+            url: `${SITE_CONFIG.url}/workshop`,
+            lastModified: new Date("2026-12-03"),
+            changeFrequency: "weekly" as const,
+            priority: 0.85,
+          },
+        ]
+      : []),
     {
       url: `${SITE_CONFIG.url}/about`,
       lastModified: new Date("2026-12-03"),

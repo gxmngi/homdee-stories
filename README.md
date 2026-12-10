@@ -38,3 +38,15 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 ## Brand accounts
 
 The footer TikTok ([@homdee.story](https://www.tiktok.com/@homdee.story)) and Facebook links were verified as the brand's real accounts on 2026-12-10.
+LINE buttons use the owner's Official Account: https://lin.ee/0JY8Ks4
+Instagram is not linked. There is no account yet.
+
+## Environment
+
+See `.env.example`.
+
+- `NEXT_PUBLIC_SITE_URL` — canonical URL for metadata, sitemap, and JSON-LD.
+- `NEXT_PUBLIC_WORKSHOP_ENABLED` — leave unset or `false`. Set to `true` and rebuild to show the workshop again. See `docs/WORKSHOP_PAUSED.md`.
+- `WORKSHOP_REGISTRATION_WEBHOOK_URL` — required before the workshop form may report success.
+
+Image credits: `docs/IMAGE_CREDITS.md`. The files do not name a photographer.

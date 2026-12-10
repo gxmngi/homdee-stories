@@ -21,10 +21,10 @@ export const PROGRESS_SPRING = {
 };
 
 export const DURATION = {
-  micro: 0.22,
-  gentle: 0.68,
-  hero: 0.85,
-  slow: 0.9,
+  micro: 0.18,
+  gentle: 0.42,
+  hero: 0.55,
+  slow: 0.6,
 } as const;
 
 export const STAGGER = {
@@ -33,8 +33,8 @@ export const STAGGER = {
 } as const;
 
 export const OFFSET_Y = {
-  subtle: 8,
-  gentle: 12,
+  subtle: 4,
+  gentle: 6,
 } as const;
 
 export const VIEWPORT_ONCE = {

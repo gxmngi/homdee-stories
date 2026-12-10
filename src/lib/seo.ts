@@ -1,5 +1,17 @@
 import type { Metadata } from "next";
 
+/** Owner's LINE Official Account, decoded from their QR. Do not point buttons elsewhere. */
+export const LINE_OA_URL = "https://lin.ee/0JY8Ks4";
+
+export const SOCIAL_PROFILES = [
+  { label: "TikTok", href: "https://www.tiktok.com/@homdee.story" },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/people/%E0%B8%AB%E0%B8%AD%E0%B8%A1%E0%B8%94%E0%B8%B5-%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%B2/61590656532902/",
+  },
+  { label: "LINE", href: LINE_OA_URL },
+] as const;
+
 export const SITE_CONFIG = {
   name: "หอมดี มีเรื่องเล่า",
   nameEn: "Homdee Stories",
@@ -7,7 +19,7 @@ export const SITE_CONFIG = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://homdeestories.com",
   locale: "th_TH",
   language: "th-TH",
-  lineOaUrl: process.env.NEXT_PUBLIC_LINE_OA_URL ?? "https://line.me/R/ti/p/@homdeestories",
+  lineOaUrl: LINE_OA_URL,
 } as const;
 
 interface PageSeoInput {
@@ -17,6 +29,7 @@ interface PageSeoInput {
   type?: "website" | "article";
   publishedTime?: string;
   modifiedTime?: string;
+  imageAlt?: string;
 }
 
 export function buildPageMetadata({
@@ -28,6 +41,7 @@ export function buildPageMetadata({
   modifiedTime,
 }: PageSeoInput): Metadata {
   const canonicalUrl = new URL(path, SITE_CONFIG.url).toString();
+  const brandedTitle = title.includes(SITE_CONFIG.name) ? title : `${title} · ${SITE_CONFIG.name}`;
 
   return {
     title,
@@ -40,14 +54,14 @@ export function buildPageMetadata({
       locale: SITE_CONFIG.locale,
       url: canonicalUrl,
       siteName: `${SITE_CONFIG.name} (${SITE_CONFIG.nameEn})`,
-      title,
+      title: brandedTitle,
       description,
       ...(publishedTime ? { publishedTime } : {}),
       ...(modifiedTime ? { modifiedTime } : {}),
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: brandedTitle,
       description,
     },
   };
@@ -57,10 +71,30 @@ export function buildWebsiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: `${SITE_CONFIG.name} (${SITE_CONFIG.nameEn})`,
+    name: SITE_CONFIG.name,
+    alternateName: SITE_CONFIG.nameEn,
     url: SITE_CONFIG.url,
     description: SITE_CONFIG.tagline,
     inLanguage: SITE_CONFIG.language,
+    publisher: { "@id": `${SITE_CONFIG.url}/#organization` },
+    potentialAction: {
+      "@type": "SearchAction",
+      target: `${SITE_CONFIG.url}/articles?q={search_term_string}`,
+      "query-input": "required name=search_term_string",
+    },
+  };
+}
+
+export function buildOrganizationJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${SITE_CONFIG.url}/#organization`,
+    name: SITE_CONFIG.name,
+    alternateName: SITE_CONFIG.nameEn,
+    url: SITE_CONFIG.url,
+    description: SITE_CONFIG.tagline,
+    sameAs: SOCIAL_PROFILES.map((profile) => profile.href),
   };
 }
 
@@ -71,6 +105,7 @@ export function buildArticleJsonLd(input: {
   datePublished: string;
   dateModified?: string;
   author: string;
+  image?: string;
 }) {
   return {
     "@context": "https://schema.org",
@@ -78,15 +113,19 @@ export function buildArticleJsonLd(input: {
     headline: input.title,
     description: input.description,
     url: input.url,
+    mainEntityOfPage: input.url,
     datePublished: input.datePublished,
     dateModified: input.dateModified ?? input.datePublished,
+    ...(input.image ? { image: [input.image] } : {}),
     author: {
       "@type": "Organization",
       name: input.author,
+      url: SITE_CONFIG.url,
     },
     publisher: {
       "@type": "Organization",
-      name: `${SITE_CONFIG.name} (${SITE_CONFIG.nameEn})`,
+      name: SITE_CONFIG.name,
+      url: SITE_CONFIG.url,
     },
     inLanguage: SITE_CONFIG.language,
   };

@@ -1,8 +1,5 @@
-"use client";
-
-import { useEffect, useState, type ReactNode } from "react";
-import { buildLineOaUrl, readStoredAttribution } from "@/lib/attribution";
-import { SITE_CONFIG } from "@/lib/seo";
+import type { ReactNode } from "react";
+import { LINE_OA_URL, SITE_CONFIG } from "@/lib/seo";
 
 interface LineOaLinkProps {
   children: ReactNode;
@@ -11,31 +8,16 @@ interface LineOaLinkProps {
   className?: string;
 }
 
-export function LineOaLink({
-  children,
-  fallbackContentId,
-  prefillMessage,
-  className = "",
-}: LineOaLinkProps) {
-  const baseHref = buildLineOaUrl(SITE_CONFIG.lineOaUrl, {}, fallbackContentId, prefillMessage);
-  const [href, setHref] = useState(baseHref);
-
-  useEffect(() => {
-    const stored = readStoredAttribution();
-    const resolved = buildLineOaUrl(
-      SITE_CONFIG.lineOaUrl,
-      stored,
-      fallbackContentId,
-      prefillMessage
-    );
-    if (resolved !== baseHref) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setHref(resolved);
-    }
-  }, [baseHref, fallbackContentId, prefillMessage]);
+/**
+ * Every LINE button points at the owner's Official Account.
+ * If that URL is ever replaced with something else, the button is omitted
+ * rather than shown with a placeholder account.
+ */
+export function LineOaLink({ children, className = "" }: LineOaLinkProps) {
+  if (SITE_CONFIG.lineOaUrl !== LINE_OA_URL) return null;
 
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+    <a href={LINE_OA_URL} target="_blank" rel="noopener noreferrer" className={className}>
       {children}
     </a>
   );

@@ -1,4 +1,4 @@
-import { HomeStudioIntro } from "@/components/motion/HomeStudioIntro";
+import { preload } from "react-dom";
 import { ToastMagazineHome } from "@/components/sections/ToastMagazineHome";
 import { BotanicalScentIndexSection } from "@/components/sections/BotanicalScentIndexSection";
 import { InteractiveOlfactoryPyramidSection } from "@/components/sections/InteractiveOlfactoryPyramidSection";
@@ -14,11 +14,11 @@ export const metadata = buildPageMetadata({
 });
 
 export default function HomePage() {
+  preload("/videos/posters/hero-ritual-tea.jpg", { as: "image", fetchPriority: "high" });
   const articles = getAllArticles();
 
   return (
     <>
-      <HomeStudioIntro />
       <ToastMagazineHome articles={articles} />
       <BotanicalScentIndexSection />
       <InteractiveOlfactoryPyramidSection />
