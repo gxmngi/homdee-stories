@@ -7,12 +7,7 @@ import { ReadingProgressBar } from "@/components/motion/ReadingProgressBar";
 import { mdxComponents } from "@/components/mdx/MdxComponents";
 import { getArticleCover } from "@/lib/media";
 import { formatThaiEditorialDate, formatThaiShortDate } from "@/lib/format-date";
-import {
-  getAllArticles,
-  getArticleBySlug,
-  getRelatedArticles,
-  PILLAR_LABELS,
-} from "@/lib/mdx";
+import { getAllArticles, getArticleBySlug, getRelatedArticles, PILLAR_LABELS } from "@/lib/mdx";
 import { buildArticleJsonLd, buildPageMetadata, SITE_CONFIG } from "@/lib/seo";
 
 interface ArticleDetailPageProps {
@@ -92,9 +87,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
 
         {/* TOAST-Inspired Centered Editorial Header */}
         <header className="mx-auto mt-10 mb-12 max-w-[780px] space-y-4 text-center">
-          <p className="font-serif text-[0.9375rem] font-medium text-[#191816]">
-            หอมดี มีเรื่องเล่า
-          </p>
+          <p className="font-serif text-[0.9375rem] font-medium text-[#191816]">หอมดี มีเรื่องเล่า</p>
 
           <time
             dateTime={article.publishedAt}

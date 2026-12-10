@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 
 export type FontScale = "normal" | "large" | "xlarge";
 
@@ -49,9 +42,7 @@ export function FontScaleProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <FontScaleContext.Provider value={{ scale, setScale }}>
-      {children}
-    </FontScaleContext.Provider>
+    <FontScaleContext.Provider value={{ scale, setScale }}>{children}</FontScaleContext.Provider>
   );
 }
 

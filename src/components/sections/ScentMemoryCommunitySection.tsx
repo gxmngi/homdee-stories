@@ -44,6 +44,7 @@ export function ScentMemoryCommunitySection() {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved === "fresh" || saved === "warm") {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate poll choice from localStorage after mount
         setSelected(saved);
       }
     } catch {

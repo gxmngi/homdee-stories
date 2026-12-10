@@ -35,9 +35,7 @@ export function extractAttributionFromSearch(
   const utm_campaign = sanitizeParam(params.get("utm_campaign"));
   const utm_content = sanitizeParam(params.get("utm_content"));
   const contentId =
-    sanitizeParam(params.get("cid")) ??
-    sanitizeParam(params.get("content_id")) ??
-    utm_content;
+    sanitizeParam(params.get("cid")) ?? sanitizeParam(params.get("content_id")) ?? utm_content;
 
   const ctx: AttributionContext = {};
   if (utm_source) ctx.utm_source = utm_source;
@@ -66,10 +64,10 @@ export function persistAttribution(incoming: AttributionContext): AttributionCon
   const existing = readStoredAttribution();
   const hasIncomingTracking = Boolean(
     incoming.utm_source ||
-      incoming.utm_medium ||
-      incoming.utm_campaign ||
-      incoming.utm_content ||
-      incoming.contentId
+    incoming.utm_medium ||
+    incoming.utm_campaign ||
+    incoming.utm_content ||
+    incoming.contentId
   );
 
   const merged: AttributionContext = hasIncomingTracking

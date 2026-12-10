@@ -18,8 +18,11 @@ const EXPERIENCE_LINKS = [
 ] as const;
 
 const SOCIAL_CHANNELS = [
-  { label: "TikTok", href: "https://www.tiktok.com/@homdeestories" },
-  { label: "Facebook", href: "https://www.facebook.com/homdeestories" },
+  { label: "TikTok", href: "https://www.tiktok.com/@homdee.story" },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/people/%E0%B8%AB%E0%B8%AD%E0%B8%A1%E0%B8%94%E0%B8%B5-%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%B2/61590656532902/",
+  },
   { label: "Instagram", href: "https://www.instagram.com/homdeestories" },
 ] as const;
 
@@ -40,8 +43,8 @@ export function SiteFooter() {
               </p>
             </div>
             <p className="max-w-sm text-[1rem] leading-[1.82] text-[#D7D1C6]">
-              พื้นที่ให้ความรู้เรื่องกลิ่นธรรมชาติ การจัดบรรยากาศบ้าน
-              และข้อควรระวังสำหรับผู้อ่านทุกช่วงวัย ตั้งแต่วัยเด็กจนถึงผู้สูงอายุ
+              พื้นที่ให้ความรู้เรื่องกลิ่นธรรมชาติ การจัดบรรยากาศบ้าน และข้อควรระวังสำหรับผู้อ่านทุกช่วงวัย
+              ตั้งแต่วัยเด็กจนถึงผู้สูงอายุ
             </p>
             <div>
               <LineOaLink

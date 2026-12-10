@@ -113,13 +113,10 @@ export function EditorialFeaturePairSection() {
                 id="stationery-quiz-heading"
                 className="font-serif text-[1.6875rem] font-normal leading-[1.38] text-[#191816] md:text-[1.9375rem]"
               >
-                <MaskedTextReveal>
-                  ค้นหาโทนกลิ่นที่ใช่ และบันทึก Scent Passport ประจำตัว
-                </MaskedTextReveal>
+                <MaskedTextReveal>ค้นหาโทนกลิ่นที่ใช่ และบันทึก Scent Passport ประจำตัว</MaskedTextReveal>
               </h2>
               <p className="max-w-[56ch] text-[1.125rem] font-normal leading-[1.85] text-[#4A4640]">
-                คำถามสั้นๆ 5 ข้อเกี่ยวกับช่วงเวลาและบรรยากาศที่คุณสบายใจ
-                เพื่อสรุปตระกูลกลิ่นหลักและแนวทางจัดมุมพักในบ้าน
+                คำถามสั้นๆ 5 ข้อเกี่ยวกับช่วงเวลาและบรรยากาศที่คุณสบายใจ เพื่อสรุปตระกูลกลิ่นหลักและแนวทางจัดมุมพักในบ้าน
               </p>
             </div>
 
@@ -159,7 +156,8 @@ export function EditorialFeaturePairSection() {
                 คู่มือเริ่มต้นรู้จักกลิ่นธรรมชาติ วิธีอ่านฉลาก และข้อควรระวังสำหรับมือใหม่
               </h3>
               <p className="text-[1.125rem] font-normal leading-[1.85] text-[#4A4640]">
-                สรุป 4 ตระกูลกลิ่นและเช็กลิสต์ความปลอดภัยในบ้านในเล่มเดียว ขอรับฟรีได้ทันทีทาง LINE OA โดยไม่มีเงื่อนไขการซื้อสินค้า
+                สรุป 4 ตระกูลกลิ่นและเช็กลิสต์ความปลอดภัยในบ้านในเล่มเดียว ขอรับฟรีได้ทันทีทาง LINE OA
+                โดยไม่มีเงื่อนไขการซื้อสินค้า
               </p>
             </div>
             <div className="lg:col-span-4 lg:text-right">

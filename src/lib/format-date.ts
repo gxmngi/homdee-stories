@@ -28,7 +28,9 @@ const THAI_MONTHS_SHORT = [
   "ธ.ค.",
 ] as const;
 
-function parseIsoDate(isoDate?: string): { day: number; monthIndex: number; buddhistYear: number } | null {
+function parseIsoDate(
+  isoDate?: string
+): { day: number; monthIndex: number; buddhistYear: number } | null {
   if (!isoDate) return null;
   const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(isoDate.trim());
   if (!match) return null;

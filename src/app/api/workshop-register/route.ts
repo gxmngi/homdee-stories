@@ -34,10 +34,7 @@ export async function POST(request: Request) {
   }
 
   if (!body || typeof body !== "object") {
-    return NextResponse.json(
-      { ok: false, error: "ไม่พบข้อมูลการลงทะเบียน" },
-      { status: 400 }
-    );
+    return NextResponse.json({ ok: false, error: "ไม่พบข้อมูลการลงทะเบียน" }, { status: 400 });
   }
 
   const raw = body as Record<string, unknown>;

@@ -46,11 +46,7 @@ export function FontScaleToggle({ variant = "light" }: FontScaleToggleProps) {
   const isDark = variant === "dark-bar";
 
   return (
-    <div
-      role="group"
-      aria-label="ปรับขนาดตัวอักษร"
-      className="inline-flex items-center gap-1"
-    >
+    <div role="group" aria-label="ปรับขนาดตัวอักษร" className="inline-flex items-center gap-1">
       <span
         className={`mr-1.5 text-[0.8125rem] font-normal tracking-[0.02em] antialiased ${
           isDark ? "text-[#E5E0D6]" : "text-[var(--color-text-secondary)]"
