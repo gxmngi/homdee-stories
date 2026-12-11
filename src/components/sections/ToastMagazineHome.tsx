@@ -231,8 +231,8 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{
-                    opacity: { duration: 0.45, ease: HERO_EASE },
-                    scale: { duration: 0.7, ease: CALM_EASE },
+                    opacity: { duration: 0.85, ease: HERO_EASE },
+                    scale: { duration: 1.6, ease: CALM_EASE },
                   }}
                   className="absolute inset-0"
                 >
