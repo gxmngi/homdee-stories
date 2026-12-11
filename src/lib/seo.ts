@@ -16,7 +16,7 @@ export const SITE_CONFIG = {
   name: "หอมดี มีเรื่องเล่า",
   nameEn: "Homdee Stories",
   tagline: "พื้นที่ความรู้เรื่องกลิ่นธรรมชาติ การจัดบรรยากาศบ้าน และข้อควรระวังสำหรับทุกวัย",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://homdeestories.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   locale: "th_TH",
   language: "th-TH",
   lineOaUrl: LINE_OA_URL,

@@ -8,30 +8,30 @@
 
 **ไม่ทราบช่างภาพหรือแหล่งที่มา (ไฟล์ไม่มีข้อมูลผู้ถ่าย)**
 
-| ไฟล์ | ใช้ในเว็บ |
-| --- | --- |
-| `hero-botanical-scent.jpg` | ทะเบียนภาพ hero slide 1 |
-| `hero-slide-2.jpg` | ทะเบียนภาพ hero slide 2 |
-| `hero-slide-3.jpg` | ทะเบียนภาพ hero slide 3 |
-| `hero-warm-botanical-table.jpg` | อยู่ในโฟลเดอร์ ไม่ได้ถูกอ้างใน `src/lib/media.ts` |
-| `scent-citrus-warm.jpg` | ตระกูลส้ม |
-| `scent-citrus.jpg` | อยู่ในโฟลเดอร์ ไม่ได้ถูกอ้าง |
-| `scent-floral-warm.jpg` | ตระกูลดอกไม้ |
-| `scent-floral.jpg` | อยู่ในโฟลเดอร์ ไม่ได้ถูกอ้าง |
-| `scent-woody.jpg` | ตระกูลไม้ |
-| `scent-woody-warm.jpg` | อยู่ในโฟลเดอร์ ไม่ได้ถูกอ้าง |
-| `scent-herbal.jpg` | ตระกูลสมุนไพร |
-| `article-notes-warm.jpg` | ปกบทความโน้ตกลิ่น |
-| `article-1.jpg` | อยู่ในโฟลเดอร์ ไม่ได้ถูกอ้าง |
-| `article-2.jpg` | ปกบทความน้ำมันหอมระเหยกับหัวน้ำหอม |
-| `article-3.jpg` | ปกบทความมุมอ่านหนังสือ |
-| `article-home-warm.jpg` | ปกบทความบ้านหลายวัย |
-| `article-home-light.jpg` | อยู่ในโฟลเดอร์ ไม่ได้ถูกอ้าง |
-| `article-safety-warm.jpg` | ปกบทความเด็กและสัตว์เลี้ยง |
-| `article-4.jpg` `article-5.jpg` `article-6.jpg` | อยู่ในโฟลเดอร์ ไม่ได้ถูกอ้าง |
-| `workshop-table-warm.jpg` | ภาพกิจกรรม (ซ่อนพร้อมเวิร์กช็อป) |
-| `workshop-table.jpg` | อยู่ในโฟลเดอร์ ไม่ได้ถูกอ้าง |
+| ไฟล์                                             | ใช้ในเว็บ                                    |
+| ----------------------------------------------- | ------------------------------------------ |
+| `hero-botanical-scent.jpg`                      | ทะเบียนภาพ hero slide 1                     |
+| `hero-slide-2.jpg`                              | ทะเบียนภาพ hero slide 2                     |
+| `hero-slide-3.jpg`                              | ทะเบียนภาพ hero slide 3                     |
+| `hero-warm-botanical-table.jpg`                 | อยู่ในโฟลเดอร์ ไม่ได้ถูกอ้างใน `src/lib/media.ts` |
+| `scent-citrus-warm.jpg`                         | อยู่ในโฟลเดอร์ ไม่ได้ถูกอ้าง                      |
+| `scent-citrus.jpg`                              | ตระกูลส้ม                                    |
+| `scent-floral-warm.jpg`                         | ตระกูลดอกไม้                                 |
+| `scent-floral.jpg`                              | อยู่ในโฟลเดอร์ ไม่ได้ถูกอ้าง                      |
+| `scent-woody.jpg`                               | ตระกูลไม้                                    |
+| `scent-woody-warm.jpg`                          | อยู่ในโฟลเดอร์ ไม่ได้ถูกอ้าง                      |
+| `scent-herbal.jpg`                              | ตระกูลสมุนไพร                                |
+| `article-notes-warm.jpg`                        | ปกบทความโน้ตกลิ่น                             |
+| `article-1.jpg`                                 | อยู่ในโฟลเดอร์ ไม่ได้ถูกอ้าง                      |
+| `article-2.jpg`                                 | ปกบทความน้ำมันหอมระเหยกับหัวน้ำหอม              |
+| `article-3.jpg`                                 | ปกบทความมุมอ่านหนังสือ                         |
+| `article-home-warm.jpg`                         | ปกบทความบ้านหลายวัย                          |
+| `article-home-light.jpg`                        | อยู่ในโฟลเดอร์ ไม่ได้ถูกอ้าง                      |
+| `article-safety-warm.jpg`                       | ปกบทความเด็กและสัตว์เลี้ยง                      |
+| `article-4.jpg` `article-5.jpg` `article-6.jpg` | อยู่ในโฟลเดอร์ ไม่ได้ถูกอ้าง                      |
+| `workshop-table-warm.jpg`                       | ภาพกิจกรรม (ซ่อนพร้อมเวิร์กช็อป)                 |
+| `workshop-table.jpg`                            | อยู่ในโฟลเดอร์ ไม่ได้ถูกอ้าง                      |
 
-วิดีโอฮีโร่ก็ไม่มีชื่อผู้ถ่ายใน metadata เช่นกัน (`hero-morning-leaves.mp4` มีแค่เวลาสร้างไฟล์ปี 2020) จึงไม่ได้ใสชื่อช่างภาพให้วิดีโอ
+วิดีโอฮีโร่ก็ไม่มีชื่อผู้ถ่ายใน metadata เช่นกัน (`hero-morning-leaves.mp4` มีแค่เวลาสร้างไฟล์ปี 2020) จึงไม่ได้ใส่ชื่อช่างภาพให้วิดีโอ
 
 ถ้าเจ้าของภาพยืนยันแหล่งที่มาภายหลัง ให้แก้ `credit` ใน `src/lib/media.ts` เป็นชื่อจริงและหน้าแหล่งที่มา อย่าใส่ชื่อที่ยังไม่มีหลักฐาน

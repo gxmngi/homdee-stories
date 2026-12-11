@@ -1,29 +1,38 @@
-# Compliance & PDPA Checklist — หอมดี มีเรื่องเล่า (Homdee Stories)
+# Compliance & PDPA Checklist
 
-Every page, MDX article, metadata block, and interactive flow must pass this checklist before release.
+ตรวจจาก source, content, ภาพที่หน้าเว็บเรียกใช้ และ local browser smoke เมื่อ 10 ธันวาคม 2026 รายการนี้เป็นบันทึกข้อเท็จจริงทางเทคนิค ไม่ใช่ความเห็นทางกฎหมาย ข้อมูลการทำงานของผู้ให้บริการภายนอกต้องให้เจ้าของเว็บยืนยัน
 
-## 1. Zero Commercial / Product Display (Public Frontend)
+## 1. Zero Commercial / Product Display
 
-- [ ] No photos of essential oil bottles, branded packaging, or third-party product logos.
-- [ ] No product prices, discounts, promotions, or shopping cart UI.
-- [ ] No hard-sell buttons (e.g., "สั่งซื้อเลย", "ซื้อทันที").
-- [ ] All CTAs are educational and invitational (LINE OA consultation, Scent Quiz, "Discover Your Scent" Workshop).
+- [x] ตรวจภาพถ่ายที่หน้าเว็บเรียกใช้และเฟรมตัวอย่างที่ 0/25/50/75% ของ hero video ทั้ง 3 ชุด ไม่พบขวดสินค้า บรรจุภัณฑ์ หรือโลโก้บุคคลที่สาม ภาพ citrus ที่มีวัตถุคล้ายกล่องถูกเปลี่ยนเป็นภาพส้ม close-up (`src/lib/media.ts`)
+- [x] ไม่พบราคาสินค้า ส่วนลด โปรโมชั่น หรือ shopping cart ในหน้าเว็บสาธารณะ ค่าเวิร์กช็อปใน `content/workshops/schedule.json` เป็นค่ากิจกรรมและซ่อนอยู่เมื่อปิดแฟล็ก
+- [x] CTA ที่ตรวจพบเชิญอ่านบทความ ทำแบบสำรวจ หรือสอบถามทาง LINE OA ไม่มี CTA เร่งซื้อ
 
 ## 2. Zero Medical or Therapeutic Claims
 
-- [ ] No claims of curing, treating, preventing, or diagnosing any medical condition (e.g., migraine, insomnia, allergies, depression, hypertension).
-- [ ] All scent descriptions focus strictly on sensory impressions, home atmosphere, and daily rituals.
-- [ ] SEO `<title>`, `<meta name="description">`, OpenGraph, and JSON-LD are audited for prohibited medical keywords.
-- [ ] Educational articles include a calm, clear disclaimer clarifying that content is for general aroma education only, not medical advice.
+- [x] ชื่อเรื่อง คำโปรย และ metadata ที่มาจาก article frontmatter เน้นความรู้เรื่องกลิ่นและบรรยากาศ ไม่กล่าวอ้างรักษา ป้องกัน หรือวินิจฉัยโรค
+- [x] คำกล่าวอ้างเรื่องรักษาโรคในบทความอ่านฉลากถูกยกเป็นตัวอย่างรีวิวเกินจริงที่ควรระวัง ไม่ใช่คำแนะนำของเว็บไซต์
+- [x] บทความ MDX ทั้ง 6 ไฟล์มี `safetyNote` และหน้า `/articles/[slug]` แสดงหมายเหตุทุกบทความ
+- [x] Footer แสดงข้อความว่าเนื้อหาไม่ใช่คำแนะนำทางการแพทย์ทุกหน้า
+- [ ] ผู้เชี่ยวชาญด้านความปลอดภัยของน้ำมันหอมระเหยหรือสัตวแพทย์ต้องตรวจแหล่งอ้างอิงของคำแนะนำเรื่องเวลาใช้งาน เด็ก และสัตว์เลี้ยงก่อนเผยแพร่
 
 ## 3. Transparent Independent Advisor Disclosure
 
-- [ ] Footer displays a clear, readable Independent Advisor Disclosure on every page.
-- [ ] `/about` page transparently explains the mission of Homdee Stories and the independent advisor role.
+- [x] Footer อยู่ใน root layout และมีลิงก์ไปยังคำเปิดเผยบทบาท
+- [x] `/about` เปิดเผยว่าเว็บไซต์จัดทำโดยผู้แนะนำผลิตภัณฑ์ doTERRA อย่างอิสระ และไม่ใช่เว็บไซต์ทางการของบริษัท
 
 ## 4. Thailand PDPA Guardrails
 
-- [ ] Dedicated `/privacy` page outlines data collected, purpose, retention, and user rights.
-- [ ] Workshop registration and contact forms separate **essential registration consent** from **optional marketing/newsletter consent**.
-- [ ] No consent checkbox is ever pre-checked (`defaultChecked={false}`).
-- [ ] Attribution tracking uses `sessionStorage` without third-party advertising cookies or PII storage.
+- [x] `/privacy` ระบุประเภทข้อมูลลงทะเบียน วัตถุประสงค์ ระยะเวลาที่ประกาศไว้ และสิทธิของเจ้าของข้อมูล
+- [x] `/privacy` ระบุ localStorage สำหรับขนาดตัวอักษรและตัวเลือกโหวต รวมทั้ง sessionStorage สำหรับ UTM / Content ID
+- [x] ฟอร์มแยกความยินยอมที่จำเป็นกับข่าวสารที่ไม่บังคับ ทั้งสองค่าเริ่มเป็น `false`; API ปฏิเสธเมื่อ `consentRequired` ไม่ใช่ `true`
+- [x] API ส่งค่า consent, `submittedAt` และ `policyVersion` ไปกับข้อมูลลงทะเบียนเมื่อเปิดใช้งาน
+- [x] attribution ใช้ sessionStorage; ไม่พบโค้ดติดตั้ง ad-tracking cookie หรือส่ง poll vote ไป server
+- [ ] เจ้าของเว็บต้องยืนยันผู้ประมวลผล/ปลายทาง webhook, วิธีจัดเก็บและสำรองข้อมูล, ผู้เข้าถึง, การลบจริง และระยะเวลาเก็บจริงในปลายทาง นโยบายระบุ 12 เดือนแต่ตรวจยืนยันจาก repository ไม่ได้
+- [ ] เจ้าของเว็บต้องยืนยันว่ารับคำขอใช้สิทธิและถอนความยินยอมทาง LINE OA ได้จริง รวมถึงคำมั่นตอบภายใน 7 วันทำการและการยกเลิกรับข่าวสาร
+- [ ] ให้ผู้เชี่ยวชาญด้านกฎหมาย/PDPA ตรวจข้อความยินยอมและช่อง free-text เรื่องความไวต่อกลิ่น ซึ่งผู้สมัครอาจกรอกข้อมูลสุขภาพก่อนเปิดรับจริง
+- [ ] แหล่งที่มาและสิทธิใช้งานภาพยังไม่ทราบตาม `docs/IMAGE_CREDITS.md`; เจ้าของเว็บต้องยืนยันสิทธิใช้ภาพก่อนเผยแพร่เชิงพาณิชย์หรือกล่าวอ้างเจ้าของภาพ
+
+## ข้อจำกัดของการตรวจ
+
+โค้ดแสดงข้อมูลที่หน้าเว็บรวบรวมและส่ง แต่ยืนยันพฤติกรรมของระบบ webhook, hosting logs, retention, backup หรือการดำเนินการตามคำขอเจ้าของข้อมูลไม่ได้ ห้ามใช้ checklist นี้เป็นข้อสรุปว่าปฏิบัติตามกฎหมายครบถ้วน

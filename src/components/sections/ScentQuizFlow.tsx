@@ -89,7 +89,9 @@ export function ScentQuizFlow() {
               <h2 className="font-serif text-3xl font-normal">
                 {profile.nameEn} · {profile.nameTh}
               </h2>
-              <p className="font-serif text-lg text-[color:var(--color-clay-text)]">{profile.subtitle}</p>
+              <p className="font-serif text-lg text-[color:var(--color-clay-text)]">
+                {profile.subtitle}
+              </p>
               <p className="text-[color:var(--color-text-primary)]">{profile.personality}</p>
             </div>
 

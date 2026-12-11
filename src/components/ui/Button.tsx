@@ -21,7 +21,11 @@ export function Button({
   ...props
 }: ButtonProps) {
   return (
-    <button type={type} className={`tactile-press ${VARIANT_CLASSES[variant]} ${className}`} {...props}>
+    <button
+      type={type}
+      className={`tactile-press ${VARIANT_CLASSES[variant]} ${className}`}
+      {...props}
+    >
       {children}
     </button>
   );

@@ -127,9 +127,7 @@ export default function WorkshopPage() {
         </section>
 
         <section aria-labelledby="safety-heading" className="space-y-6 lg:pl-12">
-          <p className="editorial-meta text-[color:var(--color-clay-text)]">
-            ความปลอดภัยและทางเลือก
-          </p>
+          <p className="editorial-meta text-[color:var(--color-clay-text)]">ความปลอดภัยและทางเลือก</p>
           <h2 id="safety-heading">มาตรฐานความปลอดภัยและทางเลือก</h2>
           <ul className="space-y-4 text-[length:var(--font-size-sm)] text-[color:var(--color-text-primary)]">
             {data.safetyStandards.map((rule) => (

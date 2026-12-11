@@ -171,15 +171,11 @@ export function MythVsFact({ myth, fact }: MythVsFactProps) {
     >
       <div className="grid divide-y divide-[#E5E0D6] sm:grid-cols-2 sm:divide-x sm:divide-y-0">
         <div className="space-y-2 py-6 sm:pr-6">
-          <p className="text-[0.875rem] font-medium text-[#7E5438]">
-            ความเชื่อที่พบบ่อย
-          </p>
+          <p className="text-[0.875rem] font-medium text-[#7E5438]">ความเชื่อที่พบบ่อย</p>
           <p className="text-[1.0625rem] leading-[1.82] text-[#191816]">{myth}</p>
         </div>
         <div className="space-y-2 py-6 sm:pl-6">
-          <p className="text-[0.875rem] font-medium text-[#465645]">
-            ข้อเท็จจริงที่ควรรู้
-          </p>
+          <p className="text-[0.875rem] font-medium text-[#465645]">ข้อเท็จจริงที่ควรรู้</p>
           <p className="text-[1.0625rem] leading-[1.82] text-[#191816]">{fact}</p>
         </div>
       </div>

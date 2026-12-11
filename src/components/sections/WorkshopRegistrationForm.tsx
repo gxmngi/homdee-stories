@@ -93,15 +93,15 @@ export function WorkshopRegistrationForm({ sessions }: WorkshopRegistrationFormP
         aria-live="polite"
         className="border border-[var(--color-border-strong)] bg-[var(--color-surface-warm)] p-7 sm:p-10 space-y-5"
       >
-        <p className="editorial-meta text-[color:var(--color-olive)]">
-          ได้รับข้อมูลเรียบร้อยแล้ว
-        </p>
+        <p className="editorial-meta text-[color:var(--color-olive)]">ได้รับข้อมูลเรียบร้อยแล้ว</p>
         <h3 className="font-serif text-2xl font-normal">
           ขอบคุณที่ลงทะเบียนร่วมกิจกรรม Discover Your Scent
         </h3>
         <p className="text-[length:var(--font-size-sm)] text-[color:var(--color-text-secondary)]">
           รหัสอ้างอิงของคุณคือ{" "}
-          <strong className="font-mono text-[color:var(--color-text-primary)]">{submittedRef}</strong>{" "}
+          <strong className="font-mono text-[color:var(--color-text-primary)]">
+            {submittedRef}
+          </strong>{" "}
           (รอบ {sessionId}) ทีมหอมดีจะติดต่อกลับเพื่อยืนยันที่นั่งและส่งแผนที่ให้ภายใน 24 ชั่วโมงครับ
         </p>
         <div className="flex flex-wrap items-center gap-6 pt-2">

@@ -131,7 +131,10 @@ export default function AboutPage() {
             คุยกับเราทาง LINE OA →
           </LineOaLink>
           {WORKSHOP_ENABLED && (
-            <Link href="/workshop" className="editorial-link text-[color:var(--color-text-secondary)]">
+            <Link
+              href="/workshop"
+              className="editorial-link text-[color:var(--color-text-secondary)]"
+            >
               ดูรายละเอียดเวิร์กช็อป
             </Link>
           )}

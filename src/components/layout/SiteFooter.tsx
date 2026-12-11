@@ -13,9 +13,7 @@ const JOURNAL_LINKS = [
 
 const EXPERIENCE_LINKS = [
   { href: "/quiz", label: "แบบสำรวจโทนกลิ่น (2 นาที)" },
-  ...(WORKSHOP_ENABLED
-    ? [{ href: "/workshop", label: "เวิร์กช็อป Discover Your Scent" }]
-    : []),
+  ...(WORKSHOP_ENABLED ? [{ href: "/workshop", label: "เวิร์กช็อป Discover Your Scent" }] : []),
   { href: "/about", label: "เกี่ยวกับเรา & ความโปร่งใส" },
   { href: "/privacy", label: "นโยบายความเป็นส่วนตัว (PDPA)" },
 ] as const;
@@ -116,9 +114,7 @@ export function SiteFooter() {
 
         {/* Transparency Disclosure */}
         <div className="space-y-2 border-t border-[#323D34] pt-7 text-[0.9375rem] leading-[1.82] text-[#D7D1C6]">
-          <p className="text-[0.8125rem] font-medium text-[#F5F2EB]">
-            การเปิดเผยบทบาทอย่างโปร่งใส
-          </p>
+          <p className="text-[0.8125rem] font-medium text-[#F5F2EB]">การเปิดเผยบทบาทอย่างโปร่งใส</p>
           <p className="max-w-[78ch]">
             เนื้อหาบนเว็บไซต์นี้จัดทำเพื่อให้ความรู้เรื่องกลิ่นและการจัดบรรยากาศบ้าน ไม่ใช่คำแนะนำทางการแพทย์{" "}
             <Link href="/about#disclosure" className="text-[#F5F2EB] underline underline-offset-4">

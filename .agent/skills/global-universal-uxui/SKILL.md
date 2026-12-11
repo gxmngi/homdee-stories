@@ -8,6 +8,7 @@ description: Universal Design and WCAG 2.1 AA/AAA accessibility standards for al
 Homdee Stories serves readers **of all ages — from children to older adults**. Every UI decision must prioritize effortless readability, low cognitive load, and calm navigation.
 
 ## 1. Accessibility Standard (WCAG 2.1 AA / AAA)
+
 - **Color Contrast:**
   - Body text (`#2B2B2B`) on primary surface (`#FAF8F5` or `#FFFFFF`) must exceed **7:1 (AAA)**.
   - Secondary text (`#595550`) and accent controls (`#556B56`, `#8C6239`) must maintain **≥ 4.5:1 (AA)** for normal text and **≥ 3:1** for large text/UI components.
@@ -19,6 +20,7 @@ Homdee Stories serves readers **of all ages — from children to older adults**.
   - One `<h1>` per page; never skip heading levels.
 
 ## 2. Thai Readability Rules
+
 - **Body Font:** Round-headed Thai sans-serif (`IBM Plex Sans Thai` or `Sarabun`) for effortless scanning by older eyes.
 - **Heading Font:** Warm Thai serif (`Noto Serif Thai`) for editorial warmth and hierarchy.
 - **Base Size & Rhythm:**
@@ -27,6 +29,7 @@ Homdee Stories serves readers **of all ages — from children to older adults**.
   - Measure (line length): **55 – 72 characters** (`max-w-[65ch]`) for article prose.
 
 ## 3. Global Font-Scale System (`ก / ก+ / ก++`)
+
 - Supported states: `'normal' | 'large' | 'xlarge'`.
 - Implementation via `data-font-scale` attribute on `<html>` (`document.documentElement`) synchronized with `localStorage` (`homdee:font-scale`).
 - CSS scaling tokens in `src/styles/tokens.css`:
@@ -37,6 +40,7 @@ Homdee Stories serves readers **of all ages — from children to older adults**.
 - The `ก / ก+ / ก++` control must live prominently in the top header with clear `aria-pressed` states and accessible labels.
 
 ## 4. All-Ages Navigation & Anti-Friction
+
 - Maximum 5 top-level navigation items with plain, jargon-free Thai labels.
 - No hover-only mega menus; every action works cleanly on tap/click.
 - Clear breadcrumbs on article pages so readers always know where they are.

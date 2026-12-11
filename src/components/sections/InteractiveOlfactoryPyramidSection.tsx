@@ -260,15 +260,11 @@ export function InteractiveOlfactoryPyramidSection() {
 
                 <dl className="grid grid-cols-1 gap-4 border-y border-[#E5E0D6] py-4 text-[1rem] sm:grid-cols-2 sm:gap-6">
                   <div>
-                    <dt className="text-[0.875rem] text-[#6B655C]">
-                      ตัวอย่างพืชหอม
-                    </dt>
+                    <dt className="text-[0.875rem] text-[#6B655C]">ตัวอย่างพืชหอม</dt>
                     <dd className="mt-1 text-[#191816]">{activeLayer.botanicals}</dd>
                   </div>
                   <div>
-                    <dt className="text-[0.875rem] text-[#6B655C]">
-                      จังหวะที่เหมาะกับบ้าน
-                    </dt>
+                    <dt className="text-[0.875rem] text-[#6B655C]">จังหวะที่เหมาะกับบ้าน</dt>
                     <dd className="mt-1 text-[#191816]">{activeLayer.roomMoment}</dd>
                   </div>
                 </dl>
