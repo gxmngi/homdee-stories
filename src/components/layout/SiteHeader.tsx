@@ -50,12 +50,8 @@ export function SiteHeader() {
       <div className="min-h-[34px] bg-[#1C241E] text-[#F2EFE9] antialiased">
         <div className="mx-auto flex min-h-[34px] max-w-[1260px] items-center justify-between gap-4 px-6 md:px-12">
           <p className="truncate text-[0.8125rem] font-normal text-[#F2EFE9]">
-            <span className="sm:hidden">
-              หอมดี มีเรื่องเล่า · ฉบับที่ <span className="font-serif">01</span>
-            </span>
-            <span className="hidden sm:inline">
-              คลังความรู้เรื่องกลิ่นธรรมชาติและชีวิตประจำวัน · ฉบับที่ <span className="font-serif">01</span>
-            </span>
+            <span className="sm:hidden">หอมดี มีเรื่องเล่า</span>
+            <span className="hidden sm:inline">คลังความรู้เรื่องกลิ่นธรรมชาติและชีวิตประจำวัน</span>
           </p>
 
           <div className="hidden shrink-0 sm:block">

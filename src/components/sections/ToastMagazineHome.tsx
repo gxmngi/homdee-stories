@@ -167,13 +167,6 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
       <div className="mx-auto max-w-[1260px] px-6 md:px-12">
         {/* Clean Magazine Masthead (Enhanced 4-Framework Scale Contrast + Terracotta Accent) */}
         <header className="pt-5 pb-4 text-center sm:pt-6 sm:pb-5 lg:pt-6 lg:pb-5">
-          <p className="inline-flex items-center gap-2 font-serif text-[0.875rem] text-[#8E5634]">
-            <span
-              aria-hidden="true"
-              className="inline-block h-1.5 w-1.5 rounded-full bg-[#C48A5A]"
-            />
-            <span>ฉบับที่ 01 — บันทึกพฤกษศาสตร์</span>
-          </p>
           <h1 className="mt-1 font-serif text-[2.35rem] font-normal leading-[1.3] text-[#191816] sm:text-[2.95rem] lg:text-[3.5rem]">
             <MaskedTextReveal immediate>
               <ThaiPhrases text="หอมดี มีเรื่องเล่า" />
