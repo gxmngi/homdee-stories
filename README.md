@@ -4,7 +4,7 @@
 
 ## เริ่มใช้งานในเครื่อง
 
-ต้องใช้ Node.js 20.9 ขึ้นไป และ npm โดย CI ใช้ Node.js 22
+ใช้ Node.js สาย 22 ตั้งแต่ 22.13 ขึ้นไป และ npm โดย CI ใช้ Node.js 22
 
 ```powershell
 npm ci
@@ -24,7 +24,7 @@ npm run dev
 | `NEXT_PUBLIC_WORKSHOP_ENABLED`      | ต้องเป็น `false` หรือไม่ตั้งค่าเพื่อคง Workshop ไว้; เปลี่ยนเป็น `true` แล้ว build ใหม่เฉพาะเมื่อยืนยันความพร้อมและได้รับอนุญาต                     |
 | `WORKSHOP_REGISTRATION_WEBHOOK_URL` | ปลายทางบันทึกการสมัคร Workshop; เว้นว่างไว้จนกว่าจะมี webhook ที่เจ้าของอนุญาตและทดสอบแล้ว เก็บ URL จริงใน secret ของ hosting ไม่ใช่ใน source |
 
-Production ต้องตั้ง `NEXT_PUBLIC_SITE_URL` อย่างชัดเจนเป็นโดเมนที่จดทะเบียน ผูก HTTPS และตรวจสอบแล้ว ห้ามใช้ค่า localhost หรือ `example.invalid` จากตัวอย่างทดสอบ
+ค่า `http://localhost:3000` ใช้สำหรับการพัฒนาในเครื่องเท่านั้น การ build แบบ Production ต้องตั้ง `NEXT_PUBLIC_SITE_URL` เป็น origin แบบ HTTPS ส่วนการ deploy จริงให้ใช้โดเมนที่จดทะเบียน ผูก HTTPS และตรวจสอบแล้ว
 
 ## โครงสร้างหลัก
 

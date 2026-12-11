@@ -12,11 +12,43 @@ export const SOCIAL_PROFILES = [
   { label: "LINE", href: LINE_OA_URL },
 ] as const;
 
+function resolveSiteUrl(): string {
+  const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  if (process.env.NODE_ENV !== "production") {
+    return configuredUrl ?? "http://localhost:3000";
+  }
+
+  const error = "Set NEXT_PUBLIC_SITE_URL to the site's public HTTPS origin before building.";
+  let url: URL;
+  try {
+    url = new URL(configuredUrl ?? "");
+  } catch {
+    throw new Error(error);
+  }
+
+  const hostname = url.hostname.replace(/\.$/, "");
+  if (
+    url.protocol !== "https:" ||
+    !hostname.includes(".") ||
+    hostname.endsWith(".localhost") ||
+    /^[\d.]+$/.test(hostname) ||
+    url.pathname !== "/" ||
+    url.search ||
+    url.hash ||
+    url.username ||
+    url.password
+  ) {
+    throw new Error(error);
+  }
+
+  return url.origin;
+}
+
 export const SITE_CONFIG = {
   name: "หอมดี มีเรื่องเล่า",
   nameEn: "Homdee Stories",
   tagline: "พื้นที่ความรู้เรื่องกลิ่นธรรมชาติ การจัดบรรยากาศบ้าน และข้อควรระวังสำหรับทุกวัย",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: resolveSiteUrl(),
   locale: "th_TH",
   language: "th-TH",
   lineOaUrl: LINE_OA_URL,
