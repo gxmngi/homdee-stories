@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import { getArticleCover } from "@/lib/media";
 import { WORKSHOP_ENABLED } from "@/lib/features";
@@ -87,7 +87,6 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
   const [activeSlide, setActiveSlide] = useState(0);
   const [activeFilter, setActiveFilter] = useState<FilterKey>("all");
   const [heroPaused, setHeroPaused] = useState(false);
-  const [videoPaused, setVideoPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
   const heroContainerRef = useRef<HTMLDivElement>(null);
   const activeVideoRef = useRef<HTMLVideoElement | null>(null);
@@ -102,9 +101,6 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- client-only hero progress mount gate
     setMounted(true);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setVideoPaused(true);
-    }
   }, []);
 
   const slide = HERO_SLIDES[activeSlide] ?? HERO_SLIDES[0];
@@ -118,20 +114,16 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
   }, []);
 
   useEffect(() => {
-    if (!mounted || heroPaused || videoPaused) return;
+    if (!mounted || heroPaused) return;
     const timer = window.setInterval(handleNext, HERO_AUTO_ADVANCE_MS);
     return () => window.clearInterval(timer);
-  }, [mounted, heroPaused, videoPaused, handleNext]);
+  }, [mounted, heroPaused, handleNext]);
 
   useEffect(() => {
     const vid = activeVideoRef.current;
     if (!vid) return;
-    if (videoPaused) {
-      vid.pause();
-    } else {
-      vid.play().catch(() => {});
-    }
-  }, [activeSlide, videoPaused]);
+    vid.play().catch(() => {});
+  }, [activeSlide]);
 
   const handleHeroKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
     if (event.key === "ArrowLeft") {
@@ -239,45 +231,22 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
                   <video
                     ref={activeVideoRef}
                     key={slide.id}
-                    autoPlay={!videoPaused}
+                    autoPlay
                     muted
                     loop
                     playsInline
-                    preload={activeSlide === 0 ? "metadata" : "none"}
+                    preload="auto"
                     poster={slide.poster}
                     aria-label={slide.sensoryCue}
-                    className="absolute inset-0 h-full w-full object-cover brightness-[0.92] contrast-[1.04] saturate-[1.04]"
+                    className="absolute inset-0 h-full w-full object-cover"
                   >
                     <source src={slide.video.mobile} type="video/mp4" media="(max-width: 767px)" />
-                    <source src={slide.video.webm} type="video/webm" media="(min-width: 768px)" />
                     <source src={slide.video.mp4} type="video/mp4" media="(min-width: 768px)" />
+                    <source src={slide.video.webm} type="video/webm" media="(min-width: 768px)" />
                   </video>
                 </motion.div>
               </AnimatePresence>
             </motion.div>
-
-            {/* Top-Right Minimal Video Play/Pause Control */}
-            <div className="absolute top-4 right-4 z-[3] md:top-6 md:right-6">
-              <button
-                type="button"
-                onClick={() => setVideoPaused((paused) => !paused)}
-                aria-pressed={!videoPaused}
-                aria-label={videoPaused ? "เล่นวิดีโอพื้นหลัง" : "พักวิดีโอพื้นหลัง"}
-                className="tactile-press inline-flex min-h-11 items-center gap-2 rounded-full border border-white/30 bg-black/40 px-4 py-1.5 text-[0.8125rem] !text-white/95 backdrop-blur-md transition-colors hover:border-white/60 hover:bg-black/60"
-              >
-                {!videoPaused ? (
-                  <>
-                    <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>พักวิดีโอ</span>
-                  </>
-                ) : (
-                  <>
-                    <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>เล่นวิดีโอ</span>
-                  </>
-                )}
-              </button>
-            </div>
 
             {/* WCAG-Compliant Dual Gradient Scrim */}
             <div
@@ -387,7 +356,7 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
             </div>
 
             {/* SSR-Safe Terracotta Gold Auto-Advance Progress Hairline */}
-            {mounted && !heroPaused && !videoPaused && (
+            {mounted && !heroPaused && (
               <motion.div
                 key={`progress-${slide.id}`}
                 aria-hidden="true"
