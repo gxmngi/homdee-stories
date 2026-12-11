@@ -165,12 +165,10 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
               <p>ภาพ: {coverPhoto.credit}</p>
             </div>
 
-            {article.safetyNote.includes("ปรึกษา") && (
-              <aside className="border-t border-[#E5E0D6] pt-5 text-[0.875rem] leading-[1.8] text-[#6B655C]">
-                <span className="font-medium text-[#4A4640]">หมายเหตุด้านข้อมูล:</span>{" "}
-                {article.safetyNote}
-              </aside>
-            )}
+            <aside className="border-t border-[#E5E0D6] pt-5 text-[0.875rem] leading-[1.8] text-[#6B655C]">
+              <span className="font-medium text-[#4A4640]">หมายเหตุด้านข้อมูล:</span>{" "}
+              {article.safetyNote}
+            </aside>
           </footer>
         </div>
       </div>

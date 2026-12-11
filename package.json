@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "format:check": "prettier --check src docs"
+    "format": "prettier --write --end-of-line auto src docs content .agent README.md package.json package-lock.json next.config.ts eslint.config.mjs tsconfig.json .github",
+    "format:check": "prettier --check --end-of-line auto src docs content .agent README.md package.json package-lock.json next.config.ts eslint.config.mjs tsconfig.json .github"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

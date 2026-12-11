@@ -5,8 +5,7 @@
  * not a real credit. See docs/IMAGE_CREDITS.md.
  */
 
-export const UNKNOWN_PHOTO_CREDIT =
-  "ไม่ทราบช่างภาพหรือแหล่งที่มา (ไฟล์ไม่มีข้อมูลผู้ถ่าย)";
+export const UNKNOWN_PHOTO_CREDIT = "ไม่ทราบช่างภาพหรือแหล่งที่มา (ไฟล์ไม่มีข้อมูลผู้ถ่าย)";
 
 export interface EditorialPhoto {
   id: string;
@@ -39,10 +38,10 @@ export const EDITORIAL_PHOTOS = {
     credit: UNKNOWN_PHOTO_CREDIT,
   },
   scentCitrus: {
-    id: "scent-citrus-warm",
-    src: "/images/editorial/scent-citrus-warm.jpg",
-    alt: "ส้มและเลมอนสดวางในชามเซรามิกริมหน้าต่างไม้ในแสงแดดอุ่น",
-    caption: "Citrus & Fresh — เปลือกผลไม้ซิตรัสที่ให้ความโปร่งสว่าง",
+    id: "scent-citrus",
+    src: "/images/editorial/scent-citrus.jpg",
+    alt: "ส้มฝานสดซ้อนกันในภาพระยะใกล้",
+    caption: "Citrus & Fresh — ส้มสดที่ให้ภาพบรรยากาศโปร่งสว่าง",
     credit: UNKNOWN_PHOTO_CREDIT,
   },
   scentFloral: {

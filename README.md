@@ -1,52 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# หอมดี มีเรื่องเล่า (Homdee Stories)
 
-## Getting Started
+เว็บไซต์ความรู้ภาษาไทยเรื่องกลิ่นธรรมชาติ บรรยากาศในบ้าน และข้อควรระวังสำหรับผู้อ่านทุกวัย สร้างด้วย Next.js App Router, React, TypeScript, Tailwind CSS และบทความ MDX ใน repository
 
-First, run the development server:
+## เริ่มใช้งานในเครื่อง
 
-```bash
+ใช้ Node.js สาย 22 ตั้งแต่ 22.13 ขึ้นไป และ npm โดย CI ใช้ Node.js 22
+
+```powershell
+npm ci
+Copy-Item .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+เปิด [http://localhost:3000](http://localhost:3000) เพื่อดูเว็บ หากใช้ macOS หรือ Linux ให้ใช้ `cp .env.example .env.local` แทน `Copy-Item`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## ตัวแปรสภาพแวดล้อม
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+ดูค่าเริ่มต้นที่ [.env.example](./.env.example) และอย่า commit `.env.local` หรือ secret
 
-## Learn More
+| ตัวแปร                               | ใช้ทำอะไร                                                                                                                     |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`              | URL หลักสำหรับ canonical, metadata, JSON-LD, `sitemap.xml` และ `robots.txt`; ค่าในตัวอย่างใช้ localhost                            |
+| `NEXT_PUBLIC_WORKSHOP_ENABLED`      | ต้องเป็น `false` หรือไม่ตั้งค่าเพื่อคง Workshop ไว้; เปลี่ยนเป็น `true` แล้ว build ใหม่เฉพาะเมื่อยืนยันความพร้อมและได้รับอนุญาต                     |
+| `WORKSHOP_REGISTRATION_WEBHOOK_URL` | ปลายทางบันทึกการสมัคร Workshop; เว้นว่างไว้จนกว่าจะมี webhook ที่เจ้าของอนุญาตและทดสอบแล้ว เก็บ URL จริงใน secret ของ hosting ไม่ใช่ใน source |
 
-To learn more about Next.js, take a look at the following resources:
+ค่า `http://localhost:3000` ใช้สำหรับการพัฒนาในเครื่องเท่านั้น การ build แบบ Production ต้องตั้ง `NEXT_PUBLIC_SITE_URL` เป็น origin แบบ HTTPS ส่วนการ deploy จริงให้ใช้โดเมนที่จดทะเบียน ผูก HTTPS และตรวจสอบแล้ว
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## โครงสร้างหลัก
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `src/app/` — หน้าแรก บทความ แบบสำรวจ About, Privacy, Workshop และ API route
+- `src/components/` — ส่วนประกอบ UI, layout, motion และ sections
+- `src/lib/` — metadata, MDX, attribution, media และข้อมูลแบบสำรวจ
+- `content/articles/` — บทความ MDX แยกตามหมวด
+- `content/workshops/schedule.json` — ตารางกิจกรรมที่ยังเป็นข้อมูลคงที่
+- `public/images/` และ `public/videos/` — สื่อที่ใช้ในหน้าเว็บ
+- `docs/` — [Architecture](./docs/ARCHITECTURE.md), [Design System](./docs/DESIGN_SYSTEM.md), [Compliance checklist](./docs/COMPLIANCE_CHECKLIST.md), [เครดิตภาพ](./docs/IMAGE_CREDITS.md) และ [สถานะ Workshop](./docs/WORKSHOP_PAUSED.md)
 
-## Deploy on Vercel
+## ตรวจคุณภาพ
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+รันจาก root ของ repository:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```powershell
+npm run format:check
+npm run lint
+npm exec -- next typegen
+npm run typecheck
+npm run build
+```
 
-## Brand accounts
+`npm run format` จัดรูปแบบ source, docs, content, `.agent`, README, config และ GitHub Actions workflow โดยข้าม dependencies, generated files, test evidence และ `.agents` ซึ่งเป็นไฟล์ upstream ของ pstack
 
-The footer TikTok ([@homdee.story](https://www.tiktok.com/@homdee.story)) and Facebook links were verified as the brand's real accounts on 2026-12-10.
-LINE buttons use the owner's Official Account: https://lin.ee/0JY8Ks4
-Instagram is not linked. There is no account yet.
+Workflow ที่ [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) กำหนดให้ GitHub Actions รันคำสั่งชุดเดียวกันบน pull request และ push เข้า `main` โดยปิด Workshop และใช้ URL สำหรับ build ที่ไม่ใช่ production
 
-## Environment
+## โดเมนและ Production
 
-See `.env.example`.
+โดเมนเป้าหมายคือ **หอมดีมีเรื่องเล่า.com** หรือ Punycode **`xn--72cz1bbkn0bqe6c1ab1a8je9je.com`** เป้าหมาย Production เมื่อยืนยันโดเมนและ HTTPS แล้วคือ:
 
-- `NEXT_PUBLIC_SITE_URL` — canonical URL for metadata, sitemap, and JSON-LD.
-- `NEXT_PUBLIC_WORKSHOP_ENABLED` — leave unset or `false`. Set to `true` and rebuild to show the workshop again. See `docs/WORKSHOP_PAUSED.md`.
-- `WORKSHOP_REGISTRATION_WEBHOOK_URL` — required before the workshop form may report success.
+```text
+https://xn--72cz1bbkn0bqe6c1ab1a8je9je.com
+```
 
-Image credits: `docs/IMAGE_CREDITS.md`. The files do not name a photographer.
+ตรวจเมื่อ 10 ธันวาคม 2026 แล้ว ยังไม่พบระเบียนโดเมนใน Verisign RDAP (HTTP 404) และ DNS ตอบว่าไม่มีชื่อโดเมน จึงยังยืนยันการจดทะเบียนไม่ได้ นอกจากนี้ repository ไม่มีข้อมูลว่าใช้ hosting provider ใด และยังไม่มีสิทธิ์ตรวจ DNS หรือ Production environment
+
+ขั้นตอนที่เหลือ:
+
+1. ให้เจ้าของยืนยันสถานะ registrar และอนุมัติการจดโดเมน
+2. ยืนยัน hosting provider และสิทธิ์เข้าถึง project/DNS
+3. เพิ่มโดเมนใน hosting แล้วตั้ง DNS ตาม records ที่ provider ระบุ
+4. รอ DNS และตรวจว่าโดเมนเปิดผ่าน HTTPS ได้จริง
+5. ตั้ง `NEXT_PUBLIC_SITE_URL` ใน Production environment เป็น URL Punycode ที่ยืนยันแล้ว และ deploy หลังได้รับอนุญาต
+6. ตรวจ canonical, `og:url`, `sitemap.xml` และ `robots.txt` บนโดเมนจริง
+
+ยังไม่ได้ซื้อโดเมน เปลี่ยน DNS ตั้ง Production environment หรือ deploy; งานเหล่านี้ต้องได้รับอนุญาตและข้อมูลจากเจ้าของก่อน
+
+## Workshop
+
+Workshop ถูกพักไว้โดยตั้ง `NEXT_PUBLIC_WORKSHOP_ENABLED=false`; หน้าและ API ตอบ 404 ตาม [เอกสารสถานะและเงื่อนไขการเปิด](./docs/WORKSHOP_PAUSED.md) ก่อนเปิด เจ้าของต้องยืนยันวันเวลา ราคา สถานที่ จำนวนที่นั่ง เงื่อนไขและข้อความยินยอม พร้อม webhook ทดสอบที่ได้รับอนุญาตและพิสูจน์การบันทึกข้อมูลจริง
+
+## ช่องทางแบรนด์และเครดิต
+
+- TikTok: [@homdee.story](https://www.tiktok.com/@homdee.story)
+- Facebook: [หอมดี มีเรื่องเล่า](https://www.facebook.com/people/%E0%B8%AB%E0%B8%AD%E0%B8%A1%E0%B8%94%E0%B8%B5-%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%B2/61590656532902/)
+- LINE OA: [https://lin.ee/0JY8Ks4](https://lin.ee/0JY8Ks4)
+- Instagram: ยังไม่มีบัญชีที่ยืนยัน
+- เครดิตภาพและสถานะข้อมูลผู้ถ่าย: [docs/IMAGE_CREDITS.md](./docs/IMAGE_CREDITS.md)

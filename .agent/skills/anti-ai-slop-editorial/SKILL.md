@@ -8,10 +8,12 @@ description: Editorial visual direction inspired by Kinfolk, MUJI Stories, The S
 Homdee Stories must feel like a printed botanical journal and quiet living room — never like a generic AI-generated SaaS landing page.
 
 ## 1. Visual North Star
-- **References:** *Kinfolk* (generous breathing room, calm editorial photography), *MUJI Stories* (honest materials, quiet clarity), *The School of Life* (approachable wisdom), *Kew Gardens* (botanical credibility).
+
+- **References:** _Kinfolk_ (generous breathing room, calm editorial photography), _MUJI Stories_ (honest materials, quiet clarity), _The School of Life_ (approachable wisdom), _Kew Gardens_ (botanical credibility).
 - **Emotional Tone:** Warm, unhurried, trustworthy, grounded, human.
 
 ## 2. Strict Anti-AI-Slop Prohibitions (NEVER DO THESE)
+
 - **NO** stark pure white (`#FFFFFF`) paired with neon purple, electric blue, or cyan gradients.
 - **NO** Glassmorphism (`backdrop-blur` frosted cards floating over loud gradients).
 - **NO** floating 3D icons, glossy clay illustrations, or generic AI stock avatars.
@@ -20,6 +22,7 @@ Homdee Stories must feel like a printed botanical journal and quiet living room 
 - **NO** uncanny, overly glossy AI-generated imagery; prefer authentic natural-light editorial photography or subtle botanical line drawings.
 
 ## 3. Official Color Tokens (`src/styles/tokens.css`)
+
 - **Canvas Background:** `#FAF8F5` (`--color-bg-canvas`) — warm off-white paper tone.
 - **Card Surface (Elevated):** `#FFFFFF` (`--color-surface-primary`).
 - **Card Surface (Tinted / Warm Stone):** `#F3EFE9` (`--color-surface-warm`).
@@ -30,6 +33,7 @@ Homdee Stories must feel like a printed botanical journal and quiet living room 
 - **Subtle Divider:** `#E5DFD6` (`--color-border-subtle`).
 
 ## 4. Editorial Grid & Tactile Craft
+
 - **Whitespace is content:** Give sections generous vertical rhythm (`py-16` to `py-24`) and wide container padding.
 - **Borders over shadows:** Prefer crisp `1px solid var(--color-border-subtle)` hairline borders and warm surface shifts (`#FAF8F5` → `#F3EFE9`) over heavy drop shadows.
 - **Typography Hierarchy:**

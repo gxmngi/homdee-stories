@@ -1,4 +1,5 @@
 import { preload } from "react-dom";
+import { HomeStudioIntro } from "@/components/motion/HomeStudioIntro";
 import { ToastMagazineHome } from "@/components/sections/ToastMagazineHome";
 import { BotanicalScentIndexSection } from "@/components/sections/BotanicalScentIndexSection";
 import { InteractiveOlfactoryPyramidSection } from "@/components/sections/InteractiveOlfactoryPyramidSection";
@@ -19,6 +20,7 @@ export default function HomePage() {
 
   return (
     <>
+      <HomeStudioIntro />
       <ToastMagazineHome articles={articles} />
       <BotanicalScentIndexSection />
       <InteractiveOlfactoryPyramidSection />
