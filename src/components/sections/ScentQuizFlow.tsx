@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
 import Link from "@/components/ui/NavigationLink";
 import { motion } from "motion/react";
-import { EditorialImage } from "@/components/ui/EditorialImage";
 import { LineOaLink } from "@/components/ui/LineOaLink";
 import { WORKSHOP_ENABLED } from "@/lib/features";
 import { CALM_EASE } from "@/lib/motion-tokens";
@@ -205,90 +204,103 @@ export function ScentQuizFlow() {
   const progressPercent = Math.round(((stepIndex + 1) / totalQuestions) * 100);
 
   return (
-    <section
-      ref={panel}
-      tabIndex={-1}
-      aria-label="แบบสำรวจโทนกลิ่น"
-      className="space-y-10 border-y border-[var(--color-border-subtle)] py-10"
-    >
-      {/* Minimal Hairline Progress Indicator */}
-      <div className="space-y-2.5">
-        <div className="flex items-center justify-between">
-          <span className="editorial-meta">
-            คำถามข้อที่ 0{stepIndex + 1} / 0{totalQuestions}
-          </span>
-          <span className="editorial-meta">{progressPercent}%</span>
-        </div>
-        <div
-          role="progressbar"
-          aria-valuenow={stepIndex + 1}
-          aria-valuemin={1}
-          aria-valuemax={totalQuestions}
-          aria-label="ความคืบหน้าแบบสำรวจ"
-          className="h-px w-full bg-[var(--color-border-subtle)]"
-        >
-          <div
-            className="h-[2px] bg-[var(--color-border-strong)] transition-[width] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]"
-            style={{ width: `${progressPercent}%` }}
-          />
-        </div>
+    <section ref={panel} tabIndex={-1} aria-label="แบบสำรวจโทนกลิ่น" className="questions">
+      <div className="quiz-scene">
+        <Image
+          fill
+          sizes="(max-width: 768px) 100vw,40vw"
+          alt=""
+          key={stepIndex}
+          src={
+            [
+              "/images/editorial/article-3.jpg",
+              "/images/editorial/hero-warm-botanical-table.jpg",
+              "/story/floral.webp",
+              "/images/editorial/article-home-light.jpg",
+              "/story/woody.webp",
+            ][stepIndex] ?? "/story/hero.webp"
+          }
+        />
       </div>
-
-      {/* Question & Large Hairline Options with Calm Step Transition */}
-
-      <motion.div
-        key={currentQuestion.id}
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
-        transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: CALM_EASE }}
-        className="space-y-6"
-      >
-        <h2 className="font-serif text-[1.625rem] font-normal leading-[1.38] text-balance sm:text-[1.9375rem]">
-          {currentQuestion.prompt}
-        </h2>
-
-        <div className="divide-y divide-[var(--color-border-subtle)] border-y border-[var(--color-border-subtle)]">
-          {currentQuestion.options.map((option, idx) => {
-            const isSelected = answers[currentQuestion.id] === option.tone;
-            return (
-              <button
-                key={option.id}
-                type="button"
-                onClick={() => handleSelectOption(currentQuestion.id, option.tone)}
-                aria-pressed={isSelected}
-                className={`tactile-press group flex min-h-16 w-full items-baseline justify-between gap-3 px-2 py-3 text-left transition-colors duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  isSelected
-                    ? "bg-[var(--color-surface-warm)]"
-                    : "bg-transparent hover:bg-[var(--color-surface-warm)]/70"
-                }`}
-              >
-                <div className="space-y-1">
-                  <span className="block font-medium text-[color:var(--color-text-primary)] transition-colors group-hover:text-[color:var(--color-olive)]">
-                    {option.label}
-                  </span>
-                  <span className="block text-[length:var(--font-size-sm)] text-[color:var(--color-text-secondary)]">
-                    {option.helper}
-                  </span>
-                </div>
-                <span className="editorial-meta shrink-0">0{idx + 1}</span>
-              </button>
-            );
-          })}
-        </div>
-      </motion.div>
-
-      {stepIndex > 0 && (
-        <div>
-          <button
-            type="button"
-            onClick={() => setStepIndex((prev) => Math.max(0, prev - 1))}
-            className="editorial-link tactile-press text-[length:var(--font-size-sm)] text-[color:var(--color-text-secondary)]"
+      <div className="space-y-5">
+        {/* Minimal Hairline Progress Indicator */}
+        <div className="space-y-2.5">
+          <div className="flex items-center justify-between">
+            <span className="editorial-meta">
+              คำถามข้อที่ 0{stepIndex + 1} / 0{totalQuestions}
+            </span>
+            <span className="editorial-meta">{progressPercent}%</span>
+          </div>
+          <div
+            role="progressbar"
+            aria-valuenow={stepIndex + 1}
+            aria-valuemin={1}
+            aria-valuemax={totalQuestions}
+            aria-label="ความคืบหน้าแบบสำรวจ"
+            className="h-px w-full bg-[var(--color-border-subtle)]"
           >
-            ← ย้อนกลับไปข้อก่อนหน้า
-          </button>
+            <div
+              className="h-[2px] bg-[var(--color-border-strong)] transition-[width] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{ width: `${progressPercent}%` }}
+            />
+          </div>
         </div>
-      )}
+
+        {/* Question & Large Hairline Options with Calm Step Transition */}
+
+        <motion.div
+          key={currentQuestion.id}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: CALM_EASE }}
+          className="space-y-6"
+        >
+          <h2 className="font-serif text-[1.625rem] font-normal leading-[1.38] text-balance sm:text-[1.9375rem]">
+            {currentQuestion.prompt}
+          </h2>
+
+          <div className="divide-y divide-[var(--color-border-subtle)] border-y border-[var(--color-border-subtle)]">
+            {currentQuestion.options.map((option, idx) => {
+              const isSelected = answers[currentQuestion.id] === option.tone;
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  onClick={() => handleSelectOption(currentQuestion.id, option.tone)}
+                  aria-pressed={isSelected}
+                  className={`tactile-press group flex min-h-16 w-full items-baseline justify-between gap-3 px-2 py-3 text-left transition-colors duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isSelected
+                      ? "bg-[var(--color-surface-warm)]"
+                      : "bg-transparent hover:bg-[var(--color-surface-warm)]/70"
+                  }`}
+                >
+                  <div className="space-y-1">
+                    <span className="block font-medium text-[color:var(--color-text-primary)] transition-colors group-hover:text-[color:var(--color-olive)]">
+                      {option.label}
+                    </span>
+                    <span className="block text-[length:var(--font-size-sm)] text-[color:var(--color-text-secondary)]">
+                      {option.helper}
+                    </span>
+                  </div>
+                  <span className="editorial-meta shrink-0">0{idx + 1}</span>
+                </button>
+              );
+            })}
+          </div>
+        </motion.div>
+
+        {stepIndex > 0 && (
+          <div>
+            <button
+              type="button"
+              onClick={() => setStepIndex((prev) => Math.max(0, prev - 1))}
+              className="editorial-link tactile-press text-[length:var(--font-size-sm)] text-[color:var(--color-text-secondary)]"
+            >
+              ← ย้อนกลับไปข้อก่อนหน้า
+            </button>
+          </div>
+        )}
+      </div>
     </section>
   );
 }

@@ -1,5 +1,4 @@
 import { Container } from "@/components/ui/Container";
-import { FadeIn } from "@/components/motion/FadeIn";
 import { ScentQuizFlow } from "@/components/sections/ScentQuizFlow";
 import { buildPageMetadata } from "@/lib/seo";
 

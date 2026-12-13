@@ -34,7 +34,7 @@ function Specimen({ index }: { index: number }) {
       src={"/story/" + names[index]!.toLowerCase() + ".webp"}
       width={623}
       height={623}
-      alt={["ผิวส้ม", "ดอกมะลิ", "ไม้จันทน์", "ใบสะระแหน่"][index]!}
+      alt={["ผิวส้ม", "ดอกมะลิ", "ไม้จันทน์", "ใบสะระแหน่"][index] ?? ""}
     />
   );
 }

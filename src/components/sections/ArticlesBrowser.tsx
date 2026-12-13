@@ -95,7 +95,7 @@ function ArticleResults({ articles }: ArticlesBrowserProps) {
             {selectedPillar === "all" && (
               <motion.span
                 layoutId="archive-series-underline"
-                transition={TAB_SPRING}
+                transition={prefersReducedMotion ? { duration: 0 } : TAB_SPRING}
                 className="absolute right-0 bottom-0 left-0 h-[1.5px] bg-[var(--color-border-strong)]"
               />
             )}
@@ -123,7 +123,7 @@ function ArticleResults({ articles }: ArticlesBrowserProps) {
                 {active && (
                   <motion.span
                     layoutId="archive-series-underline"
-                    transition={TAB_SPRING}
+                    transition={prefersReducedMotion ? { duration: 0 } : TAB_SPRING}
                     className="absolute right-0 bottom-0 left-0 h-[1.5px] bg-[var(--color-border-strong)]"
                   />
                 )}
@@ -159,7 +159,7 @@ function ArticleResults({ articles }: ArticlesBrowserProps) {
           initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 6 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: prefersReducedMotion ? 0 : -4 }}
-          transition={{ duration: 0.25, ease: CALM_EASE }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.25, ease: CALM_EASE }}
         >
           {onlySaved && !saved ? (
             <p>เลือก “เก็บไว้อ่าน” ที่บทความ แล้วกลับมาอ่านได้จากเบราว์เซอร์นี้</p>
