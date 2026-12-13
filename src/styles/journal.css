@@ -171,7 +171,7 @@ body:has(dialog[open]) {
   width: fit-content;
   margin: 16px auto 0;
   font-size: 16px;
-  min-height: 44px;
+  min-height: 48px;
 }
 .story-card .save-story {
   margin-left: 0;
@@ -544,7 +544,7 @@ body:has(dialog[open]) {
       display: none;
     }
     h1 {
-      font-size: 16cqw;
+      font-size: min(16cqw, 80px);
       line-height: 1.26;
     }
     .title-line {
@@ -565,8 +565,8 @@ body:has(dialog[open]) {
       padding-inline: 1em;
     }
     #featured {
-      min-height: max(460px, 116cqw);
-      padding: 24px 18px;
+      min-height: clamp(374px, 103cqw, 540px);
+      padding: 20px 18px;
       display: flex;
       flex-direction: column;
       align-items: start;
@@ -576,7 +576,7 @@ body:has(dialog[open]) {
       background: linear-gradient(transparent 18%, #15100ae8 84%);
     }
     .caption h2 {
-      font-size: 8.5cqw;
+      font-size: min(8.5cqw, 44px);
     }
     .switcher {
       width: 100%;
@@ -895,7 +895,7 @@ body:has(dialog[open]) {
     .journal-home :is(.picks, .invitation, #scent-index) {
       animation: section-rise linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 28%;
+      animation-range: entry 0% entry 20%;
     }
   }
 }

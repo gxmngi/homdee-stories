@@ -59,7 +59,14 @@ export function BotanicalIndex() {
               <button
                 aria-expanded={open}
                 aria-controls={"note-" + i}
-                onClick={() => setActive(open ? null : i)}
+                onClick={(event) => {
+                  const row = event.currentTarget;
+                  setActive(open ? null : i);
+                  requestAnimationFrame(() => {
+                    if (row.getBoundingClientRect().top < 0)
+                      row.scrollIntoView({ block: "start", behavior: "instant" });
+                  });
+                }}
               >
                 <small>0{i + 1}</small>
                 {label}

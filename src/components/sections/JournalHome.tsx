@@ -68,11 +68,12 @@ function useSlider(label: string) {
   const [position, set] = useState(0);
   const start = useRef(0);
   const [dir, direction] = useState(1);
-  const index = ((position % 3) + 3) % 3;
+  const count = collections.length;
+  const index = ((position % count) + count) % count;
   const pending = useRef(0);
   async function go(d: number) {
     const target = (pending.current += d);
-    const next = ((target % 3) + 3) % 3;
+    const next = ((target % count) + count) % count;
     const img = new window.Image();
     img.src = collections[next]!.photo;
     try {
@@ -224,7 +225,7 @@ export function JournalHome() {
           </Link>
         </div>
         <div className="switcher">
-          0{feature.index + 1}　/　03 {feature.controls}
+          0{feature.index + 1}　/　0{collections.length} {feature.controls}
         </div>
       </section>
     </>

@@ -14,7 +14,7 @@ export default function QuizPage() {
     <Container className="survey max-w-[1480px] pt-4 pb-20 sm:pt-8">
       <header className="mb-6 sm:mb-10">
         <h1>แบบสำรวจโทนกลิ่น</h1>
-        <p>เลือกบรรยากาศที่คุณชอบ 5 ข้อ รับ Scent Passport ของคุณ</p>
+        <p>ตอบ 5 ข้อ เพื่อรับ Scent Passport ของคุณ</p>
       </header>
       <ScentQuizFlow />
     </Container>

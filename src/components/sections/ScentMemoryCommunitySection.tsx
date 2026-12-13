@@ -54,20 +54,17 @@ export function ScentMemoryCommunitySection() {
       <div className="mx-auto px-[2cqw]">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
           <div className="space-y-3 lg:col-span-5">
-            <p className="font-serif text-[0.875rem] text-[#6B655C]">บันทึกจากผู้อ่าน</p>
+            <p className="font-serif text-[0.875rem] text-[#6B655C]">บันทึกไว้ในเบราว์เซอร์นี้</p>
             <h2
               id="scent-community-heading"
               className="font-serif text-[1.5rem] font-normal leading-[1.38] text-[#191816] sm:text-[1.75rem]"
             >
-              กลิ่นที่ชวนให้นึกถึงบ้านของคุณ เป็นโทนไหน?
+              วันนี้อยากให้บ้านมีกลิ่นแบบไหน
             </h2>
             {selected && (
               <p className="pt-1 text-[1rem] leading-[1.8] text-[#5E5951]">
-                ขอบคุณที่ร่วมโหวต —{" "}
-                <Link
-                  href={`/quiz?mood=${selected === "fresh" ? "fresh" : "woody"}`}
-                  className="editorial-link text-[1rem] text-[#191816]"
-                >
+                เลือกไว้แล้ว{" "}
+                <Link href="/quiz" className="editorial-link text-[1rem] text-[#191816]">
                   สำรวจโทนกลิ่นละเอียดขึ้นผ่าน Scent Passport →
                 </Link>
               </p>
