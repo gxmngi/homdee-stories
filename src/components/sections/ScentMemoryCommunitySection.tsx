@@ -25,10 +25,6 @@ const POLL_OPTIONS: ReadonlyArray<{
   },
 ] as const;
 
-/**
- * Borderless Editorial Poll breathing on the continuous #FCFBF8 paper canvas.
- * Zero boxy cards, zero AI-generated fake testimonials.
- */
 export function ScentMemoryCommunitySection() {
   const [selected, setSelected] = useState<PollChoice | null>(null);
 
@@ -54,12 +50,8 @@ export function ScentMemoryCommunitySection() {
   };
 
   return (
-    <section
-      id="scent-community"
-      aria-labelledby="scent-community-heading"
-      className="bg-[#FCFBF8] pb-20 sm:pb-24"
-    >
-      <div className="mx-auto max-w-[1260px] px-6 md:px-12">
+    <section id="scent-community" aria-labelledby="scent-community-heading" className="pb-12">
+      <div className="mx-auto px-[2cqw]">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
           <div className="space-y-3 lg:col-span-5">
             <p className="font-serif text-[0.875rem] text-[#6B655C]">บันทึกจากผู้อ่าน</p>
