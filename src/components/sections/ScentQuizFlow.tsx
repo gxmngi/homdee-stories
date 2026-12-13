@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import Image from "next/image";
+import { useState, useEffect, useRef } from "react";
 import Link from "@/components/ui/NavigationLink";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import { EditorialImage } from "@/components/ui/EditorialImage";
 import { LineOaLink } from "@/components/ui/LineOaLink";
 import { WORKSHOP_ENABLED } from "@/lib/features";
@@ -22,10 +23,19 @@ export function ScentQuizFlow() {
   const [copied, setCopied] = useState(false);
   const prefersReducedMotion = useHydratedReducedMotion();
 
+  const panel = useRef<HTMLElement>(null);
+  const interacted = useRef(false);
+  useEffect(() => {
+    if (!interacted.current) return;
+    panel.current?.focus({ preventScroll: true });
+    if ((panel.current?.getBoundingClientRect().top ?? 0) < 0)
+      panel.current?.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [stepIndex, completedTone]);
   const totalQuestions = QUIZ_QUESTIONS.length;
   const currentQuestion = QUIZ_QUESTIONS[stepIndex];
 
   const handleSelectOption = (questionId: string, tone: ScentToneId) => {
+    interacted.current = true;
     const nextAnswers = { ...answers, [questionId]: tone };
     setAnswers(nextAnswers);
 
@@ -68,11 +78,12 @@ export function ScentQuizFlow() {
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: CALM_EASE }}
+        transition={{ duration: prefersReducedMotion ? 0 : 0.5, ease: CALM_EASE }}
         className="space-y-12"
       >
-        {/* TOAST Print Specimen Scent Passport (Sharp 1px Rule, Real Botanical Photo) */}
         <section
+          ref={panel}
+          tabIndex={-1}
           aria-label="บัตร Scent Passport ของคุณ"
           className="border border-[var(--color-border-strong)] bg-[var(--color-bg-canvas)] p-6 sm:p-10 space-y-8"
         >
@@ -96,10 +107,12 @@ export function ScentQuizFlow() {
             </div>
 
             <div className="md:col-span-5">
-              <EditorialImage
-                photo={profile.photo}
-                aspect="3/4"
-                sizes="(max-width: 768px) 100vw, 35vw"
+              <Image
+                alt={profile.nameTh}
+                width={623}
+                height={623}
+                className="passport-image"
+                src={"/story/" + (completedTone === "fresh" ? "citrus" : completedTone) + ".webp"}
               />
             </div>
           </div>
@@ -193,6 +206,8 @@ export function ScentQuizFlow() {
 
   return (
     <section
+      ref={panel}
+      tabIndex={-1}
       aria-label="แบบสำรวจโทนกลิ่น"
       className="space-y-10 border-y border-[var(--color-border-subtle)] py-10"
     >
@@ -220,49 +235,48 @@ export function ScentQuizFlow() {
       </div>
 
       {/* Question & Large Hairline Options with Calm Step Transition */}
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div
-          key={currentQuestion.id}
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
-          transition={{ duration: 0.28, ease: CALM_EASE }}
-          className="space-y-6"
-        >
-          <h2 className="font-serif text-[1.625rem] font-normal leading-[1.38] text-balance sm:text-[1.9375rem]">
-            {currentQuestion.prompt}
-          </h2>
 
-          <div className="divide-y divide-[var(--color-border-subtle)] border-y border-[var(--color-border-subtle)]">
-            {currentQuestion.options.map((option, idx) => {
-              const isSelected = answers[currentQuestion.id] === option.tone;
-              return (
-                <button
-                  key={option.id}
-                  type="button"
-                  onClick={() => handleSelectOption(currentQuestion.id, option.tone)}
-                  aria-pressed={isSelected}
-                  className={`tactile-press group flex min-h-20 w-full items-baseline justify-between gap-6 px-4 py-5 text-left transition-colors duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    isSelected
-                      ? "bg-[var(--color-surface-warm)]"
-                      : "bg-transparent hover:bg-[var(--color-surface-warm)]/70"
-                  }`}
-                >
-                  <div className="space-y-1">
-                    <span className="block font-medium text-[color:var(--color-text-primary)] transition-colors group-hover:text-[color:var(--color-olive)]">
-                      {option.label}
-                    </span>
-                    <span className="block text-[length:var(--font-size-sm)] text-[color:var(--color-text-secondary)]">
-                      {option.helper}
-                    </span>
-                  </div>
-                  <span className="editorial-meta shrink-0">0{idx + 1}</span>
-                </button>
-              );
-            })}
-          </div>
-        </motion.div>
-      </AnimatePresence>
+      <motion.div
+        key={currentQuestion.id}
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+        transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: CALM_EASE }}
+        className="space-y-6"
+      >
+        <h2 className="font-serif text-[1.625rem] font-normal leading-[1.38] text-balance sm:text-[1.9375rem]">
+          {currentQuestion.prompt}
+        </h2>
+
+        <div className="divide-y divide-[var(--color-border-subtle)] border-y border-[var(--color-border-subtle)]">
+          {currentQuestion.options.map((option, idx) => {
+            const isSelected = answers[currentQuestion.id] === option.tone;
+            return (
+              <button
+                key={option.id}
+                type="button"
+                onClick={() => handleSelectOption(currentQuestion.id, option.tone)}
+                aria-pressed={isSelected}
+                className={`tactile-press group flex min-h-16 w-full items-baseline justify-between gap-3 px-2 py-3 text-left transition-colors duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  isSelected
+                    ? "bg-[var(--color-surface-warm)]"
+                    : "bg-transparent hover:bg-[var(--color-surface-warm)]/70"
+                }`}
+              >
+                <div className="space-y-1">
+                  <span className="block font-medium text-[color:var(--color-text-primary)] transition-colors group-hover:text-[color:var(--color-olive)]">
+                    {option.label}
+                  </span>
+                  <span className="block text-[length:var(--font-size-sm)] text-[color:var(--color-text-secondary)]">
+                    {option.helper}
+                  </span>
+                </div>
+                <span className="editorial-meta shrink-0">0{idx + 1}</span>
+              </button>
+            );
+          })}
+        </div>
+      </motion.div>
 
       {stepIndex > 0 && (
         <div>

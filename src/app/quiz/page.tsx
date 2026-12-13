@@ -12,16 +12,11 @@ export const metadata = buildPageMetadata({
 
 export default function QuizPage() {
   return (
-    <Container narrow className="py-12 sm:py-16 space-y-10">
-      <FadeIn className="text-center space-y-4">
-        <p className="editorial-meta">บันทึกโทนกลิ่น · ใช้เวลาประมาณ 2 นาที</p>
-        <h1>แบบสำรวจโทนกลิ่นที่ใช่สำหรับคุณ</h1>
-        <p className="mx-auto max-w-[54ch] text-[color:var(--color-text-secondary)]">
-          ไม่มีคำตอบที่ถูกหรือผิด เพียงเลือกบรรยากาศที่คุณรู้สึกสบายใจที่สุด เพื่อรับบัตร Scent Passport
-          ส่วนตัวพร้อมคำแนะนำการจัดบ้านและข้อควรระวังเบื้องต้น
-        </p>
-      </FadeIn>
-
+    <Container className="survey max-w-[1480px] pt-4 pb-20 sm:pt-8">
+      <header className="mb-6 sm:mb-10">
+        <h1>แบบสำรวจโทนกลิ่น</h1>
+        <p>เลือกบรรยากาศที่คุณชอบ 5 ข้อ รับ Scent Passport ของคุณ</p>
+      </header>
       <ScentQuizFlow />
     </Container>
   );
