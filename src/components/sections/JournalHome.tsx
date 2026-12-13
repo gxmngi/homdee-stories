@@ -31,7 +31,7 @@ function JournalTitle() {
       ].map((line, row) => (
         <span className="title-line" key={row} aria-hidden="true">
           {line.map((word, i) => (
-            <span key={word} style={{ animationDelay: 270 + row * 330 + i * 68 + "ms" }}>
+            <span key={word} style={{ animationDelay: 460 + row * 470 + i * 95 + "ms" }}>
               {word}
             </span>
           ))}

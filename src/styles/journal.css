@@ -301,7 +301,7 @@ body:has(dialog[open]) {
 
 @keyframes opening-fade {
   from {
-    opacity: 0.28;
+    opacity: 0;
   }
 }
 @keyframes word-rise {
@@ -817,7 +817,7 @@ body:has(dialog[open]) {
 @media (prefers-reduced-motion: reduce) {
   .journal-frame *,
   .journal-frame *::after {
-    animation: none !important;
+    animation-name: none !important;
     transition: none !important;
   }
   .journal-frame .story-card img {
@@ -954,13 +954,13 @@ body:has(dialog[open]) {
     animation: journal-lift 0.72s var(--ease) backwards;
   }
   .copy p {
-    animation: journal-lift 0.8s 0.82s var(--ease) backwards;
+    animation: journal-lift 0.8s 1.22s var(--ease) backwards;
   }
   .actions,
   .index-jump {
-    animation: journal-action 0.78s 0.95s var(--ease) backwards;
+    animation: journal-action 0.78s 1.24s var(--ease) backwards;
   }
-  .hero:focus-within :is(.actions, .index-jump, .season, .service) {
+  .hero :is(.actions, .index-jump, .season, .service):focus-within {
     animation-delay: 0s;
     animation-duration: 0s;
   }
@@ -1001,7 +1001,7 @@ body:has(dialog[open]) {
   .hero .season {
     background: #e3eff5fa;
     top: 7%;
-    animation: side 0.82s 1s var(--ease) backwards;
+    animation: side 0.82s 1.32s var(--ease) backwards;
   }
   .season .arrows button {
     background: #fffdf9;
@@ -1051,7 +1051,7 @@ body:has(dialog[open]) {
   }
   .service {
     bottom: 7%;
-    animation: side 0.82s 1.16s var(--ease) backwards;
+    animation: side 0.82s 1.52s var(--ease) backwards;
   }
   .service div {
     gap: min(1.5cqw, 18px);
@@ -1202,16 +1202,19 @@ body:has(dialog[open]) {
     *,
     *:before,
     *:after {
-      animation: none !important;
+      animation-name: none !important;
       transition: none !important;
       scroll-behavior: auto !important;
     }
+    /* Preserve the timing and Thai clusters, without zoom, translation or clipping. */
     .stage,
-    .title-line {
-      animation: opening-fade 0.65s ease-out backwards !important;
-    }
-    .title-line:last-child {
-      animation-delay: 0.14s !important;
+    .title-line > span,
+    .eyebrow,
+    .copy p,
+    .hero .season,
+    .hero .service {
+      animation-name: opening-fade !important;
+      animation-timing-function: ease-in-out;
     }
   }
 
