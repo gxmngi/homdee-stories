@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/NavigationLink";
 import { Button } from "@/components/ui/Button";
 import { LineOaLink } from "@/components/ui/LineOaLink";
 import { readStoredAttribution } from "@/lib/attribution";

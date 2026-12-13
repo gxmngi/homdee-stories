@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/NavigationLink";
 import { usePathname } from "next/navigation";
 import { BookOpen, Compass, Home, MessageCircle } from "lucide-react";
 import { motion } from "motion/react";

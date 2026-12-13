@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/NavigationLink";
 import Image from "next/image";
 import { LineOaLink } from "@/components/ui/LineOaLink";
 import { EDITORIAL_PHOTOS } from "@/lib/media";

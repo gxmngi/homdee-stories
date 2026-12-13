@@ -2,15 +2,15 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/NavigationLink";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
+import { AnimatePresence, motion, useIsPresent, useScroll, useTransform } from "motion/react";
 import { getArticleCover } from "@/lib/media";
 import { WORKSHOP_ENABLED } from "@/lib/features";
 import { ThaiPhrases } from "@/components/ui/ThaiText";
 import { PILLAR_LABELS, type ArticlePillar, type ArticleSummary } from "@/lib/article-types";
 import { formatThaiShortDate } from "@/lib/format-date";
-import { CALM_EASE, HERO_EASE, TAB_SPRING } from "@/lib/motion-tokens";
+import { CALM_EASE, DURATION, HERO_EASE, TAB_SPRING } from "@/lib/motion-tokens";
 import { useHydratedReducedMotion } from "@/components/motion/useHydratedReducedMotion";
 import {
   CurtainReveal,
@@ -70,6 +70,81 @@ const HERO_SLIDES = [
   },
 ] as const;
 
+type HeroSlide = (typeof HERO_SLIDES)[number];
+type SlideDirection = -1 | 1;
+
+interface HeroTransition {
+  direction: SlideDirection;
+  reducedMotion: boolean;
+}
+
+const heroShotVariants = {
+  enter: ({ direction, reducedMotion }: HeroTransition) => ({
+    x: reducedMotion ? "0%" : `${direction * 6}%`,
+    scale: reducedMotion ? 1 : 1.13,
+    opacity: reducedMotion ? 1 : 0,
+  }),
+  center: { x: "0%", scale: 1, opacity: 1 },
+  exit: ({ direction, reducedMotion }: HeroTransition) => ({
+    x: reducedMotion ? "0%" : `${direction * -3}%`,
+    scale: reducedMotion ? 1 : 1.07,
+    opacity: reducedMotion ? 0 : 1,
+  }),
+};
+
+function HeroShot({ slide, transition }: { slide: HeroSlide; transition: HeroTransition }) {
+  const isPresent = useIsPresent();
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (isPresent && !transition.reducedMotion) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }, [isPresent, transition.reducedMotion]);
+
+  return (
+    <motion.div
+      custom={transition}
+      variants={heroShotVariants}
+      initial="enter"
+      animate="center"
+      exit="exit"
+      transition={{
+        duration: transition.reducedMotion ? 0 : DURATION.slow,
+        ease: HERO_EASE,
+        opacity: {
+          duration: transition.reducedMotion ? 0 : DURATION.gentle,
+          ease: CALM_EASE,
+        },
+      }}
+      style={{ zIndex: isPresent ? 1 : 0 }}
+      aria-hidden={!isPresent}
+      className="absolute inset-0"
+    >
+      <video
+        ref={videoRef}
+        autoPlay={!transition.reducedMotion}
+        muted
+        loop
+        playsInline
+        preload="auto"
+        poster={slide.poster}
+        aria-label={slide.sensoryCue}
+        className="absolute inset-0 h-full w-full object-cover"
+      >
+        <source src={slide.video.mobile} type="video/mp4" media="(max-width: 767px)" />
+        <source src={slide.video.mp4} type="video/mp4" media="(min-width: 768px)" />
+        <source src={slide.video.webm} type="video/webm" media="(min-width: 768px)" />
+      </video>
+    </motion.div>
+  );
+}
+
 type FilterKey = "all" | ArticlePillar;
 
 const CATEGORY_TABS: ReadonlyArray<{
@@ -84,12 +159,14 @@ const CATEGORY_TABS: ReadonlyArray<{
 
 export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
   const [mounted, setMounted] = useState(false);
-  const [activeSlide, setActiveSlide] = useState(0);
+  const [{ index: activeSlide, direction }, setHeroSlide] = useState<{
+    index: number;
+    direction: SlideDirection;
+  }>({ index: 0, direction: 1 });
   const [activeFilter, setActiveFilter] = useState<FilterKey>("all");
   const [heroPaused, setHeroPaused] = useState(false);
-  const touchStartX = useRef<number | null>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
   const heroContainerRef = useRef<HTMLDivElement>(null);
-  const activeVideoRef = useRef<HTMLVideoElement | null>(null);
   const prefersReducedMotion = useHydratedReducedMotion();
 
   const { scrollYProgress: heroScrollProgress } = useScroll({
@@ -101,55 +178,69 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- client-only hero progress mount gate
     setMounted(true);
+
+    for (const { poster } of HERO_SLIDES.slice(1)) {
+      const image = new window.Image();
+      image.fetchPriority = "low";
+      image.src = poster;
+    }
   }, []);
 
   const slide = HERO_SLIDES[activeSlide] ?? HERO_SLIDES[0];
+  const heroTransition = { direction, reducedMotion: prefersReducedMotion };
 
-  const handlePrev = useCallback(() => {
-    setActiveSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+  const stepSlide = useCallback((direction: SlideDirection) => {
+    setHeroSlide(({ index }) => ({
+      index: (index + direction + HERO_SLIDES.length) % HERO_SLIDES.length,
+      direction,
+    }));
   }, []);
 
-  const handleNext = useCallback(() => {
-    setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-  }, []);
+  const selectSlide = (index: number) => {
+    setHeroSlide((current) => {
+      if (current.index === index) return current;
+      return { index, direction: index > current.index ? 1 : -1 };
+    });
+  };
 
   useEffect(() => {
-    if (!mounted || heroPaused) return;
-    const timer = window.setInterval(handleNext, HERO_AUTO_ADVANCE_MS);
-    return () => window.clearInterval(timer);
-  }, [mounted, heroPaused, handleNext]);
-
-  useEffect(() => {
-    const vid = activeVideoRef.current;
-    if (!vid) return;
-    vid.play().catch(() => {});
-  }, [activeSlide]);
+    if (!mounted || heroPaused || prefersReducedMotion) return;
+    const timer = window.setTimeout(() => stepSlide(1), HERO_AUTO_ADVANCE_MS);
+    return () => window.clearTimeout(timer);
+  }, [activeSlide, mounted, heroPaused, prefersReducedMotion, stepSlide]);
 
   const handleHeroKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
     if (event.key === "ArrowLeft") {
       event.preventDefault();
-      handlePrev();
+      stepSlide(-1);
     } else if (event.key === "ArrowRight") {
       event.preventDefault();
-      handleNext();
+      stepSlide(1);
     }
   };
 
   const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
-    touchStartX.current = event.touches[0]?.clientX ?? null;
+    const touch = event.touches[0];
+    touchStart.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
     setHeroPaused(true);
   };
 
-  const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
-    const startX = touchStartX.current;
-    const endX = event.changedTouches[0]?.clientX ?? null;
-    touchStartX.current = null;
+  const resetTouch = () => {
+    touchStart.current = null;
     setHeroPaused(false);
-    if (startX === null || endX === null) return;
-    const delta = endX - startX;
-    if (Math.abs(delta) > 45) {
-      if (delta > 0) handlePrev();
-      else handleNext();
+  };
+
+  const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
+    const start = touchStart.current;
+    const end = event.changedTouches[0];
+    resetTouch();
+    if (!start || !end) return;
+
+    const dx = end.clientX - start.x;
+    const dy = end.clientY - start.y;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+      event.preventDefault();
+      stepSlide(dx > 0 ? -1 : 1);
     }
   };
 
@@ -203,41 +294,15 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
             ref={heroContainerRef}
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
-            className="relative h-[460px] w-full overflow-hidden rounded-none bg-[#1C241E] sm:h-[520px] md:h-[clamp(500px,64svh,720px)]"
+            onTouchCancel={resetTouch}
+            className="relative h-[460px] w-full touch-pan-y touch-pinch-zoom overflow-hidden rounded-none bg-[#1C241E] sm:h-[520px] md:h-[clamp(500px,64svh,720px)]"
           >
             <motion.div
               style={prefersReducedMotion ? { y: 0 } : { y: heroParallaxY }}
-              className={`absolute inset-0 ${prefersReducedMotion ? "" : "scale-[1.02]"}`}
+              className={`absolute inset-0 isolate ${prefersReducedMotion ? "" : "scale-[1.02]"}`}
             >
-              <AnimatePresence initial={false} mode="sync">
-                <motion.div
-                  key={slide.id}
-                  initial={{ opacity: 1, scale: 1.015 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{
-                    opacity: { duration: 0.85, ease: HERO_EASE },
-                    scale: { duration: 1.6, ease: CALM_EASE },
-                  }}
-                  className="absolute inset-0"
-                >
-                  <video
-                    ref={activeVideoRef}
-                    key={slide.id}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="auto"
-                    poster={slide.poster}
-                    aria-label={slide.sensoryCue}
-                    className="absolute inset-0 h-full w-full object-cover"
-                  >
-                    <source src={slide.video.mobile} type="video/mp4" media="(max-width: 767px)" />
-                    <source src={slide.video.mp4} type="video/mp4" media="(min-width: 768px)" />
-                    <source src={slide.video.webm} type="video/webm" media="(min-width: 768px)" />
-                  </video>
-                </motion.div>
+              <AnimatePresence custom={heroTransition} initial={false}>
+                <HeroShot key={slide.id} slide={slide} transition={heroTransition} />
               </AnimatePresence>
             </motion.div>
 
@@ -255,9 +320,12 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
             <div className="absolute right-6 bottom-16 left-6 z-[2] max-w-[700px] sm:right-36 sm:bottom-12 md:bottom-12 md:left-12">
               <motion.div
                 key={slide.id}
-                initial={{ opacity: 1, y: 6 }}
+                initial={prefersReducedMotion ? false : { opacity: 0.7, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, ease: CALM_EASE }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : DURATION.gentle,
+                  ease: CALM_EASE,
+                }}
               >
                 <p className="mb-2.5 text-[0.875rem] font-normal !text-[#F2DEC8]">
                   <span className="font-serif">{slide.indexLabel}</span> · {slide.sensoryCue}
@@ -288,7 +356,10 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
                       initial={prefersReducedMotion ? false : { y: "100%", opacity: 0 }}
                       animate={{ y: "0%", opacity: 1 }}
                       exit={prefersReducedMotion ? { opacity: 0 } : { y: "-100%", opacity: 0 }}
-                      transition={{ duration: 0.36, ease: CALM_EASE }}
+                      transition={{
+                        duration: prefersReducedMotion ? 0 : DURATION.gentle,
+                        ease: CALM_EASE,
+                      }}
                       className="block leading-[22px]"
                     >
                       {slide.indexLabel}
@@ -301,7 +372,7 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
 
               <button
                 type="button"
-                onClick={handlePrev}
+                onClick={() => stepSlide(-1)}
                 aria-label="เรื่องเด่นก่อนหน้า"
                 className="tactile-press inline-flex min-h-12 min-w-12 items-center justify-center border border-white/35 bg-black/45 !text-white transition-colors hover:border-white/70 hover:bg-black/70"
               >
@@ -309,7 +380,7 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
               </button>
               <button
                 type="button"
-                onClick={handleNext}
+                onClick={() => stepSlide(1)}
                 aria-label="เรื่องเด่นถัดไป"
                 className="tactile-press inline-flex min-h-12 min-w-12 items-center justify-center border border-white/35 bg-black/45 !text-white transition-colors hover:border-white/70 hover:bg-black/70"
               >
@@ -332,12 +403,12 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
                     role="tab"
                     aria-selected={isCurrent}
                     aria-label={`เรื่องเด่นที่ ${idx + 1}`}
-                    onClick={() => setActiveSlide(idx)}
+                    onClick={() => selectSlide(idx)}
                     className="tactile-press inline-flex min-h-12 min-w-12 items-center justify-center"
                   >
                     <span
                       aria-hidden="true"
-                      className={`block h-[7px] rounded-full border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      className={`block h-[7px] rounded-full border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
                         isCurrent
                           ? "w-5 border-white bg-white"
                           : "w-[7px] border-white/80 bg-transparent hover:border-white"
@@ -349,7 +420,7 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
             </div>
 
             {/* SSR-Safe Terracotta Gold Auto-Advance Progress Hairline */}
-            {mounted && !heroPaused && (
+            {mounted && !heroPaused && !prefersReducedMotion && (
               <motion.div
                 key={`progress-${slide.id}`}
                 aria-hidden="true"

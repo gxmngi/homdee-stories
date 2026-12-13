@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/NavigationLink";
 import { AnimatePresence, motion } from "motion/react";
 import { EditorialImage } from "@/components/ui/EditorialImage";
 import { LineOaLink } from "@/components/ui/LineOaLink";

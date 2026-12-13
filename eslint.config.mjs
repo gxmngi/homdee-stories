@@ -9,10 +9,14 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    "previews/nestora/.next/**",
+    "previews/nestora/next-env.d.ts",
     "out/**",
     "build/**",
     "next-env.d.ts",
   ]),
+  // The vendored pstack tools use their own runtime and tooling.
+  globalIgnores([".agents/skills/statechart/scripts/**"]),
 ]);
 
 export default eslintConfig;

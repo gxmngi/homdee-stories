@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import Link from "next/link";
+import { SaveStory, useSaved } from "@/components/ui/SaveStory";
+import { useEffect, useMemo, useState } from "react";
+import Link from "@/components/ui/NavigationLink";
 import { useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
@@ -23,6 +24,16 @@ interface ArticlesBrowserProps {
 
 export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
   const searchParams = useSearchParams();
+  return <ArticleResults articles={articles} key={searchParams.toString()} />;
+}
+function ArticleResults({ articles }: ArticlesBrowserProps) {
+  const searchParams = useSearchParams();
+  useEffect(() => {
+    if (window.location.hash === "#article-search")
+      document.getElementById("article-search")?.focus();
+  }, []);
+  const saved = useSaved();
+  const onlySaved = searchParams.get("saved") === "1";
   const initialPillarParam = searchParams.get("pillar");
   const initialQueryParam = searchParams.get("q") ?? "";
   const validInitialPillar: ArticlePillar | "all" =
@@ -37,6 +48,7 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
   const filteredArticles = useMemo(() => {
     const trimmed = query.trim().toLowerCase();
     return articles.filter((article) => {
+      if (onlySaved && !saved.split(",").includes(article.slug)) return false;
       const matchesPillar = selectedPillar === "all" || article.pillar === selectedPillar;
       if (!matchesPillar) return false;
       if (!trimmed) return true;
@@ -51,10 +63,16 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
         .toLowerCase();
       return searchable.includes(trimmed);
     });
-  }, [articles, selectedPillar, query]);
+  }, [articles, selectedPillar, query, saved, onlySaved]);
 
   return (
-    <div className="space-y-14">
+    <div className="space-y-14 library">
+      {onlySaved && (
+        <div className="shelf-title">
+          <strong>{saved ? "เรื่องที่บันทึก" : "ยังไม่มีเรื่องที่บันทึก"}</strong>{" "}
+          <Link href="/articles">ดูทุกเรื่อง →</Link>
+        </div>
+      )}
       {/* Hairline Filter Bar: Single-Row Horizontal Scroll Rail on Mobile + Underline Search */}
       <div className="flex flex-col justify-between gap-4 border-y border-[var(--color-border-subtle)] py-1.5 lg:flex-row lg:items-center lg:gap-6">
         <div
@@ -143,7 +161,9 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
           exit={{ opacity: 0, y: prefersReducedMotion ? 0 : -4 }}
           transition={{ duration: 0.25, ease: CALM_EASE }}
         >
-          {filteredArticles.length === 0 ? (
+          {onlySaved && !saved ? (
+            <p>เลือก “เก็บไว้อ่าน” ที่บทความ แล้วกลับมาอ่านได้จากเบราว์เซอร์นี้</p>
+          ) : filteredArticles.length === 0 ? (
             <div className="border-y border-[var(--color-border-subtle)] py-16 text-center space-y-4">
               <p className="font-serif text-2xl text-[color:var(--color-text-primary)]">
                 ยังไม่พบเรื่องเล่าที่ตรงกับคำค้นนี้
@@ -159,13 +179,13 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
                 }}
                 className="editorial-link tactile-press text-[length:var(--font-size-sm)]"
               >
-                แสดงเรื่องเล่าทั้งหมด
+                ล้างตัวกรอง
               </button>
             </div>
           ) : (
             <div className="grid gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
               {filteredArticles.map((article) => (
-                <article key={article.slug} className="group flex flex-col">
+                <article key={article.slug} className="group flex flex-col story-card">
                   <Link href={`/articles/${article.slug}`} className="block">
                     <EditorialImage
                       photo={getArticleCover(article.slug)}
@@ -203,6 +223,7 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
                       </time>
                     </div>
                   </div>
+                  <SaveStory slug={article.slug} />
                 </article>
               ))}
             </div>

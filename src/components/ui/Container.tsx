@@ -6,12 +6,7 @@ interface ContainerProps {
   narrow?: boolean;
 }
 
-/**
- * Unified Master Editorial Grid Rail: max-w-[1260px] mx-auto px-6 md:px-12
- */
 export function Container({ children, className = "", narrow = false }: ContainerProps) {
-  const maxWidthClass = narrow ? "max-w-3xl" : "max-w-[1260px]";
-  return (
-    <div className={`mx-auto w-full px-6 md:px-12 ${maxWidthClass} ${className}`}>{children}</div>
-  );
+  const maxWidthClass = narrow ? "max-w-3xl px-6 md:px-12" : "px-[var(--gutter)]";
+  return <div className={`mx-auto w-full ${maxWidthClass} ${className}`}>{children}</div>;
 }

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/NavigationLink";
 import { Container } from "@/components/ui/Container";
 import { EditorialImage } from "@/components/ui/EditorialImage";
 import { LineOaLink } from "@/components/ui/LineOaLink";

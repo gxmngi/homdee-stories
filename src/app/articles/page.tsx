@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/NavigationLink";
 import { Container } from "@/components/ui/Container";
 import { ArticlesBrowser } from "@/components/sections/ArticlesBrowser";
 import { MaskedTextReveal } from "@/components/motion/EditorialMotionPrimitives";

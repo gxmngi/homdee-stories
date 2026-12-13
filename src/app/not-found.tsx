@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/ui/NavigationLink";
 
 export const metadata: Metadata = {
   title: "ไม่พบหน้านี้",

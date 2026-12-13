@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { SaveStory } from "@/components/ui/SaveStory";
+import Link from "@/components/ui/NavigationLink";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { EditorialImage } from "@/components/ui/EditorialImage";
@@ -70,7 +71,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
 
-      <div className="mx-auto max-w-[1260px] px-6 pt-6 pb-20 md:px-12">
+      <div className="mx-auto px-[var(--gutter)] pt-6 pb-20">
         {/* Full Editorial Breadcrumb */}
         <nav aria-label="เส้นทางหน้า" className="text-[0.875rem] text-[#5E5951]">
           <Link href="/" className="transition-colors hover:text-[#191816]">
@@ -111,15 +112,16 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
               {PILLAR_LABELS[article.pillar].series}
             </Link>
           </p>
+          <SaveStory slug={article.slug} />
         </header>
 
         {/* Lead Photography Anchor (Wider than Reading Column) */}
-        <div className="mx-auto mb-14 max-w-[1060px]">
+        <div className="mx-auto mb-14 max-w-[1440px]">
           <EditorialImage
             photo={coverPhoto}
             aspect="3/2"
             priority
-            sizes="(max-width: 1060px) 100vw, 1060px"
+            sizes="(max-width: 1440px) 100vw, 1440px"
           />
         </div>
 
@@ -179,7 +181,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
           aria-label="เรื่องเล่าที่เกี่ยวข้อง"
           className="border-t border-[#E5E0D6] bg-[#F2EFE9] py-18 sm:py-22"
         >
-          <div className="mx-auto max-w-[1260px] space-y-10 px-6 md:px-12">
+          <div className="mx-auto space-y-10 px-[var(--gutter)]">
             <div className="flex items-baseline justify-between gap-4">
               <h2 className="font-serif text-[1.5rem] font-normal text-[#191816] sm:text-[1.75rem]">
                 {PILLAR_LABELS[article.pillar].series}

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/NavigationLink";
 
 export default function ErrorPage({
   reset,

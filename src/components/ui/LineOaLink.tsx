@@ -17,7 +17,7 @@ export function LineOaLink({ children, className = "" }: LineOaLinkProps) {
   if (SITE_CONFIG.lineOaUrl !== LINE_OA_URL) return null;
 
   return (
-    <a href={LINE_OA_URL} target="_blank" rel="noopener noreferrer" className={className}>
+    <a href={LINE_OA_URL} className={className}>
       {children}
     </a>
   );

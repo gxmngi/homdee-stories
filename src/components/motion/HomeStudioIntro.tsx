@@ -9,7 +9,6 @@ export function HomeStudioIntro() {
   const [visible, setVisible] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [opening, setOpening] = useState(false);
-  const [progress, setProgress] = useState(0);
   const timersRef = useRef<number[]>([]);
   const rafRef = useRef<number | null>(null);
 
@@ -27,24 +26,11 @@ export function HomeStudioIntro() {
     setVisible(true);
     setPlaying(false);
     setOpening(false);
-    setProgress(0);
 
     rafRef.current = window.requestAnimationFrame(() => {
       rafRef.current = window.requestAnimationFrame(() => {
+        rafRef.current = null;
         setPlaying(true);
-
-        const start = performance.now();
-        const duration = 880;
-        const tick = (now: number) => {
-          const p = Math.min(1, (now - start) / duration);
-          setProgress(Math.round(p * 100));
-          if (p < 1) {
-            rafRef.current = window.requestAnimationFrame(tick);
-          } else {
-            rafRef.current = null;
-          }
-        };
-        rafRef.current = window.requestAnimationFrame(tick);
       });
     });
 
@@ -64,6 +50,8 @@ export function HomeStudioIntro() {
   }, [clearAll]);
 
   useEffect(() => {
+    if (window.location.pathname !== "/" || window.location.hash) return;
+
     // eslint-disable-next-line react-hooks/set-state-in-effect -- client-only curtain mount gate
     setMounted(true);
     playIntro();
@@ -80,9 +68,8 @@ export function HomeStudioIntro() {
         inset: 0,
         zIndex: 260,
         pointerEvents: opening ? "none" : "auto",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
+        display: "grid",
+        gridTemplateRows: "1fr auto 1fr",
         padding: "24px clamp(20px, 4vw, 48px)",
         backgroundColor: "#1C241E",
         color: "#FCFBF8",
@@ -93,23 +80,7 @@ export function HomeStudioIntro() {
     >
       <div
         style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          fontSize: "0.8125rem",
-          letterSpacing: "0.14em",
-          textTransform: "uppercase",
-          color: "rgba(242, 239, 233, 0.68)",
-        }}
-      >
-        <span>Issue 01 · Botanical Journal</span>
-        <span className="font-serif" style={{ color: "#D6A77A" }}>
-          {String(progress).padStart(2, "0")}%
-        </span>
-      </div>
-
-      <div
-        style={{
+          gridRow: 2,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
@@ -165,7 +136,7 @@ export function HomeStudioIntro() {
         </p>
       </div>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+      <div style={{ gridRow: 3, alignSelf: "end", display: "grid", gap: "10px" }}>
         <div
           style={{
             width: "100%",
@@ -185,15 +156,12 @@ export function HomeStudioIntro() {
         </div>
         <div
           style={{
-            display: "flex",
-            justifyContent: "space-between",
             fontSize: "0.78rem",
             letterSpacing: "0.08em",
             color: "rgba(242, 239, 233, 0.56)",
           }}
         >
           <span>HOMDEE STORIES · SCENT &amp; LIVING</span>
-          <span>BANGKOK · THAILAND</span>
         </div>
       </div>
     </div>

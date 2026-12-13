@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
-import Link from "next/link";
+import { useEffect, useState, useTransition, type FormEvent } from "react";
+import Link, { NavigationIndicator } from "@/components/ui/NavigationLink";
 import { usePathname, useRouter } from "next/navigation";
 import { Menu, Search, X } from "lucide-react";
 import { FontScaleToggle } from "@/components/layout/FontScaleToggle";
@@ -22,6 +22,7 @@ export function SiteHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [isScrolled, setIsScrolled] = useState(false);
+  const [searchPending, startSearch] = useTransition();
 
   useEffect(() => {
     const onScroll = () => {
@@ -40,7 +41,9 @@ export function SiteHeader() {
   const handleSearchSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const trimmed = searchQuery.trim();
-    router.push(trimmed ? `/articles?q=${encodeURIComponent(trimmed)}` : "/articles");
+    startSearch(() => {
+      router.push(trimmed ? `/articles?q=${encodeURIComponent(trimmed)}` : "/articles");
+    });
     setMobileMenuOpen(false);
   };
 
@@ -162,7 +165,7 @@ export function SiteHeader() {
       </div>
 
       {/* Mobile Clean Navigation Drawer */}
-      {mobileMenuOpen && (
+      <div hidden={!mobileMenuOpen}>
         <div
           id="mobile-nav-drawer"
           className="fixed inset-0 top-[98px] z-50 overflow-y-auto bg-[#FCFBF8] lg:hidden"
@@ -224,7 +227,8 @@ export function SiteHeader() {
             </div>
           </div>
         </div>
-      )}
+      </div>
+      {searchPending && <NavigationIndicator />}
     </header>
   );
 }

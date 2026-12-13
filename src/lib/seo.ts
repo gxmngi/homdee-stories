@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-/** Owner's LINE Official Account, decoded from their QR. Do not point buttons elsewhere. */
-export const LINE_OA_URL = "https://lin.ee/0JY8Ks4";
+/** Owner's LINE Official Account, verified via the original lin.ee redirect. */
+export const LINE_OA_URL = "https://line.me/R/ti/p/%40611hxcuf";
 
 export const SOCIAL_PROFILES = [
   { label: "TikTok", href: "https://www.tiktok.com/@homdee.story" },

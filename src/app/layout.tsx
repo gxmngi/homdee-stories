@@ -4,9 +4,9 @@ import "@/styles/globals.css";
 import { fontVariablesClass } from "@/lib/fonts";
 import { SITE_CONFIG, buildOrganizationJsonLd, buildWebsiteJsonLd } from "@/lib/seo";
 import { Providers } from "@/components/layout/Providers";
-import { SiteHeader } from "@/components/layout/SiteHeader";
+import { JournalHeader } from "@/components/layout/JournalHeader";
+import "@/styles/journal.css";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { MobileQuietDock } from "@/components/layout/MobileQuietDock";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
@@ -48,14 +48,11 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
         <Providers>
-          <SiteHeader />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <div className="pb-16 md:pb-0">
+          <div className="journal-frame">
+            <JournalHeader />
+            <main id="main-content">{children}</main>
             <SiteFooter />
           </div>
-          <MobileQuietDock />
         </Providers>
       </body>
     </html>

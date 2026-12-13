@@ -81,6 +81,6 @@ Workshop ถูกพักไว้โดยตั้ง `NEXT_PUBLIC_WORKSHOP_
 
 - TikTok: [@homdee.story](https://www.tiktok.com/@homdee.story)
 - Facebook: [หอมดี มีเรื่องเล่า](https://www.facebook.com/people/%E0%B8%AB%E0%B8%AD%E0%B8%A1%E0%B8%94%E0%B8%B5-%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%B2/61590656532902/)
-- LINE OA: [https://lin.ee/0JY8Ks4](https://lin.ee/0JY8Ks4)
+- LINE OA: [เพิ่มเพื่อน @611hxcuf](https://line.me/R/ti/p/%40611hxcuf)
 - Instagram: ยังไม่มีบัญชีที่ยืนยัน
 - เครดิตภาพและสถานะข้อมูลผู้ถ่าย: [docs/IMAGE_CREDITS.md](./docs/IMAGE_CREDITS.md)
