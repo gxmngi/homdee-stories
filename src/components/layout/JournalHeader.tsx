@@ -26,9 +26,7 @@ export function JournalHeader() {
           <path fill="currentColor" d="M2 33V14L18 2l16 12v19H23V21a5 5 0 00-10 0v12Z" />
           <path fill="#f7f0eb" d="M17 15Q13 9 22 8q0 6-5 7" />
         </svg>
-        <span>
-          HOMDEE<small>หอมดี มีเรื่องเล่า</small>
-        </span>
+        <span>HOMDEE</span>
       </Link>
       <nav aria-label="เมนูหลัก">{items}</nav>
       <div className="journal-tools">

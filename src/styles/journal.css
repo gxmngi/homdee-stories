@@ -5,9 +5,12 @@
   font-display: swap;
 }
 :root {
-  --ink: #192d39;
+  --ink: #203540;
   --sea: #335e77;
-  --mist: #dfebf1;
+  --mist: #dce7eb;
+  --sand: #e9e1d5;
+  --dust: #7896a5;
+  --space: clamp(64px, 8cqw, 144px);
   --sky: #bdd8e7;
   --amber: #9c552d;
   --cream: #f9f6f1;
@@ -572,7 +575,7 @@ body:has(dialog[open]) {
   overflow: hidden;
 }
 .journal-frame {
-  --gutter: clamp(15px, 1.05vw, 32px);
+  --gutter: clamp(16px, 2.7vw, 52px);
   max-width: 2240px;
   width: 100%;
   margin: 0 auto;
@@ -601,26 +604,21 @@ body:has(dialog[open]) {
   height: clamp(78px, 6.5cqw, 96px);
   padding: 0 var(--gutter);
   justify-content: space-between;
-  font-size: clamp(14px, 1.4cqw, 19px);
+  font-size: clamp(15px, 1.15cqw, 18px);
   font-weight: 550;
 }
 .identity {
   gap: 1cqw;
   font-weight: 800;
   letter-spacing: 0.06em;
-  font-size: clamp(17px, 2.18cqw, 32px);
+  font-size: clamp(17px, 1.72cqw, 28px);
   line-height: 1.25;
 }
 .identity svg {
-  width: clamp(28px, 4cqw, 58px);
+  width: clamp(28px, 3cqw, 42px);
   height: auto;
 }
-.identity small {
-  display: block;
-  font-weight: 500;
-  font-size: 0.62em;
-  letter-spacing: 0;
-}
+
 .journal-header nav {
   gap: 2.3cqw;
 }
@@ -628,8 +626,8 @@ body:has(dialog[open]) {
   padding: 0.7em 0;
 }
 .journal-tools > * {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   justify-content: center;
 }
 .journal-tools svg {
@@ -638,7 +636,10 @@ body:has(dialog[open]) {
 }
 .journal-tools .header-line {
   width: auto;
-  padding-left: 1cqw;
+  margin-left: 1cqw;
+  padding-inline: 1.25em;
+  border: 1px solid;
+  border-radius: 40px;
 }
 .journal-tools .open-menu {
   display: none;
@@ -875,7 +876,7 @@ body:has(dialog[open]) {
   background: transparent;
 }
 .journal-frame main article img {
-  border-radius: 20px;
+  border-radius: 8px;
 }
 .story-card {
   border-radius: 24px;
