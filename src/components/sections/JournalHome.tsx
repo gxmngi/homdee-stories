@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "@/components/ui/NavigationLink";
 import { useState, useEffect, useRef, type HTMLAttributes } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Leaf, Pause, Play } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 
 function RollingLabel({ text, arrow = true }: { text: string; arrow?: boolean }) {
@@ -48,6 +48,7 @@ const collections = [
     copy: "จัดมุมอ่านหนังสือด้วยแสงธรรมชาติและกลิ่นไม้",
     slug: "afternoon-reading-corner-atmosphere",
     photo: "/story/cozy.webp",
+    icon: 2,
   },
   {
     title: "โน้ตกลิ่น",
@@ -55,6 +56,7 @@ const collections = [
     copy: "ทำไมกลิ่นแรกที่เราจำได้ ถึงต่างจากกลิ่นที่เหลืออยู่",
     slug: "understanding-natural-scent-notes",
     photo: "/videos/posters/hero-ritual-tea.jpg",
+    icon: 0,
   },
   {
     title: "กลิ่นกับบ้าน",
@@ -62,20 +64,21 @@ const collections = [
     copy: "เมื่อคนในบ้านชอบกลิ่นต่างกัน จะเริ่มเลือกจากตรงไหน",
     slug: "shared-home-scent-etiquette",
     photo: "/videos/posters/hero-morning-leaves.jpg",
+    icon: 3,
   },
 ];
+const scenes = ["/story/hero.webp", collections[1]!.photo, collections[2]!.photo];
 function useSlider(label: string) {
   const [position, set] = useState(0);
   const start = useRef(0);
   const [dir, direction] = useState(1);
-  const count = collections.length;
-  const index = ((position % count) + count) % count;
+  const index = ((position % 3) + 3) % 3;
   const pending = useRef(0);
   async function go(d: number) {
     const target = (pending.current += d);
-    const next = ((target % count) + count) % count;
+    const next = ((target % 3) + 3) % 3;
     const img = new window.Image();
-    img.src = collections[next]!.photo;
+    img.src = label === "season" ? scenes[next]! : collections[next]!.photo;
     try {
       await img.decode();
     } catch {
@@ -103,17 +106,23 @@ function useSlider(label: string) {
   };
   const controls = (
     <div className="arrows">
-      <button aria-label={"เรื่องก่อนหน้า"} onClick={() => go(-1)}>
+      <button aria-label={label === "season" ? "ฉากก่อนหน้า" : "เรื่องก่อนหน้า"} onClick={() => go(-1)}>
         <ArrowLeft />
       </button>
-      <button aria-label={"เรื่องถัดไป"} onClick={() => go(1)}>
+      <button aria-label={label === "season" ? "ฉากถัดไป" : "เรื่องถัดไป"} onClick={() => go(1)}>
         <ArrowRight />
       </button>
     </div>
   );
   return { index, dir, props, controls, item: collections[index]! };
 }
-function Scene({ slide }: { slide: ReturnType<typeof useSlider> }) {
+function Scene({
+  slide,
+  banner = false,
+}: {
+  slide: ReturnType<typeof useSlider>;
+  banner?: boolean;
+}) {
   const reduced = useReducedMotion();
   const { index, dir } = slide;
   const video = useRef<HTMLVideoElement>(null);
@@ -155,11 +164,11 @@ function Scene({ slide }: { slide: ReturnType<typeof useSlider> }) {
           <Image
             unoptimized
             fill
-            preload={index === 0}
-            src={slide.item.photo}
+            preload={index === 0 && !banner}
+            src={banner ? slide.item.photo : scenes[index]!}
             alt={slide.item.heading}
           />
-          {index > 0 && !reduced && (
+          {banner && index > 0 && !reduced && (
             <video
               ref={video}
               muted
@@ -171,7 +180,7 @@ function Scene({ slide }: { slide: ReturnType<typeof useSlider> }) {
           )}
         </motion.div>
       </AnimatePresence>
-      {index > 0 && !reduced && (
+      {banner && index > 0 && !reduced && (
         <button
           className="play"
           aria-label={paused ? "เล่นวิดีโอ" : "หยุดวิดีโอ"}
@@ -183,51 +192,84 @@ function Scene({ slide }: { slide: ReturnType<typeof useSlider> }) {
     </>
   );
 }
-
 export function JournalHome() {
-  const feature = useSlider("เรื่องเล่าจากบ้าน");
+  const hero = useSlider("season");
   return (
-    <>
-      <section className="mast">
-        <div>
+    <div className="journal-opening">
+      <section className="hero" {...hero.props} aria-label="เรื่องเด่น">
+        <div className="stage">
+          <Scene slide={hero} />
+        </div>
+        <div className="copy">
+          <div className="eyebrow">HOMDEE STORIES</div>
           <JournalTitle />
           <p>
-            จากเปลือกส้มในครัว ถึงกลิ่นไม้ในมุมอ่านหนังสือ
+            จากเปลือกส้มในมือ ถึงกลิ่นไม้ในบ้าน
             <br />
-            บันทึกเรื่องกลิ่นธรรมชาติในบ้านของเรา
+            อ่านเรื่องกลิ่นธรรมชาติในชีวิตประจำวัน
           </p>
           <div className="actions">
             <Link className="pill" href="/articles">
               <RollingLabel text="เลือกเรื่องอ่าน" />
             </Link>
-            <Link href="/quiz">
-              ค้นหากลิ่นของคุณ <ArrowUpRight />
+            <Link className="pill outline" href="/quiz">
+              <RollingLabel text="ทำ Quiz" arrow={false} />
             </Link>
           </div>
+          <a className="index-jump" href="#scent-index">
+            สำรวจ 4 ตระกูลกลิ่น ↓
+          </a>
         </div>
-        <Link href="#scent-index" className="specimen">
-          <Image width={300} height={165} src="/story/citrus.webp" alt="เปลือกส้ม" />
-          <span>
-            สารบัญกลิ่น <i>Citrus</i> <ArrowUpRight />
-          </span>
-        </Link>
-      </section>
-      <section id="featured" {...feature.props}>
-        <Scene slide={feature} />
-        <div className="caption" aria-live="polite">
-          <div key={feature.index}>
-            <span>เรื่องเล่าจากบ้าน　/　{feature.item.title}</span>
-            <h2>{feature.item.heading}</h2>
-            <p>{feature.item.copy}</p>
-          </div>
-          <Link href={"/articles/" + feature.item.slug}>
-            อ่านเรื่องนี้ <ArrowRight />
+        <aside className="season">
+          <Link href={"/articles/" + hero.item.slug} aria-live="polite" key={hero.index}>
+            <Image width={72} height={72} src={"/story/" + hero.item.icon + ".webp"} alt="" />
+            <div>
+              เรื่องเด่น<strong>{hero.item.title}</strong>
+              <span>อ่านเรื่องนี้ ↗</span>
+            </div>
           </Link>
-        </div>
-        <div className="switcher">
-          0{feature.index + 1}　/　0{collections.length} {feature.controls}
-        </div>
+          {hero.controls}
+        </aside>
+        <aside className="service">
+          <div>
+            <Link href="/articles?pillar=scent-knowledge">
+              <Leaf />
+              <span>
+                <b>รู้จักกลิ่น</b>เริ่มจากพืชใกล้ตัว
+              </span>
+            </Link>
+          </div>
+          <div>
+            <Link href="/articles?pillar=myth-safety">
+              <BookOpen />
+              <span>
+                <b>ใช้กลิ่นในบ้าน</b>เรื่องที่ควรรู้
+              </span>
+            </Link>
+          </div>
+        </aside>
       </section>
-    </>
+    </div>
+  );
+}
+export function FeaturedStories() {
+  const feature = useSlider("เรื่องเล่าจากบ้าน");
+  return (
+    <section id="featured" {...feature.props}>
+      <Scene slide={feature} banner />
+      <div className="caption" aria-live="polite">
+        <div key={feature.index}>
+          <span>เรื่องเล่าจากบ้าน　/　{feature.item.title}</span>
+          <h2>{feature.item.heading}</h2>
+          <p>{feature.item.copy}</p>
+        </div>
+        <Link href={"/articles/" + feature.item.slug}>
+          อ่านเรื่องนี้ <ArrowRight />
+        </Link>
+      </div>
+      <div className="switcher">
+        0{feature.index + 1}　/　0{collections.length} {feature.controls}
+      </div>
+    </section>
   );
 }

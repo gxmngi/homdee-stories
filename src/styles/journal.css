@@ -53,7 +53,8 @@ body:has(dialog[open]) {
 }
 .journal-header,
 .journal-home,
-.save-story {
+.save-story,
+.journal-opening {
   font-family: var(--display);
   line-height: 1.5;
 }
@@ -73,21 +74,26 @@ body:has(dialog[open]) {
   height: clamp(78px, 6.5cqw, 96px);
   padding: 0 var(--gutter);
   justify-content: space-between;
-  font-size: clamp(15px, 1.15cqw, 18px);
+  font-size: clamp(14px, 1.4cqw, 19px);
   font-weight: 550;
 }
 .identity {
   gap: 1cqw;
   font-weight: 800;
   letter-spacing: 0.06em;
-  font-size: clamp(17px, 1.72cqw, 28px);
+  font-size: clamp(17px, 2.18cqw, 32px);
   line-height: 1.25;
 }
 .identity svg {
-  width: clamp(28px, 3cqw, 42px);
+  width: clamp(28px, 4cqw, 58px);
   height: auto;
 }
-
+.identity small {
+  display: block;
+  font-weight: 500;
+  font-size: 0.62em;
+  letter-spacing: 0;
+}
 .journal-header nav {
   gap: 2.3cqw;
 }
@@ -95,8 +101,8 @@ body:has(dialog[open]) {
   padding: 0.7em 0;
 }
 .journal-tools > * {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   justify-content: center;
 }
 .journal-tools svg {
@@ -105,10 +111,7 @@ body:has(dialog[open]) {
 }
 .journal-tools .header-line {
   width: auto;
-  margin-left: 1cqw;
-  padding-inline: 1.25em;
-  border: 1px solid;
-  border-radius: 40px;
+  padding-left: 1cqw;
 }
 .journal-tools .open-menu {
   display: none;
@@ -334,46 +337,6 @@ body:has(dialog[open]) {
   transform: scaleX(1);
   transform-origin: left;
 }
-.journal-home {
-  .roll-label,
-  .roll-icon {
-    position: relative;
-    display: block;
-    overflow: clip;
-  }
-  .roll-label {
-    line-height: 1.75;
-  }
-  .roll-label span,
-  .roll-icon svg {
-    display: block;
-    transition: transform 0.28s cubic-bezier(0.3, 0, 0.2, 1);
-  }
-  .roll-label span:last-child,
-  .roll-icon svg:last-child {
-    position: absolute;
-    inset: 0;
-    transform: translateY(105%);
-  }
-  .roll-icon svg:last-child {
-    transform: translate(-105%, 105%);
-  }
-  .roll-icon {
-    flex-shrink: 0;
-  }
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .pill:hover .roll-label span:first-child {
-      transform: translateY(-105%);
-    }
-    .pill:hover .roll-icon svg:first-child {
-      transform: translate(105%, -105%);
-    }
-    .pill:hover .roll-label span:last-child,
-    .pill:hover .roll-icon svg:last-child {
-      transform: translate(0);
-    }
-  }
-}
 
 .journal-home {
   margin-inline: var(--gutter);
@@ -383,10 +346,6 @@ body:has(dialog[open]) {
     height: 1.25em;
     stroke-width: 1.55;
   }
-  .mast,
-  .actions,
-  .actions a,
-  .specimen span,
   .caption a,
   .switcher,
   .arrows,
@@ -394,56 +353,12 @@ body:has(dialog[open]) {
     display: flex;
     align-items: center;
   }
-  .mast {
-    justify-content: space-between;
-    padding: clamp(30px, 3.6cqw, 75px) 2cqw clamp(40px, 4.5cqw, 90px);
-    border-top: 1px solid var(--sand);
-  }
-  h1 {
-    font: 560 clamp(52px, 8.2cqw, 168px)/1.2 var(--display);
-    letter-spacing: -0.045em;
-    margin-left: -0.04em;
-  }
-  .title-line + .title-line {
-    margin-left: 0.21em;
-  }
-  .title-line span {
-    display: inline-block;
-  }
-  .mast p {
-    margin: 1.2em 0 1.55em;
-    line-height: 1.7;
-    color: #445863;
-  }
-  .specimen {
-    width: 21cqw;
-    align-self: flex-end;
-  }
-  .specimen img {
-    width: 100%;
-    aspect-ratio: 1.65;
-    object-fit: cover;
-    border-radius: 6px;
-  }
-  .specimen span {
-    padding-top: 12px;
-    gap: 10px;
-    font-size: 0.9em;
-  }
   i {
     font:
       italic 1.32em var(--font-newsreader),
       serif;
     color: var(--sea);
   }
-  .specimen i {
-    margin-left: auto;
-  }
-  .actions {
-    gap: 2cqw;
-    flex-wrap: wrap;
-  }
-  .actions a,
   .caption a,
   .pill {
     gap: 0.5em;
@@ -537,30 +452,6 @@ body:has(dialog[open]) {
     top: 20px;
   }
   @media (max-width: 700px) {
-    .mast {
-      padding: 26px 0 32px;
-    }
-    .specimen {
-      display: none;
-    }
-    h1 {
-      font-size: min(16cqw, 80px);
-      line-height: 1.26;
-    }
-    .title-line {
-      display: block;
-    }
-    .title-line + .title-line {
-      margin: 0;
-    }
-    .mast p {
-      font-size: 0.94rem;
-      margin: 16px 0 20px;
-    }
-    .actions {
-      gap: 4cqw;
-      font-size: 0.94rem;
-    }
     .pill {
       padding-inline: 1em;
     }
@@ -873,9 +764,6 @@ body:has(dialog[open]) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .journal-home .title-line span {
-    animation: word-rise 0.72s var(--ease) backwards;
-  }
   .journal-home :is(.caption > div, #scent-index img),
   .quiz-scene img {
     animation: section-rise 0.54s var(--ease) backwards;
@@ -908,5 +796,588 @@ body:has(dialog[open]) {
   .journal-frame .story-card img {
     scale: 1;
     transform: none;
+  }
+}
+
+.journal-home #featured {
+  margin-top: var(--space);
+}
+.journal-header,
+.journal-opening {
+  --gutter: clamp(15px, 1.05vw, 32px);
+  --ink: #192d39;
+  --mist: #dfebf1;
+}
+@keyframes enter {
+  from {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+}
+@keyframes side {
+  from {
+    transform: translateX(10px);
+    opacity: 0;
+  }
+}
+@keyframes unfold {
+  from {
+    transform: scale(1.045);
+  }
+}
+.journal-opening {
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    touch-action: pan-y pinch-zoom;
+  }
+  .hero {
+    height: clamp(510px, min(59cqw, 81svh), 1020px);
+    min-height: 44cqw;
+    margin-inline: var(--gutter);
+    border-radius: clamp(16px, 1.4cqw, 26px);
+  }
+  .scene,
+  .scene video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+  }
+  .scene img,
+  .scene video {
+    object-fit: cover;
+  }
+  .scene video {
+    z-index: 0;
+  }
+  .hero .scene {
+    mask-image: linear-gradient(transparent, #000 3%);
+    background: var(--cream);
+  }
+  .hero .s0 img {
+    animation: unfold 0.96s var(--ease);
+    transform-origin: 60% bottom;
+    filter: saturate(0.7) brightness(1.025);
+    mask-image: linear-gradient(to right, transparent 14%, black 38%);
+    object-position: right;
+    max-width: none;
+    width: auto !important;
+    left: auto !important;
+    height: 100% !important;
+    object-fit: contain;
+  }
+  .hero .scene:not(.s0) img {
+    mask-image: linear-gradient(to right, transparent 30%, black 70%);
+  }
+  .copy {
+    position: absolute;
+    left: clamp(12px, 2.3cqw, 54px);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .eyebrow {
+    font-size: clamp(12px, 1.25cqw, 16px);
+    color: #924c24;
+    font-weight: 700;
+    letter-spacing: 0.025em;
+  }
+  .eyebrow:before {
+    content: "";
+    display: inline-block;
+    background: currentColor;
+    width: min(2.4cqw, 29px);
+    height: 1px;
+    vertical-align: middle;
+    margin-right: min(0.85cqw, 10px);
+  }
+
+  .copy h1 .title-line {
+    display: block;
+  }
+  .title-line > span {
+    display: inline-block;
+    animation: word-rise 0.54s var(--ease) backwards;
+  }
+
+  .copy p {
+    font-size: min(1.7cqw, 20px);
+    line-height: 1.54;
+    font-weight: 500;
+  }
+  .copy p {
+    width: 32cqw;
+    color: #453e3a;
+  }
+  .actions {
+    gap: min(1.75cqw, 21px);
+    margin-top: min(2.25cqw, 27px);
+  }
+  .copy p,
+  .copy .actions {
+    animation: enter 0.36s 0.24s var(--ease) backwards;
+  }
+  .pill {
+    display: inline-flex;
+    justify-content: center;
+    gap: 0.5em;
+    padding: 0 min(2.55cqw, 31px);
+    height: clamp(44px, 5cqw, 58px);
+    border-radius: 99px;
+    background: var(--sea);
+    color: white;
+    font-size: min(1.55cqw, 19px);
+    font-weight: 550;
+    transition:
+      transform 0.1s,
+      background-color 0.18s;
+  }
+
+  .outline {
+    outline: none;
+    background: transparent;
+    border: 1px solid #93aab6;
+    color: var(--sea);
+  }
+  .hero aside {
+    position: absolute;
+    right: min(2cqw, 24px);
+    width: clamp(163px, 21.45cqw, 248px);
+    background: #fffcf9fa;
+    padding: min(1.65cqw, 20px);
+    border-radius: min(2.4cqw, 29px);
+    font-size: min(1.22cqw, 15px);
+    line-height: 1.55;
+    box-shadow: 0 5px 25px #40251007;
+  }
+  .hero .season {
+    background: #e3eff5fa;
+    top: 7%;
+    animation: side 0.42s 0.28s var(--ease) backwards;
+  }
+  .season .arrows button {
+    background: #fffdf9;
+  }
+  .season a {
+    display: flex;
+    gap: min(1.4cqw, 17px);
+    padding-bottom: min(2cqw, 16px);
+    border-bottom: 1px solid #48200116;
+    margin-bottom: min(1.3cqw, 16px);
+    animation: enter 0.25s var(--ease);
+  }
+  .season a div {
+    padding-top: min(1cqw, 12px);
+    flex: 1;
+  }
+  .season img {
+    width: min(7.8cqw, 94px);
+    height: min(8.3cqw, 83px);
+    object-fit: cover;
+    border-radius: min(1.6cqw, 19px);
+  }
+  .season strong {
+    display: block;
+    margin: min(0.35cqw, 4px) 0 min(1.55cqw, 19px);
+    white-space: nowrap;
+  }
+  .season span {
+    display: block;
+    padding-top: min(1.4cqw, 17px);
+    border-top: 1px solid #48200116;
+  }
+  .arrows {
+    gap: min(1.3cqw, 16px);
+    justify-content: flex-end;
+  }
+  .arrows button,
+  .service svg {
+    width: min(3.9cqw, 47px);
+    height: min(3.9cqw, 47px);
+    border-radius: 50%;
+    background: var(--mist);
+    color: var(--sea);
+    font-size: min(1.52cqw, 18px);
+    display: grid;
+    place-items: center;
+  }
+  .service {
+    bottom: 7%;
+    animation: side 0.42s 0.36s var(--ease) backwards;
+  }
+  .service div {
+    gap: min(1.5cqw, 18px);
+  }
+  .service div + div {
+    border-top: 1px solid #48200116;
+    padding-top: min(1cqw, 12px);
+    margin-top: min(1cqw, 12px);
+  }
+  .service b {
+    display: block;
+    font-size: min(1.34cqw, 16px);
+  }
+  .service svg {
+    width: min(4.7cqw, 56px);
+    height: min(4.7cqw, 56px);
+    padding: min(0.9cqw, 11px);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .pill:hover,
+    .arrows button:hover,
+    .season .arrows button:hover {
+      background: var(--ink);
+      color: white;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .hero {
+      height: auto;
+      min-height: 0;
+      padding-bottom: 0;
+      margin-inline: 0;
+      border-radius: 0;
+    }
+    .copy {
+      position: relative;
+      inset: auto;
+      transform: none;
+      margin: 14px var(--gutter) 0;
+    }
+    .eyebrow {
+      font-size: 11px;
+    }
+
+    .copy p {
+      font-size: 14px;
+      width: auto;
+      max-width: 32ch;
+    }
+    .actions {
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .pill {
+      height: 45px;
+      font-size: 13px;
+      padding: 0 17px;
+    }
+    .stage {
+      position: relative;
+      height: 83cqw;
+      margin-inline: var(--gutter);
+      border-radius: 18px;
+      overflow: hidden;
+      order: 2;
+      isolation: isolate;
+      mask-image: linear-gradient(transparent, black 5%, black 95%, transparent);
+    }
+    .hero .s0 img {
+      width: 106% !important;
+      left: -6% !important;
+      mask-image: none;
+      object-position: 57% center;
+      object-fit: cover;
+    }
+    .hero {
+      display: flex;
+      flex-direction: column;
+    }
+    .hero .scene:not(.s0) img {
+      mask-image: none;
+    }
+
+    .hero aside {
+      font-size: 11px;
+      border-radius: 15px;
+      line-height: 1.4;
+    }
+    .hero .season {
+      top: auto;
+      left: 5cqw;
+      bottom: 105px;
+      width: 30cqw;
+      padding: 8px;
+    }
+    .season a {
+      display: block;
+      padding: 0;
+      border: none;
+      margin: 0;
+      text-align: center;
+    }
+    .season a img,
+    .season a span {
+      display: none;
+    }
+    .season strong {
+      font-size: 14px;
+      white-space: normal;
+    }
+    .arrows {
+      justify-content: center;
+      gap: 3px;
+    }
+    .arrows button {
+      width: 44px;
+      height: 44px;
+      font-size: 15px;
+    }
+    .hero .service {
+      position: static;
+      order: 3;
+      display: flex;
+      padding: 10px 0;
+      width: calc(100% - 2 * var(--gutter));
+      align-self: center;
+      justify-content: space-around;
+      margin-top: 6px;
+      min-height: 72px;
+    }
+    .service div + div {
+      border: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .service b {
+      font-size: 12px;
+    }
+    .service svg {
+      width: 30px;
+      height: 30px;
+      padding: 5px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *:before,
+    *:after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  .season {
+    z-index: 1;
+  }
+  @media (max-width: 700px) {
+    .season strong {
+      font-size: 13px;
+    }
+    .season .arrows {
+      gap: 0;
+    }
+    .season .arrows button {
+      flex-shrink: 0;
+    }
+  }
+}
+.journal-opening {
+  .actions,
+  .arrows,
+  .service a,
+  .service div {
+    display: flex;
+    align-items: center;
+  }
+  svg {
+    width: 1.2em;
+    height: 1.2em;
+    stroke-width: 1.6;
+  }
+  .copy h1 {
+    font: 700 clamp(60px, min(8.3cqw, 12svh), 145px)/1.19 var(--display);
+    letter-spacing: -0.045em;
+    margin: min(1.6cqw, 22px) 0 min(2cqw, 28px);
+  }
+  .copy h1 span {
+    white-space: nowrap;
+  }
+  .copy p {
+    width: min(39cqw, 580px);
+    font-size: clamp(15px, 1.84cqw, 1.5rem);
+    line-height: 1.65;
+  }
+  .pill {
+    font-size: clamp(14px, 1.65cqw, 1.2rem);
+    padding: 0 min(2.25cqw, 30px);
+    min-height: 42px;
+    align-items: center;
+  }
+  .index-jump {
+    display: inline-block;
+    color: #754424;
+    margin-top: min(2cqw, 28px);
+    font-size: clamp(14px, 1.5cqw, 1.1rem);
+    font-weight: 600;
+  }
+  .eyebrow {
+    letter-spacing: 0.13em;
+  }
+  .hero aside {
+    font-size: clamp(12px, 1.4cqw, 1rem);
+  }
+  .season strong,
+  .service b {
+    font: 650 clamp(14px, 1.65cqw, 1.25rem)/1.5 var(--display);
+  }
+  .season img {
+    mix-blend-mode: multiply;
+    width: min(7cqw, 72px);
+  }
+  .season a div {
+    padding: 0;
+  }
+  .season span {
+    white-space: nowrap;
+  }
+  .service a {
+    gap: 1cqw;
+  }
+  .service svg {
+    width: min(4.6cqw, 55px);
+    height: min(4.6cqw, 55px);
+  }
+  @media (min-width: 701px) and (max-width: 930px) {
+    .hero aside {
+      font-size: 11px;
+    }
+    .copy p {
+      font-size: 14px;
+    }
+    .index-jump,
+    .pill {
+      font-size: 13px;
+    }
+    .season strong,
+    .service b {
+      font-size: 12px;
+    }
+    .arrows button {
+      height: 34px;
+      width: 34px;
+    }
+  }
+  @media (max-width: 700px) {
+    .copy h1 {
+      font-size: clamp(53px, 16cqw, 76px);
+      margin: 14px 0;
+    }
+    .copy p {
+      font-size: clamp(1rem, 4.4cqw, 1.2rem);
+      width: 100%;
+    }
+    .pill {
+      font-size: 15px;
+      padding: 0 18px;
+    }
+    .index-jump {
+      font-size: 14px;
+      margin: 14px 0 6px;
+      padding: 6px 0;
+    }
+    .hero aside {
+      font-size: 12px;
+    }
+    .service b,
+    .season strong {
+      font-size: 14px;
+    }
+    .service svg {
+      width: 30px;
+      height: 30px;
+    }
+    .season .arrows button {
+      width: 42px;
+    }
+    .season .arrows {
+      justify-content: center;
+    }
+  }
+}
+.journal-opening .outline:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+.journal-opening .stage .scene img {
+  max-width: none;
+}
+@keyframes line-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+.journal-opening {
+  .eyebrow::before {
+    transform-origin: left;
+    animation: line-draw 0.48s var(--ease) backwards;
+  }
+  .copy .title-line:last-child {
+    color: var(--sea);
+  }
+  .roll-label,
+  .roll-icon {
+    position: relative;
+    display: block;
+    overflow: clip;
+  }
+  .roll-label {
+    line-height: 1.75;
+  }
+  .roll-label span,
+  .roll-icon svg {
+    display: block;
+    transition: transform 0.28s cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  .roll-label span:last-child,
+  .roll-icon svg:last-child {
+    position: absolute;
+    inset: 0;
+    transform: translateY(105%);
+  }
+  .roll-icon svg:last-child {
+    transform: translate(-105%, 105%);
+  }
+  .roll-icon {
+    flex-shrink: 0;
+  }
+  .season a img {
+    mix-blend-mode: multiply;
+  }
+  .season .arrows button,
+  .arrows button {
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      transform 0.16s var(--ease);
+  }
+  .arrows button:active,
+  .pill:active {
+    transform: scale(0.96);
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .pill:hover .roll-label span:first-child {
+      transform: translateY(-105%);
+    }
+    .pill:hover .roll-icon svg:first-child {
+      transform: translate(105%, -105%);
+    }
+    .pill:hover .roll-label span:last-child,
+    .pill:hover .roll-icon svg:last-child {
+      transform: translate(0);
+    }
+    .arrows button:hover svg {
+      transform: translateX(2px);
+    }
+    .arrows button:first-child:hover svg {
+      transform: translateX(-2px);
+    }
+    .arrows svg {
+      transition: transform 0.2s var(--ease);
+    }
   }
 }
