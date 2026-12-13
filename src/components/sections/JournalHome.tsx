@@ -26,12 +26,12 @@ function JournalTitle() {
   return (
     <h1 aria-label="หอมดี มีเรื่องเล่า">
       {[
-        ["หอม", "ดี"],
-        ["มี", "เรื่อง", "เล่า"],
+        ["ห", "อ", "ม", "ดี"],
+        ["มี", "เรื่", "อ", "ง", "เล่า"],
       ].map((line, row) => (
         <span className="title-line" key={row} aria-hidden="true">
           {line.map((word, i) => (
-            <span key={word} style={{ animationDelay: 60 + row * 148 + i * 62 + "ms" }}>
+            <span key={word} style={{ animationDelay: 270 + row * 330 + i * 68 + "ms" }}>
               {word}
             </span>
           ))}

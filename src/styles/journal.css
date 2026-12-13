@@ -302,13 +302,35 @@ body:has(dialog[open]) {
 @keyframes word-rise {
   from {
     opacity: 0;
-    transform: translateY(min(0.42em, 40px));
-    clip-path: inset(-20% -10% 45%);
+    transform: translateY(0.88em);
+  }
+  55% {
+    opacity: 1;
   }
   to {
-    opacity: 1;
     transform: translateY(0);
-    clip-path: inset(-20% -10% -10%);
+  }
+}
+@keyframes journal-reveal {
+  from {
+    clip-path: inset(27% 0 0 0 round 20px);
+    opacity: 0.12;
+  }
+  to {
+    clip-path: inset(0 round 0);
+    opacity: 1;
+  }
+}
+@keyframes journal-lift {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes journal-action {
+  from {
+    opacity: 0.85;
+    transform: translateY(9px);
   }
 }
 @keyframes section-rise {
@@ -816,13 +838,13 @@ body:has(dialog[open]) {
 }
 @keyframes side {
   from {
-    transform: translateX(10px);
+    transform: translate3d(0, 22px, 0);
     opacity: 0;
   }
 }
 @keyframes unfold {
   from {
-    transform: scale(1.045);
+    transform: scale(1.12);
   }
 }
 .journal-opening {
@@ -858,7 +880,7 @@ body:has(dialog[open]) {
     background: var(--cream);
   }
   .hero .s0 img {
-    animation: unfold 0.96s var(--ease);
+    animation: unfold 2.2s cubic-bezier(0.18, 0.66, 0.21, 1);
     transform-origin: 60% bottom;
     filter: saturate(0.7) brightness(1.025);
     mask-image: linear-gradient(to right, transparent 14%, black 38%);
@@ -895,11 +917,13 @@ body:has(dialog[open]) {
   }
 
   .copy h1 .title-line {
+    overflow: clip;
+    overflow-clip-margin: 0.11em;
     display: block;
   }
   .title-line > span {
     display: inline-block;
-    animation: word-rise 0.54s var(--ease) backwards;
+    animation: word-rise 0.88s cubic-bezier(0.2, 0.72, 0.15, 1) backwards;
   }
 
   .copy p {
@@ -915,10 +939,27 @@ body:has(dialog[open]) {
     gap: min(1.75cqw, 21px);
     margin-top: min(2.25cqw, 27px);
   }
-  .copy p,
-  .copy .actions {
-    animation: enter 0.36s 0.24s var(--ease) backwards;
+  .stage {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    animation: journal-reveal 1.35s cubic-bezier(0.65, 0, 0.18, 1) backwards;
   }
+  .eyebrow {
+    animation: journal-lift 0.72s var(--ease) backwards;
+  }
+  .copy p {
+    animation: journal-lift 0.8s 0.82s var(--ease) backwards;
+  }
+  .actions,
+  .index-jump {
+    animation: journal-action 0.78s 0.95s var(--ease) backwards;
+  }
+  .hero:focus-within :is(.actions, .index-jump, .season, .service) {
+    animation-delay: 0s;
+    animation-duration: 0s;
+  }
+
   .pill {
     display: inline-flex;
     justify-content: center;
@@ -955,7 +996,7 @@ body:has(dialog[open]) {
   .hero .season {
     background: #e3eff5fa;
     top: 7%;
-    animation: side 0.42s 0.28s var(--ease) backwards;
+    animation: side 0.82s 1s var(--ease) backwards;
   }
   .season .arrows button {
     background: #fffdf9;
@@ -1005,7 +1046,7 @@ body:has(dialog[open]) {
   }
   .service {
     bottom: 7%;
-    animation: side 0.42s 0.36s var(--ease) backwards;
+    animation: side 0.82s 1.16s var(--ease) backwards;
   }
   .service div {
     gap: min(1.5cqw, 18px);
@@ -1066,6 +1107,7 @@ body:has(dialog[open]) {
       padding: 0 17px;
     }
     .stage {
+      z-index: 0;
       position: relative;
       height: 83cqw;
       margin-inline: var(--gutter);
@@ -1314,7 +1356,7 @@ body:has(dialog[open]) {
 .journal-opening {
   .eyebrow::before {
     transform-origin: left;
-    animation: line-draw 0.48s var(--ease) backwards;
+    animation: line-draw 0.88s var(--ease) backwards;
   }
   .copy .title-line:last-child {
     color: var(--sea);
