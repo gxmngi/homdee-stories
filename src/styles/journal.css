@@ -810,7 +810,7 @@ body:has(dialog[open]) {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .journal-frame *,
+  .journal-frame *:not(.journal-opening[data-opening-motion="on"] *),
   .journal-frame *::after {
     animation: none !important;
     transition: none !important;
@@ -955,7 +955,7 @@ body:has(dialog[open]) {
   .index-jump {
     animation: journal-action 0.78s 0.95s var(--ease) backwards;
   }
-  .hero:focus-within :is(.actions, .index-jump, .season, .service) {
+  .hero :is(.actions, .index-jump, .season, .service):focus-within {
     animation-delay: 0s;
     animation-duration: 0s;
   }
@@ -1193,11 +1193,29 @@ body:has(dialog[open]) {
       padding: 5px;
     }
   }
+  .opening-label {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .opening-switch {
+    display: none;
+  }
   @media (prefers-reduced-motion: reduce) {
-    *,
-    *:before,
-    *:after {
+    .opening-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--sea);
+      font-size: 14px;
+      font-weight: 550;
+      min-height: 44px;
+      margin-block: -11px;
+    }
+    &[data-opening-motion="off"] *::before {
       animation: none !important;
+    }
+    * {
       transition: none !important;
       scroll-behavior: auto !important;
     }

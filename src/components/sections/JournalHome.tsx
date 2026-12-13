@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "@/components/ui/NavigationLink";
-import { useState, useEffect, useRef, type HTMLAttributes } from "react";
+import { useState, useEffect, useRef, useSyncExternalStore, type HTMLAttributes } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, Leaf, Pause, Play } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 
@@ -192,16 +192,53 @@ function Scene({
     </>
   );
 }
+
+const preferenceKey = "homdee-opening-motion";
+function readPreference() {
+  try {
+    return localStorage.getItem(preferenceKey) === "on";
+  } catch {
+    return false;
+  }
+}
+function subscribePreference(update: () => void) {
+  window.addEventListener("storage", update);
+  return () => window.removeEventListener("storage", update);
+}
 export function JournalHome() {
+  const saved = useSyncExternalStore(subscribePreference, readPreference, () => false);
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const enabled = choice ?? saved;
+  function toggleOpening() {
+    setChoice(!enabled);
+    try {
+      localStorage.setItem(preferenceKey, enabled ? "off" : "on");
+    } catch {
+      /* The choice still applies to this page. */
+    }
+  }
+
   const hero = useSlider("season");
   return (
-    <div className="journal-opening">
+    <div className="journal-opening" data-opening-motion={enabled ? "on" : "off"}>
       <section className="hero" {...hero.props} aria-label="เรื่องเด่น">
         <div className="stage">
           <Scene slide={hero} />
         </div>
         <div className="copy">
-          <div className="eyebrow">HOMDEE STORIES</div>
+          <div className="opening-label">
+            <div className="eyebrow">HOMDEE STORIES</div>
+            <button
+              type="button"
+              className="opening-switch"
+              aria-pressed={enabled}
+              aria-label="แอนิเมชันเปิดหน้าแรก"
+              onClick={toggleOpening}
+            >
+              {enabled ? <Pause size={14} /> : <Play size={14} />}
+              {enabled ? "ปิดแอนิเมชัน" : "เปิดแอนิเมชัน"}
+            </button>
+          </div>
           <JournalTitle />
           <p>
             จากเปลือกส้มในมือ ถึงกลิ่นไม้ในบ้าน
