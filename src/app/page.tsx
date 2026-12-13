@@ -1,3 +1,4 @@
+import { BotanicalIndex } from "@/components/sections/BotanicalIndex";
 import Image from "next/image";
 import Link from "@/components/ui/NavigationLink";
 import { getAllArticles } from "@/lib/mdx";
@@ -17,6 +18,7 @@ export default function HomePage() {
   return (
     <div className="journal-home">
       <JournalHome />
+      <BotanicalIndex />
       <section className="picks">
         <header>
           <h2>เรื่องล่าสุด</h2>

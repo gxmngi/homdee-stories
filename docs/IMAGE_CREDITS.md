@@ -35,3 +35,7 @@
 วิดีโอฮีโร่ก็ไม่มีชื่อผู้ถ่ายใน metadata เช่นกัน (`hero-morning-leaves.mp4` มีแค่เวลาสร้างไฟล์ปี 2020) จึงไม่ได้ใส่ชื่อช่างภาพให้วิดีโอ
 
 ถ้าเจ้าของภาพยืนยันแหล่งที่มาภายหลัง ให้แก้ `credit` ใน `src/lib/media.ts` เป็นชื่อจริงและหน้าแหล่งที่มา อย่าใส่ชื่อที่ยังไม่มีหลักฐาน
+
+## Botanical index
+
+public/story/{citrus,floral,woody,herbal}.webp — Original AI-generated botanical illustrations (OpenAI ImageGen), cropped and encoded as WebP for Homdee Stories.

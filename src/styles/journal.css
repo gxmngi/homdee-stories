@@ -718,3 +718,75 @@ body:has(dialog[open]) {
     }
   }
 }
+
+.journal-home #scent-index {
+  scroll-margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 8cqw;
+  align-items: center;
+  h2 {
+    margin-bottom: 0.8em;
+  }
+  .entry {
+    border-top: 1px solid #c6c6bc;
+  }
+  .entry:last-child {
+    border-bottom: 1px solid #c6c6bc;
+  }
+  button,
+  a {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    min-height: 48px;
+  }
+  button {
+    width: 100%;
+    padding: 0.7em 0;
+    font: 500 clamp(22px, 2.1cqw, 42px)/1.45 var(--display);
+  }
+  button:hover,
+  button[aria-expanded="true"],
+  a {
+    color: var(--sea);
+  }
+  small {
+    font-size: 0.55em;
+  }
+  i {
+    font-size: 0.88em;
+    margin-left: auto;
+  }
+  svg {
+    width: 0.9em;
+  }
+  p {
+    max-width: 32em;
+    line-height: 1.8;
+  }
+  a {
+    margin: 6px 0 18px;
+    width: fit-content;
+    font-weight: 600;
+  }
+  img {
+    width: 100%;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+  .entry img {
+    display: none;
+  }
+  @media (max-width: 700px) {
+    display: block;
+    > div:last-child {
+      display: none;
+    }
+    .entry img {
+      display: block;
+      aspect-ratio: 1.85;
+      margin-bottom: 16px;
+    }
+  }
+}
