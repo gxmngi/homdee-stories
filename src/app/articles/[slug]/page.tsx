@@ -72,27 +72,10 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
       />
 
       <div className="mx-auto px-[var(--gutter)] pt-6 pb-20">
-        {/* Full Editorial Breadcrumb */}
-        <nav aria-label="เส้นทางหน้า" className="text-[0.875rem] text-[#5E5951]">
-          <Link href="/" className="transition-colors hover:text-[#191816]">
-            หน้าแรก
-          </Link>
-          <span aria-hidden="true" className="mx-2 text-[#D6D0C4]">
-            /
-          </span>
-          <Link href="/articles" className="transition-colors hover:text-[#191816]">
-            คลังเรื่องเล่า
-          </Link>
-          <span aria-hidden="true" className="mx-2 text-[#D6D0C4]">
-            /
-          </span>
-          <span className="text-[#191816]">{article.title}</span>
-        </nav>
-
-        {/* TOAST-Inspired Centered Editorial Header */}
-        <header className="mx-auto mt-10 mb-12 max-w-[780px] space-y-4 text-center">
-          <p className="font-serif text-[0.9375rem] font-medium text-[#191816]">หอมดี มีเรื่องเล่า</p>
-
+        <Link href="/articles" className="inline-flex min-h-12 items-center">
+          ← คลังเรื่องเล่า
+        </Link>
+        <header className="mx-auto mt-4 mb-8 max-w-[880px] space-y-3 text-center">
           <time
             dateTime={article.publishedAt}
             className="block font-serif text-[0.9375rem] text-[#6B655C]"
@@ -119,7 +102,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
         <div className="mx-auto mb-14 max-w-[1440px]">
           <EditorialImage
             photo={coverPhoto}
-            aspect="3/2"
+            aspect="16/9"
             priority
             sizes="(max-width: 1440px) 100vw, 1440px"
           />

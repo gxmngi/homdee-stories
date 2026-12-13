@@ -73,17 +73,17 @@ function ArticleResults({ articles }: ArticlesBrowserProps) {
           <Link href="/articles">ดูทุกเรื่อง →</Link>
         </div>
       )}
-      {/* Hairline Filter Bar: Single-Row Horizontal Scroll Rail on Mobile + Underline Search */}
+
       <div className="flex flex-col justify-between gap-4 border-y border-[var(--color-border-subtle)] py-1.5 lg:flex-row lg:items-center lg:gap-6">
         <div
-          role="tablist"
+          role="group"
           aria-label="กรองเรื่องเล่าตามหมวดหมู่"
-          className="no-scrollbar flex flex-nowrap items-center gap-x-7 overflow-x-auto"
+          className="flex flex-wrap items-center gap-x-4 sm:gap-x-7"
         >
           <button
             type="button"
-            role="tab"
-            aria-selected={selectedPillar === "all"}
+
+            aria-pressed={selectedPillar === "all"}
             onClick={() => setSelectedPillar("all")}
             className={`tactile-press relative min-h-12 shrink-0 whitespace-nowrap py-2 text-[0.9375rem] transition-colors ${
               selectedPillar === "all"
@@ -108,8 +108,8 @@ function ArticleResults({ articles }: ArticlesBrowserProps) {
               <button
                 key={pillar}
                 type="button"
-                role="tab"
-                aria-selected={active}
+
+                aria-pressed={active}
                 onClick={() => setSelectedPillar(pillar)}
                 className={`tactile-press relative min-h-12 shrink-0 whitespace-nowrap py-2 text-[0.9375rem] transition-colors ${
                   active
@@ -184,13 +184,21 @@ function ArticleResults({ articles }: ArticlesBrowserProps) {
             </div>
           ) : (
             <div className="grid gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
-              {filteredArticles.map((article) => (
+              {filteredArticles.map((article, index) => (
                 <article key={article.slug} className="group flex flex-col story-card">
-                  <Link href={`/articles/${article.slug}`} className="block">
+                  <Link
+                    href={`/articles/${article.slug}`}
+                    aria-label={article.title}
+                    className="block"
+                  >
                     <EditorialImage
                       photo={getArticleCover(article.slug)}
                       aspect="3/2"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      sizes={
+                        index === 0
+                          ? "(max-width:768px) 100vw,55vw"
+                          : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      }
                     />
                   </Link>
 
