@@ -1,4 +1,5 @@
 "use client";
+import candle from "../../../public/story/hero.webp";
 import Image from "next/image";
 import Link from "@/components/ui/NavigationLink";
 import { useState, useEffect, useRef, type HTMLAttributes } from "react";
@@ -31,7 +32,7 @@ function JournalTitle() {
       ].map((line, row) => (
         <span className="title-line" key={row} aria-hidden="true">
           {line.map((word, i) => (
-            <span key={word} style={{ animationDelay: 460 + row * 470 + i * 95 + "ms" }}>
+            <span key={word} style={{ animationDelay: row * 305 + i * 76 + "ms" }}>
               {word}
             </span>
           ))}
@@ -67,10 +68,10 @@ const collections = [
     icon: 3,
   },
 ];
-const scenes = ["/story/hero.webp", collections[1]!.photo, collections[2]!.photo];
+const scenes = [candle.src, collections[1]!.photo, collections[2]!.photo];
 function useSlider(label: string) {
   const [position, set] = useState(0);
-  const start = useRef(0);
+  const start = useRef({ x: 0, y: 0 });
   const [dir, direction] = useState(1);
   const index = ((position % 3) + 3) % 3;
   const pending = useRef(0);
@@ -93,10 +94,13 @@ function useSlider(label: string) {
   const props: HTMLAttributes<HTMLElement> = {
     "aria-label": label,
     onTouchStart: (e) => {
-      start.current = e.touches[0]!.clientX;
+      const touch = e.touches[0]!;
+      start.current = { x: touch.clientX, y: touch.clientY };
     },
     onTouchEnd: (e) => {
-      const dx = e.changedTouches[0]!.clientX - start.current;
+      const touch = e.changedTouches[0]!;
+      const dx = touch.clientX - start.current.x;
+      if (Math.abs(touch.clientY - start.current.y) >= Math.abs(dx)) return;
       if (Math.abs(dx) > 55) go(dx < 0 ? 1 : -1);
     },
     onKeyDown: (e) => {
@@ -165,8 +169,9 @@ function Scene({
             unoptimized
             fill
             preload={index === 0 && !banner}
-            src={banner ? slide.item.photo : scenes[index]!}
-            alt={slide.item.heading}
+            src={banner ? slide.item.photo : index === 0 ? candle : scenes[index]!}
+            placeholder={!banner && index === 0 ? "blur" : "empty"}
+            alt={!banner && index === 0 ? "แสงเทียนข้างแจกันดินเผาและผ้าถัก" : slide.item.heading}
           />
           {banner && index > 0 && !reduced && (
             <video
@@ -194,19 +199,31 @@ function Scene({
 }
 export function JournalHome() {
   const hero = useSlider("season");
+  const opening = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    function finishOnJump() {
+      if (location.hash !== "#scent-index") return;
+      for (const animation of opening.current?.getAnimations({ subtree: true }) ?? []) {
+        if (animation instanceof CSSAnimation) animation.finish();
+      }
+    }
+    finishOnJump();
+    window.addEventListener("hashchange", finishOnJump);
+    return () => window.removeEventListener("hashchange", finishOnJump);
+  }, []);
   return (
-    <div className="journal-opening">
+    <div ref={opening} className="journal-opening">
       <section className="hero" {...hero.props} aria-label="เรื่องเด่น">
         <div className="stage">
           <Scene slide={hero} />
         </div>
         <div className="copy">
-          <div className="eyebrow">HOMDEE STORIES</div>
+          <div className="eyebrow">บันทึกกลิ่นธรรมชาติ</div>
           <JournalTitle />
           <p>
             จากเปลือกส้มในมือ ถึงกลิ่นไม้ในบ้าน
             <br />
-            อ่านเรื่องกลิ่นธรรมชาติในชีวิตประจำวัน
+            ชวนสังเกตกลิ่นเล็ก ๆ ในแต่ละวัน
           </p>
           <div className="actions">
             <Link className="pill" href="/articles">
@@ -224,7 +241,7 @@ export function JournalHome() {
           <Link href={"/articles/" + hero.item.slug} aria-live="polite" key={hero.index}>
             <Image width={72} height={72} src={"/story/" + hero.item.icon + ".webp"} alt="" />
             <div>
-              เรื่องเด่น<strong>{hero.item.title}</strong>
+              เรื่องเด่น<strong>{hero.item.heading}</strong>
               <span>อ่านเรื่องนี้ ↗</span>
             </div>
           </Link>

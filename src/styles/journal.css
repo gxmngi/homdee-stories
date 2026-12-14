@@ -306,8 +306,8 @@ body:has(dialog[open]) {
 }
 @keyframes word-rise {
   from {
-    opacity: 0;
-    transform: translateY(0.88em);
+    opacity: var(--title-start, 0);
+    transform: translateY(var(--title-rise, 0.72em));
   }
   55% {
     opacity: 1;
@@ -318,8 +318,8 @@ body:has(dialog[open]) {
 }
 @keyframes journal-reveal {
   from {
-    clip-path: inset(27% 0 0 0 round 20px);
-    opacity: 0.12;
+    clip-path: inset(18% 0 0 0 round 20px);
+    opacity: 0.38;
   }
   to {
     clip-path: inset(0 round 0);
@@ -812,11 +812,16 @@ body:has(dialog[open]) {
   .quiz-scene img {
     animation: section-rise 0.54s var(--ease) backwards;
   }
+  .save-story {
+    transition:
+      background-color 180ms,
+      color 180ms;
+  }
   .journal-home .picks img {
     transition: transform 0.8s var(--ease);
   }
   .journal-home .picks a:is(:hover, :focus-visible) img {
-    transform: scale(1.04);
+    transform: scale(1.018);
   }
   .journal-home :is(.pill, button) {
     transition:
@@ -903,6 +908,7 @@ body:has(dialog[open]) {
   }
   .hero .s0 img {
     animation: unfold 2.2s cubic-bezier(0.18, 0.66, 0.21, 1);
+    aspect-ratio: 3 / 2;
     transform-origin: 60% bottom;
     filter: saturate(0.7) brightness(1.025);
     mask-image: linear-gradient(to right, transparent 14%, black 38%);
@@ -943,6 +949,10 @@ body:has(dialog[open]) {
     overflow-clip-margin: 0.11em;
     display: block;
   }
+  .title-line:first-child {
+    --title-start: 0.46;
+    --title-rise: 0.25em;
+  }
   .title-line > span {
     display: inline-block;
     animation: word-rise 0.88s cubic-bezier(0.2, 0.72, 0.15, 1) backwards;
@@ -965,17 +975,17 @@ body:has(dialog[open]) {
     position: absolute;
     inset: 0;
     z-index: -1;
-    animation: journal-reveal 1.35s cubic-bezier(0.65, 0, 0.18, 1) backwards;
+    animation: journal-reveal 1.35s cubic-bezier(0.38, 0.08, 0.16, 1) backwards;
   }
   .eyebrow {
     animation: journal-lift 0.72s var(--ease) backwards;
   }
   .copy p {
-    animation: journal-lift 0.8s 1.22s var(--ease) backwards;
+    animation: journal-lift 0.76s 0.64s var(--ease) backwards;
   }
   .actions,
   .index-jump {
-    animation: journal-action 0.78s 1.24s var(--ease) backwards;
+    animation: journal-action 0.68s 0.78s var(--ease) backwards;
   }
   .hero :is(.actions, .index-jump, .season, .service):focus-within {
     animation-delay: 0s;
@@ -1018,7 +1028,7 @@ body:has(dialog[open]) {
   .hero .season {
     background: #e3eff5fa;
     top: 7%;
-    animation: side 0.82s 1.32s var(--ease) backwards;
+    animation: side 0.82s 0.92s var(--ease) backwards;
   }
   .season .arrows button {
     background: #fffdf9;
@@ -1043,13 +1053,12 @@ body:has(dialog[open]) {
   }
   .season strong {
     display: block;
-    margin: min(0.35cqw, 4px) 0 min(1.55cqw, 19px);
-    white-space: nowrap;
+    margin: 4px 0 8px;
+    text-wrap: balance;
   }
   .season span {
     display: block;
-    padding-top: min(1.4cqw, 17px);
-    border-top: 1px solid #48200116;
+    color: var(--sea);
   }
   .arrows {
     gap: min(1.3cqw, 16px);
@@ -1066,9 +1075,13 @@ body:has(dialog[open]) {
     display: grid;
     place-items: center;
   }
+  .arrows button {
+    width: 48px;
+    height: 48px;
+  }
   .service {
     bottom: 7%;
-    animation: side 0.82s 1.52s var(--ease) backwards;
+    animation: side 0.82s 1.12s var(--ease) backwards;
   }
   .service div {
     gap: min(1.5cqw, 18px);
@@ -1163,7 +1176,7 @@ body:has(dialog[open]) {
       top: auto;
       left: 5cqw;
       bottom: 105px;
-      width: 30cqw;
+      width: max(118px, 30cqw);
       padding: 8px;
     }
     .season a {
@@ -1186,8 +1199,6 @@ body:has(dialog[open]) {
       gap: 3px;
     }
     .arrows button {
-      width: 44px;
-      height: 44px;
       font-size: 15px;
     }
     .hero .service {
@@ -1223,7 +1234,7 @@ body:has(dialog[open]) {
       transition: none !important;
       scroll-behavior: auto !important;
     }
-    /* Preserve the timing and Thai clusters, without zoom, translation or clipping. */
+
     .stage,
     .title-line > span,
     .eyebrow,
@@ -1231,7 +1242,9 @@ body:has(dialog[open]) {
     .hero .season,
     .hero .service {
       animation-name: opening-fade !important;
-      animation-timing-function: ease-in-out;
+      animation-timing-function: ease-out;
+      animation-delay: 0s !important;
+      animation-duration: 0.24s;
     }
   }
 
@@ -1243,7 +1256,7 @@ body:has(dialog[open]) {
       font-size: 13px;
     }
     .season .arrows {
-      gap: 0;
+      gap: 6px;
     }
     .season .arrows button {
       flex-shrink: 0;
@@ -1279,7 +1292,7 @@ body:has(dialog[open]) {
   .pill {
     font-size: clamp(14px, 1.65cqw, 1.2rem);
     padding: 0 min(2.25cqw, 30px);
-    min-height: 42px;
+    min-height: 48px;
     align-items: center;
   }
   .index-jump {
@@ -1290,7 +1303,9 @@ body:has(dialog[open]) {
     font-weight: 600;
   }
   .eyebrow {
-    letter-spacing: 0.13em;
+    letter-spacing: 0.015em;
+    font-size: clamp(14px, 1.18cqw, 18px);
+    font-weight: 550;
   }
   .hero aside {
     font-size: clamp(12px, 1.4cqw, 1rem);
@@ -1301,7 +1316,9 @@ body:has(dialog[open]) {
   }
   .season img {
     mix-blend-mode: multiply;
-    width: min(7cqw, 72px);
+    width: min(5.25cqw, 58px);
+    height: auto;
+    align-self: center;
   }
   .season a div {
     padding: 0;
@@ -1313,8 +1330,9 @@ body:has(dialog[open]) {
     gap: 1cqw;
   }
   .service svg {
-    width: min(4.6cqw, 55px);
-    height: min(4.6cqw, 55px);
+    width: min(4.3cqw, 48px);
+    height: min(4.3cqw, 48px);
+    background: #edf2f3;
   }
   @media (min-width: 701px) and (max-width: 930px) {
     .hero aside {
@@ -1330,10 +1348,6 @@ body:has(dialog[open]) {
     .season strong,
     .service b {
       font-size: 12px;
-    }
-    .arrows button {
-      height: 34px;
-      width: 34px;
     }
   }
   @media (max-width: 700px) {
@@ -1365,9 +1379,7 @@ body:has(dialog[open]) {
       width: 30px;
       height: 30px;
     }
-    .season .arrows button {
-      width: 42px;
-    }
+
     .season .arrows {
       justify-content: center;
     }
