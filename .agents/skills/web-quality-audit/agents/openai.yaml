@@ -1,0 +1,6 @@
+interface:
+  display_name: "Web Quality · web-quality-audit"
+  short_description: "Review web-quality-audit for the requested route"
+  default_prompt: "$web-quality-audit Review the requested page and report the evidence."
+policy:
+  allow_implicit_invocation: false
