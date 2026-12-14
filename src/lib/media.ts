@@ -1,11 +1,12 @@
 /**
  * Botanical photography used on the site.
- * Files in public/images/editorial have no photographer, copyright, or source URL
+ * Legacy JPEGs in public/images/editorial have no photographer, copyright, or source URL
  * in EXIF (only a generic sRGB profile). The old label "Unsplash Editorial" was
  * not a real credit. See docs/IMAGE_CREDITS.md.
  */
 
 export const UNKNOWN_PHOTO_CREDIT = "ไม่ทราบช่างภาพหรือแหล่งที่มา (ไฟล์ไม่มีข้อมูลผู้ถ่าย)";
+const GENERATED_CREDIT = "ภาพประกอบที่สร้างด้วย OpenAI ImageGen สำหรับหอมดี มีเรื่องเล่า";
 
 export interface EditorialPhoto {
   id: string;
@@ -93,19 +94,33 @@ export const EDITORIAL_PHOTOS = {
     caption: "พื้นที่ส่วนรวมในบ้านที่เปิดรับแสงและบรรยากาศสงบสำหรับทุกวัย",
     credit: UNKNOWN_PHOTO_CREDIT,
   },
+  sharedTea: {
+    id: "article-shared-tea",
+    src: "/images/editorial/article-shared-tea.webp",
+    alt: "ถ้วยชาสองใบบนโต๊ะไม้ริมหน้าต่างที่เปิดออกสู่สวน",
+    caption: "มะลิสองดอกลอยอยู่ในชาเพียงถ้วยเดียว",
+    credit: GENERATED_CREDIT,
+  },
   article5: {
     id: "article-safety-warm",
     src: "/images/editorial/article-safety-warm.jpg",
     alt: "เก้าอี้ไม้ธรรมชาติแกะสลักในมุมบ้านที่มีแสงแดดอุ่นส่องผ่าน",
-    caption: "พื้นที่บ้านที่โปร่งสบายและปลอดภัยสำหรับเด็กเล็กและสัตว์เลี้ยง",
+    caption: "แสงบ่ายบนเก้าอี้ไม้ในมุมอ่านหนังสือ",
     credit: UNKNOWN_PHOTO_CREDIT,
   },
+  family: {
+    id: "article-family",
+    src: "/images/editorial/article-family.webp",
+    alt: "แมวส้มนอนขดบนผ้าสีฟ้าข้างช้างไม้ติดล้อของเด็ก",
+    caption: "มุมเล่นของเด็กเป็นที่นอนกลางวันของแมวด้วย",
+    credit: GENERATED_CREDIT,
+  },
   article6: {
-    id: "article-label-warm",
-    src: "/images/editorial/article-6.jpg",
-    alt: "การสังเกตชื่อพฤกษศาสตร์และข้อมูลบนฉลากก่อนเลือกกลิ่นเข้าบ้าน",
-    caption: "การสังเกตชื่อพฤกษศาสตร์และข้อมูลบนฉลากก่อนเลือกกลิ่นเข้าบ้าน",
-    credit: UNKNOWN_PHOTO_CREDIT,
+    id: "article-label",
+    src: "/images/editorial/article-label.webp",
+    alt: "แว่นขยายเหนือคำว่า Citrus sinensis บนฉลากกล่องกระดาษข้างเปลือกส้ม",
+    caption: "ชื่อพฤกษศาสตร์บนฉลากช่วยบอกว่ากลิ่นส้มมาจากพืชชนิดใด",
+    credit: GENERATED_CREDIT,
   },
   workshopTable: {
     id: "workshop-table-warm",
@@ -120,8 +135,8 @@ export const ARTICLE_COVER_MAP: Record<string, EditorialPhoto> = {
   "understanding-natural-scent-notes": EDITORIAL_PHOTOS.article1,
   "essential-oil-vs-fragrance-oil": EDITORIAL_PHOTOS.article2,
   "afternoon-reading-corner-atmosphere": EDITORIAL_PHOTOS.article3,
-  "shared-home-scent-etiquette": EDITORIAL_PHOTOS.article4,
-  "safety-basics-children-and-pets": EDITORIAL_PHOTOS.article5,
+  "shared-home-scent-etiquette": EDITORIAL_PHOTOS.sharedTea,
+  "safety-basics-children-and-pets": EDITORIAL_PHOTOS.family,
   "reading-scent-labels-before-believing-reviews": EDITORIAL_PHOTOS.article6,
 };
 
