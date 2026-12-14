@@ -71,11 +71,11 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
 
-      <div className="mx-auto px-[var(--gutter)] pt-6 pb-20">
+      <div className="mx-auto px-[var(--gutter)] pt-2 pb-20 sm:pt-6">
         <Link href="/articles" className="inline-flex min-h-12 items-center">
           ← คลังเรื่องเล่า
         </Link>
-        <header className="mx-auto mt-4 mb-8 max-w-[880px] space-y-3 text-center">
+        <header className="mx-auto mt-2 mb-6 max-w-[880px] space-y-1 text-center sm:mt-4 sm:mb-8 sm:space-y-3">
           <time
             dateTime={article.publishedAt}
             className="block font-serif text-[0.9375rem] text-[#6B655C]"
@@ -83,7 +83,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
             {formatThaiEditorialDate(article.publishedAt)}
           </time>
 
-          <h1 className="pt-1 font-serif text-[1.9375rem] font-normal leading-[1.36] text-[#191816] sm:text-[2.375rem]">
+          <h1 className="pt-1 text-balance font-serif text-[1.9375rem] font-normal leading-[1.36] text-[#191816] sm:text-[2.375rem]">
             <ThaiPhrases text={article.title} />
           </h1>
 
@@ -99,7 +99,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
         </header>
 
         {/* Lead Photography Anchor (Wider than Reading Column) */}
-        <div className="mx-auto mb-14 max-w-[1440px]">
+        <div className="mx-auto mb-7 max-w-[1440px] sm:mb-14">
           <EditorialImage
             photo={coverPhoto}
             aspect="16/9"

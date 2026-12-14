@@ -17,7 +17,7 @@ export const metadata = buildPageMetadata({
 const BRAND_PROMISES = [
   {
     index: "01",
-    title: "ให้ความรู้ก่อนเสมอ (Education-First)",
+    title: "ให้ความรู้ก่อนเสมอ",
     detail: "เราเชื่อว่าความเข้าใจที่ถูกต้องเกี่ยวกับกลิ่น วิธีใช้ และข้อควรระวัง สำคัญกว่าการเร่งตัดสินใจซื้อใดๆ",
   },
   {
@@ -46,10 +46,12 @@ export default function AboutPage() {
       <div className="grid items-center gap-12 lg:grid-cols-12">
         <FadeIn className="space-y-6 lg:col-span-6">
           <p className="editorial-meta">เกี่ยวกับหอมดี มีเรื่องเล่า</p>
-          <h1>จากกลิ่นที่คุ้นเคยในบ้าน</h1>
+          <h1 className="text-balance">จากกลิ่นที่คุ้นเคยในบ้าน</h1>
           <p className="text-[color:var(--color-text-secondary)]">
-            ทำไมกลิ่นส้มถึงชัดที่สุดตอนปอกเปลือก แล้วกลิ่นแบบไหนที่ทุกคนในบ้านอยู่ด้วยกันได้สบายใจ เราเริ่มหอมดีจากคำถามเล็ก
-            ๆ แบบนี้ แล้วค่อย ๆ รวบรวมเรื่องกลิ่นจากพืช วิธีจัดบ้าน และข้อควรรู้ก่อนเลือกใช้น้ำมันหอมระเหย
+            ทำไมกลิ่นส้มถึงชัดที่สุดตอนปอกเปลือก แล้วกลิ่นแบบไหนที่ทุกคนในบ้านอยู่ด้วยกันได้สบายใจ
+            คำถามเหล่านี้เป็นจุดเริ่มต้นของ<span className="whitespace-nowrap">หอมดี</span>{" "}
+            เราเขียนเรื่องกลิ่นจากพืช วิธีจัดบ้าน และข้อควรรู้ก่อนใช้
+            <span className="whitespace-nowrap">น้ำมันหอมระเหย</span>
           </p>
         </FadeIn>
 
@@ -67,8 +69,9 @@ export default function AboutPage() {
       {/* Brand Promises (2-Column Print Grid) */}
       <section aria-labelledby="promises-heading" className="space-y-8">
         <div className="border-b border-[var(--color-border-subtle)] pb-4">
-          <p className="editorial-meta">คำสัญญาของกองบรรณาธิการ</p>
-          <h2 id="promises-heading">คำสัญญาของทีมหอมดี มีเรื่องเล่า</h2>
+          <h2 id="promises-heading" className="text-balance">
+            คำสัญญาของทีมหอมดี มีเรื่องเล่า
+          </h2>
         </div>
 
         <div className="grid gap-x-12 gap-y-10 md:grid-cols-2">
@@ -102,8 +105,7 @@ export default function AboutPage() {
           <strong>
             จัดทำโดยทีมหอมดี มีเรื่องเล่า ผู้แนะนำผลิตภัณฑ์ doTERRA อย่างอิสระ ไม่ใช่เว็บไซต์ทางการของบริษัท
           </strong>{" "}
-          เรามุ่งเน้นการสื่อสารความรู้เรื่องกลิ่น การจัดบรรยากาศบ้าน และจัดเวิร์กช็อปการเรียนรู้เป็นหลัก
-          หน้าเว็บไซต์สาธารณะไม่มีการจำหน่ายสินค้าออนไลน์ ไม่มีราคาสินค้า
+          เราแบ่งปันความรู้เรื่องกลิ่นและการจัดบรรยากาศบ้าน หน้าเว็บไซต์สาธารณะไม่มีการจำหน่ายสินค้าออนไลน์ ไม่มีราคาสินค้า
           และไม่มีข้อบังคับให้ผู้อ่านหรือผู้เข้าร่วมเวิร์กช็อปต้องซื้อสินค้าใดๆ
         </p>
       </section>
@@ -117,8 +119,8 @@ export default function AboutPage() {
         <p className="editorial-meta">ติดต่อเรา</p>
         <h2 id="contact-heading">คุยกับทีมหอมดี มีเรื่องเล่า</h2>
         <p className="max-w-[58ch] text-[color:var(--color-text-secondary)]">
-          มีคำถามเรื่องกลิ่นธรรมชาติ การจัดมุมพักในบ้าน รอบกิจกรรม Workshop หรือข้อเสนอแนะเกี่ยวกับบทความ
-          สามารถทักมาคุยกันได้ทาง LINE OA อย่างสบายใจครับ
+          หากมีคำถามเรื่องกลิ่นธรรมชาติ อยากเล่าถึงมุมพักในบ้าน หรือมีข้อเสนอแนะเกี่ยวกับบทความ ทักมาคุยกับเราทาง LINE
+          ได้เลย
         </p>
         <div className="flex flex-wrap items-center gap-x-8 gap-y-2 pt-2">
           <LineOaLink
