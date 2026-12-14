@@ -12,7 +12,7 @@ export const metadata = buildPageMetadata({
 export default function QuizPage() {
   return (
     <Container className="survey max-w-[1480px] pt-4 pb-20 sm:pt-8">
-      <header className="mb-6 sm:mb-10">
+      <header className="mb-4 sm:mb-10">
         <h1>แบบสำรวจโทนกลิ่น</h1>
         <p>ตอบ 5 ข้อ เพื่อรับ Scent Passport ของคุณ</p>
       </header>

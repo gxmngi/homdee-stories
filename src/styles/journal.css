@@ -734,6 +734,9 @@ body:has(dialog[open]) {
   margin-top: 0.5em;
   color: var(--sea);
 }
+.survey:has(.passport) > header p {
+  display: none;
+}
 .survey section[tabindex] {
   scroll-margin-top: 20px;
   outline: none;
@@ -755,7 +758,12 @@ body:has(dialog[open]) {
 .questions [role="progressbar"] > div {
   background: var(--sea);
 }
-.questions button:hover,
+@media (hover: hover) {
+  .questions button[aria-pressed]:hover {
+    background: var(--mist);
+  }
+}
+.questions button[aria-pressed]:active,
 .questions button[aria-pressed="true"] {
   background: var(--mist);
 }
@@ -763,10 +771,19 @@ body:has(dialog[open]) {
   font: 550 clamp(1.35rem, 2.05cqw, 2.25rem)/1.5 var(--font-noto-serif-thai);
   letter-spacing: 0;
 }
-.survey section[aria-label="บัตร Scent Passport ของคุณ"] {
+.passport {
   background: var(--mist);
   padding: clamp(18px, 4cqw, 72px);
   border-radius: 8px;
+}
+.passport[data-tone="floral"] {
+  background: #f2e9e4;
+}
+.passport[data-tone="woody"] {
+  background: #eee4d7;
+}
+.passport[data-tone="herbal"] {
+  background: #e4ece3;
 }
 .passport-image {
   aspect-ratio: 1.35;
@@ -779,8 +796,8 @@ body:has(dialog[open]) {
     display: block;
   }
   .quiz-scene {
-    height: clamp(94px, 27cqw, 158px);
-    margin-bottom: 18px;
+    height: clamp(72px, 21cqw, 158px);
+    margin-bottom: 12px;
   }
   .questions button {
     font-size: 1rem;
