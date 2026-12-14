@@ -1,7 +1,7 @@
 "use client";
 
 import { SaveStory, useSaved } from "@/components/ui/SaveStory";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "@/components/ui/NavigationLink";
 import { useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
@@ -45,31 +45,44 @@ function ArticleResults({ articles }: ArticlesBrowserProps) {
   const [query, setQuery] = useState(initialQueryParam);
   const prefersReducedMotion = useHydratedReducedMotion();
 
-  const filteredArticles = useMemo(() => {
-    const trimmed = query.trim().toLowerCase();
-    return articles.filter((article) => {
-      if (onlySaved && !saved.split(",").includes(article.slug)) return false;
-      const matchesPillar = selectedPillar === "all" || article.pillar === selectedPillar;
-      if (!matchesPillar) return false;
-      if (!trimmed) return true;
-      const searchable = [
-        article.title,
-        article.excerpt,
-        PILLAR_LABELS[article.pillar].th,
-        PILLAR_LABELS[article.pillar].series,
-        ...article.tags,
-      ]
-        .join(" ")
-        .toLowerCase();
-      return searchable.includes(trimmed);
-    });
-  }, [articles, selectedPillar, query, saved, onlySaved]);
+  const savedSlugs = new Set(saved.split(","));
+  const shelf = onlySaved ? articles.filter((article) => savedSlugs.has(article.slug)) : articles;
+  const trimmed = query.trim().toLowerCase();
+  const matches = shelf.filter((article) => {
+    if (!trimmed) return true;
+    const searchable = [
+      article.title,
+      article.excerpt,
+      PILLAR_LABELS[article.pillar].th,
+      PILLAR_LABELS[article.pillar].series,
+      ...article.tags,
+    ]
+      .join(" ")
+      .toLowerCase();
+    return searchable.includes(trimmed);
+  });
+  const filteredArticles =
+    selectedPillar === "all"
+      ? matches
+      : matches.filter((article) => article.pillar === selectedPillar);
+
+  if (onlySaved && shelf.length === 0) {
+    return (
+      <div className="library space-y-3 border-t border-[var(--color-border-subtle)] pt-8">
+        <h2 className="font-serif text-2xl">ยังไม่มีเรื่องที่บันทึก</h2>
+        <p>กด “เก็บไว้อ่าน” ใต้เรื่องที่สนใจ แล้วกลับมาอ่านได้ในเบราว์เซอร์นี้</p>
+        <Link className="editorial-link inline-flex min-h-12 items-center" href="/articles">
+          เลือกเรื่องจากคลัง →
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-14 library">
       {onlySaved && (
         <div className="shelf-title">
-          <strong>{saved ? "เรื่องที่บันทึก" : "ยังไม่มีเรื่องที่บันทึก"}</strong>{" "}
+          <strong>เรื่องที่บันทึก</strong>
           <Link href="/articles">ดูทุกเรื่อง →</Link>
         </div>
       )}
@@ -91,7 +104,7 @@ function ArticleResults({ articles }: ArticlesBrowserProps) {
                 : "text-[color:var(--color-text-secondary)] hover:text-[color:var(--color-text-primary)]"
             }`}
           >
-            <span>ทั้งหมด ({articles.length})</span>
+            <span>ทั้งหมด ({matches.length})</span>
             {selectedPillar === "all" && (
               <motion.span
                 layoutId="archive-series-underline"
@@ -102,7 +115,7 @@ function ArticleResults({ articles }: ArticlesBrowserProps) {
           </button>
 
           {ARTICLE_PILLARS.map((pillar) => {
-            const count = articles.filter((a) => a.pillar === pillar).length;
+            const count = matches.filter((a) => a.pillar === pillar).length;
             const active = selectedPillar === pillar;
             return (
               <button
@@ -132,7 +145,6 @@ function ArticleResults({ articles }: ArticlesBrowserProps) {
           })}
         </div>
 
-        {/* Minimal Underline Search Input */}
         <div className="relative w-full pb-2 lg:w-72 lg:pb-0">
           <label htmlFor="article-search" className="sr-only">
             ค้นหาบทความภาษาไทย
@@ -146,30 +158,27 @@ function ArticleResults({ articles }: ArticlesBrowserProps) {
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="ค้นหาเรื่องเล่า..."
+            placeholder={onlySaved ? "ค้นหาในเรื่องที่บันทึก" : "ค้นหาเรื่องเล่า…"}
             className="min-h-12 w-full border-b border-[var(--color-border-strong)] bg-transparent py-2 pr-2 pl-7 text-[length:var(--font-size-sm)] text-[color:var(--color-text-primary)] placeholder:text-[color:var(--color-text-muted)] focus:outline-none"
           />
         </div>
       </div>
 
-      {/* Borderless Editorial Magazine Grid with Smooth Filter Transition */}
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
-          key={`${selectedPillar}-${query.trim()}`}
+          key={selectedPillar}
           initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 6 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: prefersReducedMotion ? 0 : -4 }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.25, ease: CALM_EASE }}
         >
-          {onlySaved && !saved ? (
-            <p>เลือก “เก็บไว้อ่าน” ที่บทความ แล้วกลับมาอ่านได้จากเบราว์เซอร์นี้</p>
-          ) : filteredArticles.length === 0 ? (
+          {filteredArticles.length === 0 ? (
             <div className="border-y border-[var(--color-border-subtle)] py-16 text-center space-y-4">
               <p className="font-serif text-2xl text-[color:var(--color-text-primary)]">
-                ยังไม่พบเรื่องเล่าที่ตรงกับคำค้นนี้
+                {query.trim() ? "ไม่พบเรื่องที่ตรงกับคำค้น" : "ยังไม่มีเรื่องในหมวดนี้"}
               </p>
               <p className="text-[length:var(--font-size-sm)] text-[color:var(--color-text-secondary)]">
-                ลองเปลี่ยนคำค้น หรือเลือกเปิดอ่านเรื่องเล่าทั้งหมดในคลัง
+                ลองเลือกหมวดอื่น หรือล้างตัวกรองเพื่อดู{onlySaved ? "เรื่องที่บันทึกไว้" : "ทุกเรื่องในคลัง"}
               </p>
               <button
                 type="button"
@@ -218,7 +227,6 @@ function ArticleResults({ articles }: ArticlesBrowserProps) {
                       </p>
                     </div>
 
-                    {/* TOAST Split Metadata Footer */}
                     <div className="flex items-baseline justify-between gap-3 border-t border-[var(--color-border-subtle)]/70 pt-3">
                       <span className="text-[0.875rem] text-[color:var(--color-text-secondary)]">
                         {PILLAR_LABELS[article.pillar].series}

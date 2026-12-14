@@ -30,7 +30,6 @@ const families = [
 function Specimen({ index }: { index: number }) {
   return (
     <Image
-      key={index}
       src={"/story/" + names[index]!.toLowerCase() + ".webp"}
       width={623}
       height={623}
@@ -39,29 +38,21 @@ function Specimen({ index }: { index: number }) {
   );
 }
 export function BotanicalIndex() {
-  const [active, setActive] = useState<number | null>(0);
-  const [preview, setPreview] = useState<number | null>(null);
+  const [{ active, expanded }, setSelection] = useState({ active: 0, expanded: true });
   return (
     <section id="scent-index" aria-label="สารบัญกลิ่น">
       <div>
         <h2>สารบัญกลิ่น</h2>
         {families.map(([label, note, slug], i) => {
-          const open = i === active;
+          const open = expanded && i === active;
           return (
-            <div
-              className="entry"
-              key={label}
-              onMouseEnter={() => setPreview(i)}
-              onMouseLeave={() => setPreview(null)}
-              onFocus={() => setPreview(i)}
-              onBlur={() => setPreview(null)}
-            >
+            <div className="entry" key={label}>
               <button
                 aria-expanded={open}
                 aria-controls={"note-" + i}
                 onClick={(event) => {
                   const row = event.currentTarget;
-                  setActive(open ? null : i);
+                  setSelection({ active: i, expanded: !open });
                   requestAnimationFrame(() => {
                     if (row.getBoundingClientRect().top < 0)
                       row.scrollIntoView({ block: "start", behavior: "instant" });
@@ -84,8 +75,15 @@ export function BotanicalIndex() {
           );
         })}
       </div>
-      <div aria-hidden="true">
-        <Specimen index={preview ?? active ?? 0} />
+      <div aria-hidden="true" className="grid">
+        {names.map((name, i) => (
+          <div
+            key={name}
+            className={`col-start-1 row-start-1 motion-safe:transition-opacity motion-safe:duration-500 ${active === i ? "z-10 opacity-100" : "opacity-0"}`}
+          >
+            <Specimen index={i} />
+          </div>
+        ))}
       </div>
     </section>
   );
