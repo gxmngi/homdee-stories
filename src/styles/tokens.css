@@ -14,6 +14,11 @@
   --reveal: 420ms;
   --space: clamp(64px, 8cqw, 144px);
   --rail: clamp(16px, 2.7vw, 52px);
+  --control-height: var(--touch-target-min);
+  --control-inset: clamp(1rem, 2.1cqw, 1.625rem);
+  --control-gap: 0.625rem;
+  --story-gap: clamp(20px, 2cqw, 32px);
+  --story-title: clamp(1.875rem, 3.35cqw, 3.75rem);
   --radius-control: 999px;
   --radius-photo: 8px;
   --fresh: var(--mist);

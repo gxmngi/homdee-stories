@@ -37,7 +37,7 @@ export function SaveStory({ slug }: { slug: string }) {
     window.dispatchEvent(new Event(key));
   }
   return (
-    <button className="save-story" onClick={toggle} aria-pressed={active}>
+    <button className="btn save-story" onClick={toggle} aria-pressed={active}>
       <Bookmark size={17} fill={active ? "currentColor" : "none"} />
       {active ? "บันทึกแล้ว" : "เก็บไว้อ่าน"}
     </button>

@@ -30,7 +30,7 @@ const collections = [
   {
     title: "กลิ่นไม้",
     heading: "มุมพักยามบ่าย",
-    copy: "จัดมุมอ่านหนังสือด้วยแสงธรรมชาติและกลิ่นไม้",
+    copy: ["จัดมุมอ่านหนังสือ", "ด้วยแสงธรรมชาติและกลิ่นไม้"],
     slug: "afternoon-reading-corner-atmosphere",
     photo: "/story/cozy.webp",
     icon: 2,
@@ -38,7 +38,7 @@ const collections = [
   {
     title: "โน้ตกลิ่น",
     heading: "กลิ่นแรกในถ้วยชา",
-    copy: "ทำไมกลิ่นแรกที่เราจำได้ ถึงต่างจากกลิ่นที่เหลืออยู่",
+    copy: ["ทำไมกลิ่นแรกที่เราจำได้", "ถึงต่างจากกลิ่นที่เหลืออยู่"],
     slug: "understanding-natural-scent-notes",
     photo: "/videos/posters/hero-ritual-tea.jpg",
     icon: 0,
@@ -46,7 +46,7 @@ const collections = [
   {
     title: "กลิ่นกับบ้าน",
     heading: "บ้านที่อยู่ด้วยกัน",
-    copy: "เมื่อคนในบ้านชอบกลิ่นต่างกัน จะเริ่มเลือกจากตรงไหน",
+    copy: ["เมื่อแต่ละคนชอบกลิ่นต่างกัน", "จะเลือกกลิ่นให้บ้านอย่างไร"],
     slug: "shared-home-scent-etiquette",
     photo: "/videos/posters/hero-morning-leaves.jpg",
     icon: 3,
@@ -93,12 +93,22 @@ function useSlider(label: string) {
     },
   };
   const controls = (
-    <div className="arrows">
-      <button aria-label={label === "season" ? "ฉากก่อนหน้า" : "เรื่องก่อนหน้า"} onClick={() => go(-1)}>
-        <ArrowLeft />
+    <div className="slide-controls">
+      <button
+        className="round-control round-control--warm"
+        type="button"
+        aria-label={label === "season" ? "ฉากก่อนหน้า" : "เรื่องก่อนหน้า"}
+        onClick={() => go(-1)}
+      >
+        <ArrowLeft aria-hidden="true" />
       </button>
-      <button aria-label={label === "season" ? "ฉากถัดไป" : "เรื่องถัดไป"} onClick={() => go(1)}>
-        <ArrowRight />
+      <button
+        className="round-control"
+        type="button"
+        aria-label={label === "season" ? "ฉากถัดไป" : "เรื่องถัดไป"}
+        onClick={() => go(1)}
+      >
+        <ArrowRight aria-hidden="true" />
       </button>
     </div>
   );
@@ -172,7 +182,7 @@ function Scene({
       </AnimatePresence>
       {banner && index > 0 && !reduced && (
         <button
-          className="play"
+          className="play round-control"
           aria-label={paused ? "เล่นวิดีโอ" : "หยุดวิดีโอ"}
           onClick={() => pause(!paused)}
         >
@@ -203,7 +213,7 @@ export function JournalHome() {
           <Scene slide={hero} />
         </div>
         <div className="copy">
-          <div className="eyebrow">บันทึกกลิ่นธรรมชาติ</div>
+          <div className="eyebrow story-kicker">บันทึกกลิ่นธรรมชาติ</div>
           <JournalTitle />
           <p>
             จากเปลือกส้มในมือ <span className="thai-phrase">ถึงกลิ่นไม้ในบ้าน</span>
@@ -211,10 +221,10 @@ export function JournalHome() {
             ชวนสังเกตกลิ่นเล็ก ๆ ในแต่ละวัน
           </p>
           <div className="actions">
-            <Link className="btn btn-primary pill" href="/articles">
+            <Link className="btn btn-primary" href="/articles">
               เลือกเรื่องอ่าน <ArrowRight aria-hidden="true" />
             </Link>
-            <Link className="btn pill" href="/quiz">
+            <Link className="btn" href="/quiz">
               ทำ Quiz
             </Link>
           </div>
@@ -259,19 +269,21 @@ export function FeaturedStories() {
   return (
     <section id="featured" {...feature.props}>
       <Scene slide={feature} banner />
-      <div className="caption" aria-live="polite">
+      <div className="story-copy" aria-live="polite">
         <div key={feature.index}>
-          <span>เรื่องเล่าจากบ้าน　/　{feature.item.title}</span>
+          <span className="story-kicker">เรื่องเล่าจากบ้าน · {feature.item.title}</span>
           <h2>{feature.item.heading}</h2>
-          <p>{feature.item.copy}</p>
+          <p>
+            {feature.item.copy[0]}
+            <br />
+            {feature.item.copy[1]}
+          </p>
         </div>
-        <Link href={"/articles/" + feature.item.slug}>
-          อ่านเรื่องนี้ <ArrowRight />
+        <Link className="btn btn-light" href={"/articles/" + feature.item.slug}>
+          อ่านเรื่องนี้ <ArrowRight aria-hidden="true" />
         </Link>
       </div>
-      <div className="switcher">
-        0{feature.index + 1}　/　0{collections.length} {feature.controls}
-      </div>
+      {feature.controls}
     </section>
   );
 }

@@ -46,14 +46,16 @@ export default function HomePage() {
           </div>
         </section>
         <section className="invitation">
-          <div>
-            <i>Scent Passport</i>
+          <div className="story-copy">
+            <span className="story-kicker" lang="en">
+              Scent Passport
+            </span>
             <h2>
               กลิ่นแบบไหน
               <br />
               ที่ทำให้คุณนึกถึงบ้าน
             </h2>
-            <Link className="btn btn-primary pill" href="/quiz">
+            <Link className="btn btn-primary" href="/quiz">
               ลองตอบ 5 คำถาม <ArrowRight />
             </Link>
           </div>

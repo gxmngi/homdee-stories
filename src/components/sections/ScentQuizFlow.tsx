@@ -1,4 +1,5 @@
 "use client";
+import { ArrowRight } from "lucide-react";
 
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
@@ -106,7 +107,7 @@ export function ScentQuizFlow() {
                   href={`/articles/${profile.recommendedArticleSlug}`}
                   className="editorial-link"
                 >
-                  เปิดอ่านเรื่องเล่านี้ →
+                  เปิดอ่านเรื่องเล่านี้ <ArrowRight aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -150,16 +151,16 @@ export function ScentQuizFlow() {
             <LineOaLink
               fallbackContentId={profile.contentId}
               prefillMessage={`สวัสดีครับ/ค่ะ ทำแบบสำรวจโทนกลิ่นได้ผลลัพธ์ “${profile.nameEn} (${profile.nameTh})” อยากขอรับคู่มือเพิ่มเติมครับ/ค่ะ`}
-              className="btn btn-primary tactile-press"
+              className="btn btn-primary"
             >
-              ขอคู่มือเพิ่มเติมทาง LINE →
+              ขอคู่มือเพิ่มเติมทาง LINE <ArrowRight aria-hidden="true" />
             </LineOaLink>
 
             <button
               type="button"
               disabled={copyStatus === "copying"}
               onClick={() => handleCopyResult(summary)}
-              className="editorial-link text-[length:var(--font-size-sm)]"
+              className="btn"
             >
               คัดลอกบัตรผลลัพธ์
             </button>

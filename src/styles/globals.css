@@ -160,20 +160,18 @@
 
 .btn {
   display: inline-flex;
-  min-height: var(--touch-target-min);
+  min-height: var(--control-height);
+  max-width: 100%;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.75rem;
+  gap: var(--control-gap);
+  padding: 0.625rem var(--control-inset);
   border: 1px solid var(--sea);
   border-radius: var(--radius-control);
-  font-family: var(--display);
+  font: 550 var(--font-size-sm)/1.5 var(--display);
   background: transparent;
   color: var(--sea);
-  font-size: 1rem;
-  font-weight: 500;
-  letter-spacing: 0;
-  line-height: 1.4;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
   transition:
@@ -187,7 +185,7 @@
   .btn svg {
     transition: transform var(--feedback) var(--ease);
   }
-  .btn:is(:hover, :focus-visible) svg {
+  .btn:is(:hover, :focus-visible) .lucide-arrow-right {
     transform: translateX(3px);
   }
   .btn:not(:disabled):active {
@@ -210,11 +208,92 @@
 }
 
 .btn-primary:not(:disabled):hover {
-  background: var(--ink);
   border-color: var(--ink);
-  color: #fcfbf8;
 }
 
+.btn-light {
+  background: var(--color-surface-primary);
+  border-color: transparent;
+  color: var(--ink);
+}
+.btn-light:not(:disabled):hover {
+  background: var(--sand);
+  color: var(--ink);
+}
+.btn svg,
+.round-control svg {
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  stroke-width: 1.65;
+}
+
+.story-copy {
+  text-align: start;
+  font-family: var(--display);
+}
+.story-kicker {
+  display: block;
+  font: 500 var(--font-size-meta)/1.55 var(--display);
+}
+.story-copy h2 {
+  font: 550 var(--story-title)/1.33 var(--display);
+  margin-block: 0.5rem;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  color: inherit;
+}
+.story-copy p {
+  font: 400 var(--font-size-base)/1.65 var(--display);
+  max-width: 21em;
+  text-wrap: balance;
+}
+.story-copy > .btn {
+  margin-top: var(--story-gap);
+}
+.slide-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--control-gap);
+}
+.round-control {
+  display: grid;
+  place-items: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-surface-primary);
+  color: var(--ink);
+  transition:
+    background-color var(--feedback),
+    color var(--feedback),
+    transform var(--press) var(--ease);
+}
+.round-control--warm {
+  color: var(--color-surface-primary);
+  background: var(--amber);
+}
+@media (hover: hover) and (pointer: fine) {
+  .round-control:hover {
+    background: var(--ink);
+    color: var(--cream);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .round-control:active {
+    transform: scale(0.96);
+  }
+  .slide-controls svg {
+    transition: transform var(--feedback) var(--ease);
+  }
+  .slide-controls button:is(:hover, :focus-visible) svg {
+    transform: translateX(2px);
+  }
+  .slide-controls button:first-child:is(:hover, :focus-visible) svg {
+    transform: translateX(-2px);
+  }
+}
 .btn-ghost {
   border-color: transparent;
   background: transparent;

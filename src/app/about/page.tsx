@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import Link from "@/components/ui/NavigationLink";
 import { Container } from "@/components/ui/Container";
 import { EditorialImage } from "@/components/ui/EditorialImage";
@@ -126,9 +127,9 @@ export default function AboutPage() {
           <LineOaLink
             fallbackContentId="ABOUT-LINE"
             prefillMessage="สวัสดีครับ/ค่ะ ติดต่อจากหน้าเกี่ยวกับเรา เว็บไซต์หอมดี มีเรื่องเล่า"
-            className="editorial-link font-medium"
+            className="btn btn-primary"
           >
-            คุยกับเราทาง LINE OA →
+            คุยกับเราทาง LINE OA <ArrowRight aria-hidden="true" />
           </LineOaLink>
           {WORKSHOP_ENABLED && (
             <Link
