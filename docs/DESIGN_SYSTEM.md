@@ -12,31 +12,34 @@
 - No intrusive pop-ups on page load.
 - No uncanny AI-generated stock imagery.
 
-## 3. Color Tokens (`src/styles/tokens.css`)
+## 3. ใช้ชิ้นส่วนจริงตรวจงาน
 
-| Token                     | Hex       | Usage                                                 |
-| :------------------------ | :-------- | :---------------------------------------------------- |
-| `--color-bg-canvas`       | `#FAF8F5` | Primary warm paper page background                    |
-| `--color-surface-primary` | `#FFFFFF` | Elevated editorial cards                              |
-| `--color-surface-warm`    | `#F3EFE9` | Tinted sections, callout boxes, safety notes          |
-| `--color-text-primary`    | `#2B2B2B` | Main body copy & headings (AAA contrast on `#FAF8F5`) |
-| `--color-text-secondary`  | `#595550` | Captions, metadata, reading time                      |
-| `--color-olive`           | `#556B56` | Secondary brand color, links, focus ring              |
-| `--color-terracotta`      | `#A67C52` | Warm wood/clay editorial accent                       |
-| `--color-border-subtle`   | `#E5DFD6` | Hairline editorial dividers                           |
+เปิด [หน้าตัวอย่าง](http://localhost:3000/design-system) เมื่อรัน npm run dev เลือกขนาดฉากแล้วลองเล่นซ้ำ ตรวจคลังเรื่องและแบบสำรวจด้วยข้อมูลของเว็บ หน้านี้เปิดเฉพาะ development ปุ่มเล่นซ้ำอยู่ในหน้าตัวอย่างเท่านั้น การย่อกรอบช่วยตรวจการจัดวาง แต่ควรลองเมนูและคีย์บอร์ดบนหน้าเต็มอีกครั้ง
 
-## 4. Typography & Global Font Scaling
+ดู [ทิศทางภาพ](../DESIGN.md) และ [เครดิต](IMAGE_CREDITS.md) ก่อนเลือกภาพ ใช้วัตถุที่สื่อถึงกลิ่นในเรื่อง เช่น เปลือกส้มในมือหรือดอกมะลิข้างหน้าต่าง ตรวจจุดเด่นของภาพเมื่อครอปบนมือถือ เว้นพื้นที่สงบหลังข้อความ
 
-- **Headings (`--font-serif-thai`):** `Noto Serif Thai` (weights 400, 500, 600, 700)
-- **Body (`--font-sans-thai`):** `IBM Plex Sans Thai` (weights 400, 500, 600)
-- **Base Body Size:** `18px` (`1.125rem`) at `normal` scale, `line-height: 1.78`.
-- **Global Scale Modes (`ก / ก+ / ก++`):**
-  - `normal`: `1` (18px base)
-  - `large`: `1.15` (~20.7px base)
-  - `xlarge`: `1.3` (~23.4px base)
+## 4. สีและตัวอักษร
 
-## 5. Universal Accessibility Standards
+ใช้ [tokens.css](../src/styles/tokens.css) เป็นแหล่งค่าสี ระยะ และขนาดตัวอักษรกลาง
 
-- Minimum touch target: **48×48px** (`min-h-12 min-w-12`) for all interactive controls.
-- Contrast: **≥ 7:1 (AAA)** for primary text; **≥ 4.5:1 (AA)** for secondary text and UI labels.
-- Motion: Slow organic easing (`[0.22, 1, 0.36, 1]`), never bouncy, always honoring `prefers-reduced-motion`.
+| ตัวแปร                  | การใช้งาน                  |
+| ---------------------- | ------------------------- |
+| --cream / --ink        | พื้นหน้าและข้อความหลัก         |
+| --sea / --mist         | ปุ่มหลัก ลิงก์ และพื้นสถานะที่เลือก |
+| --amber / --sand       | รายละเอียดโทนอุ่นและวัสดุในภาพ |
+| --color-text-secondary | ข้อมูลประกอบที่ยังต้องอ่านได้ชัด   |
+
+ใช้ Manrope และ Anuphan กับชื่อเว็บและเมนู ใช้ Noto Serif Thai กับชื่อบทความ และ IBM Plex Sans Thai Looped กับเนื้อหา ตั้งต้น 18px ระยะบรรทัด 1.85 ใช้เมนู 16px และคำกำกับ 14px ตามค่าเริ่มต้นของเบราว์เซอร์ ตรวจที่ซูม 100% และ 200% ให้สระและวรรณยุกต์อยู่ครบ พยายามเก็บวลีสั้นไว้ด้วยกันเมื่อจอแคบ
+
+## 5. การตอบสนองและการเคลื่อนไหว
+
+- ใช้ .btn และ .btn-primary จาก [globals.css](../src/styles/globals.css) พื้นที่แตะอย่างน้อย 48 × 48px สำหรับปุ่มและเครื่องมือ แสดงกรอบโฟกัสเมื่อใช้คีย์บอร์ด ตั้งเป้าคอนทราสต์ 7 ต่อ 1 สำหรับข้อความหลัก และ 4.5 ต่อ 1 สำหรับคำกำกับ
+- ใช้ --press และ --feedback เมื่อกดหรือเปลี่ยนสถานะ อ่านเวลาของการเปลี่ยนคำถามและสไลด์จาก [motion-tokens.ts](../src/lib/motion-tokens.ts)
+- [ฉากเปิด](../src/styles/journal.css) เริ่มจากภาพ ตามด้วยชื่อไทยและคำโปรย ปุ่มต้องใช้งานได้ระหว่างเปิด เมื่อเปิด reduced motion ให้เห็นเนื้อหาได้ทันทีโดยไม่เลื่อนหรือซูม
+- ก่อนส่งงานลองที่ 320, 360, 390, 768px และเดสก์ท็อป ตรวจการค้นหาแล้วรีเฟรช ย้อนกลับจากบทความ ทำแบบสำรวจจนเห็นผล และลองคัดลอกเมื่อเบราว์เซอร์ปฏิเสธสิทธิ์
+
+## 6. ข้อความและปุ่มบนภาพ
+
+- จัดคำกำกับ ชื่อเรื่อง คำโปรย ปุ่มหลัก และปุ่มเลื่อนตามแนวซ้ายเดียวกัน ใช้ `.story-copy` กับกลุ่มข้อความ และ `.story-kicker` สำหรับคำกำกับ 14px ให้ชื่อเรื่องปรับตามพื้นที่และคงคำโปรย 18px
+- ใช้ `.btn` เป็นฐานสำหรับปุ่มข้อความ เพิ่ม `.btn-primary` บนพื้นสว่าง หรือ `.btn-light` บนภาพที่รองพื้นเข้ม ปุ่มข้อความใช้ขนาด 16px และสูงอย่างน้อย 48px คงลิงก์ในเนื้อหาสำหรับทางเลือกรอง
+- วาง `.slide-controls` ใต้ปุ่มอ่าน ใช้ `.round-control` กับปุ่มวงกลมทั้งคู่ เพิ่ม `.round-control--warm` ที่ปุ่มย้อนกลับ ตั้งชื่อปุ่มให้บอกทิศทางได้แม้ปิดภาพ

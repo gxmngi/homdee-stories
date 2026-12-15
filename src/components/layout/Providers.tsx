@@ -2,7 +2,6 @@
 
 import { useEffect, type ReactNode } from "react";
 import { CalmMotionProvider } from "@/components/motion/CalmMotionProvider";
-import { FontScaleProvider } from "@/components/layout/FontScaleContext";
 import { extractAttributionFromSearch, persistAttribution } from "@/lib/attribution";
 
 function AttributionCapture() {
@@ -17,10 +16,8 @@ function AttributionCapture() {
 export function Providers({ children }: { children: ReactNode }) {
   return (
     <CalmMotionProvider>
-      <FontScaleProvider>
-        <AttributionCapture />
-        {children}
-      </FontScaleProvider>
+      <AttributionCapture />
+      {children}
     </CalmMotionProvider>
   );
 }

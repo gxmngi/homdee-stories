@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/NavigationLink";
 import { HairlineRuleDraw } from "@/components/motion/EditorialMotionPrimitives";
 
 type PollChoice = "fresh" | "warm";
@@ -25,10 +25,6 @@ const POLL_OPTIONS: ReadonlyArray<{
   },
 ] as const;
 
-/**
- * Borderless Editorial Poll breathing on the continuous #FCFBF8 paper canvas.
- * Zero boxy cards, zero AI-generated fake testimonials.
- */
 export function ScentMemoryCommunitySection() {
   const [selected, setSelected] = useState<PollChoice | null>(null);
 
@@ -54,35 +50,30 @@ export function ScentMemoryCommunitySection() {
   };
 
   return (
-    <section
-      id="scent-community"
-      aria-labelledby="scent-community-heading"
-      className="bg-[#FCFBF8] pb-20 sm:pb-24"
-    >
-      <div className="mx-auto max-w-[1260px] px-6 md:px-12">
+    <section id="scent-community" aria-labelledby="scent-community-heading" className="pb-12">
+      <div className="mx-auto px-[2cqw]">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
           <div className="space-y-3 lg:col-span-5">
-            <p className="font-serif text-[0.875rem] text-[#6B655C]">บันทึกจากผู้อ่าน</p>
+            <p className="font-serif text-[0.875rem] text-[color:var(--color-text-secondary)]">
+              บันทึกไว้ในเบราว์เซอร์นี้
+            </p>
             <h2
               id="scent-community-heading"
-              className="font-serif text-[1.5rem] font-normal leading-[1.38] text-[#191816] sm:text-[1.75rem]"
+              className="font-serif text-[1.5rem] font-normal leading-[1.38] text-[color:var(--ink)] sm:text-[1.75rem]"
             >
-              กลิ่นที่ชวนให้นึกถึงบ้านของคุณ เป็นโทนไหน?
+              วันนี้อยากให้บ้านมีกลิ่นแบบไหน
             </h2>
             {selected && (
-              <p className="pt-1 text-[1rem] leading-[1.8] text-[#5E5951]">
-                ขอบคุณที่ร่วมโหวต —{" "}
-                <Link
-                  href={`/quiz?mood=${selected === "fresh" ? "fresh" : "woody"}`}
-                  className="editorial-link text-[1rem] text-[#191816]"
-                >
+              <p className="pt-1 text-[1rem] leading-[1.8] text-[color:var(--color-text-secondary)]">
+                เลือกไว้แล้ว{" "}
+                <Link href="/quiz" className="editorial-link text-[1rem] text-[color:var(--ink)]">
                   สำรวจโทนกลิ่นละเอียดขึ้นผ่าน Scent Passport →
                 </Link>
               </p>
             )}
           </div>
 
-          <div className="divide-y divide-[#E5E0D6] border-y border-[#E5E0D6] lg:col-span-7">
+          <div className="divide-y divide-[var(--color-border-subtle)] border-y border-[var(--color-border-subtle)] lg:col-span-7">
             {POLL_OPTIONS.map((option) => {
               const isPicked = selected === option.id;
 
@@ -92,24 +83,24 @@ export function ScentMemoryCommunitySection() {
                   type="button"
                   aria-pressed={isPicked}
                   onClick={() => handleVote(option.id)}
-                  className={`tactile-press group block min-h-20 w-full py-5 text-left transition-[padding,border-color,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`tactile-press group block min-h-20 w-full border-l-2 px-3 py-5 text-left ${
                     isPicked
-                      ? "border-l-2 border-[#465645] bg-[#F2EFE9]/55 pr-3 pl-4"
-                      : "hover:bg-[#F2EFE9]/35"
+                      ? "border-[var(--sea)] bg-[var(--mist)]"
+                      : "border-transparent hover:bg-[var(--mist)]/50"
                   }`}
                 >
                   <div className="flex items-baseline justify-between gap-4">
                     <div className="space-y-1">
-                      <span className="block font-serif text-[0.875rem] text-[#6B655C]">
+                      <span className="block font-serif text-[0.875rem] text-[color:var(--color-text-secondary)]">
                         {option.sensory}
                       </span>
-                      <span className="block font-serif text-[1.1875rem] leading-[1.45] text-[#191816] transition-colors group-hover:text-[#465645]">
+                      <span className="block font-serif text-[1.1875rem] leading-[1.45] text-[color:var(--ink)] transition-colors group-hover:text-[color:var(--sea)]">
                         {option.title}
                       </span>
                     </div>
 
-                    <span className="shrink-0 font-serif text-[1.125rem] text-[#191816]">
-                      {isPicked ? "เลือกแล้ว" : "เลือก"}
+                    <span className="shrink-0 text-base text-[color:var(--sea)]">
+                      เลือก<span className={isPicked ? "" : "invisible"}>แล้ว</span>
                     </span>
                   </div>
                 </button>

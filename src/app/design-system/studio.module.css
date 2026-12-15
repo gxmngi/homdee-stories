@@ -1,0 +1,71 @@
+.tools,
+.sheet {
+  margin: 0 auto;
+  padding: 24px var(--rail);
+  max-width: 1240px;
+}
+.tools {
+  font: 500 1rem/1.6 var(--display);
+  border-block-start: 1px solid var(--sand);
+}
+.tools p {
+  font-size: 0.875rem;
+  color: var(--amber);
+  letter-spacing: 0.08em;
+}
+.tools > div,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 1.3rem;
+  margin-block: 12px;
+}
+.tools button {
+  min-height: var(--touch-target-min);
+  border-bottom: 2px solid transparent;
+}
+.tools button[aria-pressed="true"],
+.tools button:hover {
+  color: var(--sea);
+  border-color: currentColor;
+}
+.sheet {
+  padding-bottom: var(--space);
+}
+.sheet h2 {
+  margin-block: 2rem 0.75rem;
+}
+.lead {
+  max-width: 55ch;
+  margin-block: 16px 36px;
+}
+.colors {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px 10px;
+}
+.colors div div {
+  height: 112px;
+  border: 1px solid #192d391c;
+  border-radius: var(--radius-photo);
+  margin-bottom: 8px;
+}
+.colors code,
+.note {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+}
+.note {
+  margin-block: 12px 24px;
+}
+@media (min-width: 1180px) {
+  .colors {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .colors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -10,8 +10,8 @@
   --color-stone: var(--color-text-secondary);
   --color-rule: var(--color-border-subtle);
 
-  --color-olive: var(--color-olive);
-  --color-clay: var(--color-clay);
+  --color-olive: var(--amber);
+  --color-clay: #9a6b4c;
 
   --font-sans: var(--font-ibm-plex-sans-thai-looped), "Sarabun", sans-serif;
   --font-serif: var(--font-newsreader), var(--font-noto-serif-thai), Georgia, serif;
@@ -69,7 +69,7 @@
     letter-spacing: 0;
     word-break: keep-all;
     line-break: strict;
-    text-wrap: pretty;
+    text-wrap: balance;
   }
 
   h1,
@@ -111,7 +111,7 @@
 .editorial-link {
   position: relative;
   display: inline-flex;
-  min-height: 3rem;
+  min-height: var(--touch-target-min);
   align-items: center;
   gap: 0.5rem;
   color: var(--color-text-primary);
@@ -135,11 +135,11 @@
 }
 
 .editorial-link:hover {
-  color: var(--color-olive);
+  color: var(--amber);
 }
 
 .editorial-link:hover::after {
-  background-color: var(--color-olive);
+  background-color: var(--amber);
   transform: scaleX(0.42);
   transform-origin: left center;
 }
@@ -147,7 +147,7 @@
 /* Tactile physical press feedback for buttons & controls */
 .tactile-press {
   transition:
-    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform var(--press) var(--ease),
     background-color 220ms ease,
     border-color 220ms ease,
     color 220ms ease,
@@ -158,46 +158,142 @@
   transform: scale(0.985);
 }
 
-/* One sitewide button. Secondary actions use .editorial-link. */
 .btn {
   display: inline-flex;
-  min-height: 3rem;
+  min-height: var(--control-height);
+  max-width: 100%;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.75rem;
-  border: 1px solid #191816;
+  gap: var(--control-gap);
+  padding: 0.625rem var(--control-inset);
+  border: 1px solid var(--sea);
+  border-radius: var(--radius-control);
+  font: 550 var(--font-size-sm)/1.5 var(--display);
   background: transparent;
-  color: #191816;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  letter-spacing: 0;
-  line-height: 1.4;
+  color: var(--sea);
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
   transition:
-    background-color 200ms ease,
-    color 200ms ease,
-    border-color 200ms ease;
+    transform var(--press) var(--ease),
+    background-color var(--feedback) var(--ease),
+    color var(--feedback) var(--ease),
+    border-color var(--feedback) var(--ease);
 }
 
-.btn:hover {
-  background: #191816;
+@media (prefers-reduced-motion: no-preference) {
+  .btn svg {
+    transition: transform var(--feedback) var(--ease);
+  }
+  .btn:is(:hover, :focus-visible) .lucide-arrow-right {
+    transform: translateX(3px);
+  }
+  .btn:not(:disabled):active {
+    transform: scale(0.985);
+  }
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn:not(:disabled):hover {
+  background: var(--ink);
   color: #fcfbf8;
 }
 
 .btn-primary {
-  background: #1c241e;
-  border-color: #1c241e;
+  background: var(--sea);
+  border-color: var(--sea);
   color: #fcfbf8;
 }
 
-.btn-primary:hover {
-  background: #465645;
-  border-color: #465645;
-  color: #fcfbf8;
+.btn-primary:not(:disabled):hover {
+  border-color: var(--ink);
 }
 
+.btn-light {
+  background: var(--color-surface-primary);
+  border-color: transparent;
+  color: var(--ink);
+}
+.btn-light:not(:disabled):hover {
+  background: var(--sand);
+  color: var(--ink);
+}
+.btn svg,
+.round-control svg {
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  stroke-width: 1.65;
+}
+
+.story-copy {
+  text-align: start;
+  font-family: var(--display);
+}
+.story-kicker {
+  display: block;
+  font: 500 var(--font-size-meta)/1.55 var(--display);
+}
+.story-copy h2 {
+  font: 550 var(--story-title)/1.33 var(--display);
+  margin-block: 0.5rem;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  color: inherit;
+}
+.story-copy p {
+  font: 400 var(--font-size-base)/1.65 var(--display);
+  max-width: 21em;
+  text-wrap: balance;
+}
+.story-copy > .btn {
+  margin-top: var(--story-gap);
+}
+.slide-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--control-gap);
+}
+.round-control {
+  display: grid;
+  place-items: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-surface-primary);
+  color: var(--ink);
+  transition:
+    background-color var(--feedback),
+    color var(--feedback),
+    transform var(--press) var(--ease);
+}
+.round-control--warm {
+  color: var(--color-surface-primary);
+  background: var(--amber);
+}
+@media (hover: hover) and (pointer: fine) {
+  .round-control:hover {
+    background: var(--ink);
+    color: var(--cream);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .round-control:active {
+    transform: scale(0.96);
+  }
+  .slide-controls svg {
+    transition: transform var(--feedback) var(--ease);
+  }
+  .slide-controls button:is(:hover, :focus-visible) svg {
+    transform: translateX(2px);
+  }
+  .slide-controls button:first-child:is(:hover, :focus-visible) svg {
+    transform: translateX(-2px);
+  }
+}
 .btn-ghost {
   border-color: transparent;
   background: transparent;
@@ -205,7 +301,7 @@
 
 .btn-ghost:hover {
   background: #f2efe9;
-  color: #191816;
+  color: var(--ink);
 }
 
 /* Luxury Upward Curtain-Fill Button */
@@ -224,9 +320,9 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-color: var(--curtain-fill, #191816);
+  background-color: var(--curtain-fill, var(--ink));
   transform: translateY(101%);
-  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform var(--reveal) var(--ease);
 }
 
 .btn-curtain:hover::before,
@@ -254,9 +350,8 @@
 
 /* Accessible high-contrast focus ring */
 :focus-visible {
-  outline: 2px solid var(--color-olive);
+  outline: 2px solid var(--focus-color, var(--amber));
   outline-offset: 3px;
-  border-radius: 0px;
 }
 
 /* Luminous natural botanical film grading (per sensory-olfactory-storytelling) */

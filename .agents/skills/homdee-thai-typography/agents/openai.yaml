@@ -1,0 +1,6 @@
+interface:
+  display_name: "Homdee Thai Typography"
+  short_description: "Check Thai shaping, line breaks and readability"
+  default_prompt: "$homdee-thai-typography ตรวจชื่อเว็บ หัวบทความ และคำถาม Quiz ในขนาดตัวอักษรทั้งสามระดับ"
+policy:
+  allow_implicit_invocation: true

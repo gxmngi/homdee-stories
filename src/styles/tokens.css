@@ -1,35 +1,51 @@
-/*
- * Homdee Stories — Crisp Warm Gallery Paper Design System
- * Master Editorial Rail: 1220px | High-Contrast All-Ages Thai Readability
- */
-
 :root {
-  /* Refined Crisp Gallery Paper Palette */
-  --color-top-bar: #1c241e; /* Deep Botanical Ink (Top Anchor & Footer) */
-  --color-top-bar-ink: #f5f2eb;
-
-  --color-bg-canvas: #fcfbf8; /* Crisp Warm Ivory */
+  --ink: #192d39;
+  --sea: #335e77;
+  --mist: #dfebf1;
+  --cream: #f9f6f1;
+  --amber: #8e4c26;
+  --sand: #e9e1d5;
+  --dust: #7896a5;
+  --sky: #bdd8e7;
+  --display: Manrope, Anuphan, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --press: 110ms;
+  --feedback: 200ms;
+  --reveal: 420ms;
+  --space: clamp(64px, 8cqw, 144px);
+  --rail: clamp(16px, 2.7vw, 52px);
+  --control-height: var(--touch-target-min);
+  --control-inset: clamp(1rem, 2.1cqw, 1.625rem);
+  --control-gap: 0.625rem;
+  --story-gap: clamp(20px, 2cqw, 32px);
+  --story-title: clamp(1.875rem, 3.35cqw, 3.75rem);
+  --radius-control: 999px;
+  --radius-photo: 8px;
+  --fresh: var(--mist);
+  --floral: #f2e9e4;
+  --woody: #eee4d7;
+  --herbal: #e4ece3;
+  --color-top-bar: var(--ink);
+  --color-top-bar-ink: var(--cream);
+  --color-bg-canvas: var(--cream);
   --color-surface-primary: #fcfbf8;
-  --color-surface-warm: #f2efe9; /* Soft Warm Linen */
-  --color-surface-deep: #1c241e;
-  --color-text-on-deep: #eae5dc;
-
-  --color-text-primary: #191816; /* Pure Editorial Charcoal */
-  --color-text-secondary: #5e5951; /* Muted Warm Stone */
-  --color-text-muted: #6b655c;
-
-  --color-olive: #465645; /* Subtle Muted Olive Accent */
-  --color-olive-hover: #364435;
-  --color-olive-soft: #ebeef0;
+  --color-surface-warm: #f2efe9;
+  --color-surface-deep: var(--ink);
+  --color-text-on-deep: var(--cream);
+  --color-text-primary: var(--ink);
+  --color-text-secondary: #515b60;
+  --color-text-muted: #615e58;
+  --color-olive: var(--amber);
+  --color-olive-hover: #62371e;
+  --color-olive-soft: var(--mist);
 
   --color-clay: #9a6b4c;
   --color-clay-text: #7e5438;
 
   --color-border-subtle: #e5e0d6; /* 1px Crisp Warm Rule */
-  --color-border-strong: #191816;
+  --color-border-strong: var(--ink);
 
-  /* Global Font Scale System (scaled uniformly via html root font-size) */
-  --font-scale: 1;
+  /* Respect the browser’s default text size and zoom. */
   --font-size-base: 1.125rem; /* 18px all-ages crisp print base (per global-universal-uxui) */
   --font-size-meta: 0.875rem; /* 14px comfortable metadata */
   --font-size-sm: 1rem; /* 16px secondary UI & captions */
@@ -46,20 +62,5 @@
   /* Single Master Grid Rail */
   --container-max: 1260px;
   --radius-none: 0px;
-  --touch-target-min: 3rem;
-}
-
-html[data-font-scale="normal"] {
-  --font-scale: 1;
-  font-size: 100%;
-}
-
-html[data-font-scale="large"] {
-  --font-scale: 1.125;
-  font-size: 112.5%;
-}
-
-html[data-font-scale="xlarge"] {
-  --font-scale: 1.25;
-  font-size: 125%;
+  --touch-target-min: 48px;
 }

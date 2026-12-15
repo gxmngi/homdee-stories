@@ -24,7 +24,7 @@
 ## 4. Thailand PDPA Guardrails
 
 - [x] `/privacy` ระบุประเภทข้อมูลลงทะเบียน วัตถุประสงค์ ระยะเวลาที่ประกาศไว้ และสิทธิของเจ้าของข้อมูล
-- [x] `/privacy` ระบุ localStorage สำหรับขนาดตัวอักษรและตัวเลือกโหวต รวมทั้ง sessionStorage สำหรับ UTM / Content ID
+- [x] `/privacy` ระบุ localStorage สำหรับบทความที่บันทึกและตัวเลือกโหวต รวมทั้ง sessionStorage สำหรับ UTM / Content ID
 - [x] ฟอร์มแยกความยินยอมที่จำเป็นกับข่าวสารที่ไม่บังคับ ทั้งสองค่าเริ่มเป็น `false`; API ปฏิเสธเมื่อ `consentRequired` ไม่ใช่ `true`
 - [x] API ส่งค่า consent, `submittedAt` และ `policyVersion` ไปกับข้อมูลลงทะเบียนเมื่อเปิดใช้งาน
 - [x] attribution ใช้ sessionStorage; ไม่พบโค้ดติดตั้ง ad-tracking cookie หรือส่ง poll vote ไป server

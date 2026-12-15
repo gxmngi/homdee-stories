@@ -1,0 +1,6 @@
+interface:
+  display_name: "Web Quality · best-practices"
+  short_description: "Review best-practices for the requested route"
+  default_prompt: "$best-practices Review the requested page and report the evidence."
+policy:
+  allow_implicit_invocation: false

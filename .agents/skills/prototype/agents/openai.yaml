@@ -1,0 +1,6 @@
+interface:
+  display_name: "Prototype"
+  short_description: "Compare isolated design variants before choosing one"
+  default_prompt: "$prototype Compare two variants of the selected component in an isolated preview."
+policy:
+  allow_implicit_invocation: false

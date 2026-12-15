@@ -1,11 +1,11 @@
-import { preload } from "react-dom";
-import { HomeStudioIntro } from "@/components/motion/HomeStudioIntro";
-import { ToastMagazineHome } from "@/components/sections/ToastMagazineHome";
-import { BotanicalScentIndexSection } from "@/components/sections/BotanicalScentIndexSection";
-import { InteractiveOlfactoryPyramidSection } from "@/components/sections/InteractiveOlfactoryPyramidSection";
-import { ScentMemoryCommunitySection } from "@/components/sections/ScentMemoryCommunitySection";
-import { EditorialFeaturePairSection } from "@/components/sections/EditorialFeaturePairSection";
+import { BotanicalIndex } from "@/components/sections/BotanicalIndex";
+import Image from "next/image";
+import Link from "@/components/ui/NavigationLink";
 import { getAllArticles } from "@/lib/mdx";
+import { getArticleCover } from "@/lib/media";
+import { ArrowRight } from "lucide-react";
+import { ScentMemoryCommunitySection } from "@/components/sections/ScentMemoryCommunitySection";
+import { JournalHome, FeaturedStories } from "@/components/sections/JournalHome";
 import { buildPageMetadata, SITE_CONFIG } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -13,19 +13,61 @@ export const metadata = buildPageMetadata({
   description: SITE_CONFIG.tagline,
   path: "/",
 });
-
 export default function HomePage() {
-  preload("/videos/posters/hero-ritual-tea.jpg", { as: "image", fetchPriority: "high" });
-  const articles = getAllArticles();
-
+  const stories = getAllArticles().slice(0, 3);
   return (
     <>
-      <HomeStudioIntro />
-      <ToastMagazineHome articles={articles} />
-      <BotanicalScentIndexSection />
-      <InteractiveOlfactoryPyramidSection />
-      <ScentMemoryCommunitySection />
-      <EditorialFeaturePairSection />
+      <JournalHome />
+      <div className="journal-home">
+        <BotanicalIndex />
+        <FeaturedStories />
+        <section className="picks">
+          <header>
+            <h2>เรื่องล่าสุด</h2>
+            <Link href="/articles">
+              ดูทั้งหมด <ArrowRight />
+            </Link>
+          </header>
+          <div>
+            {stories.map(({ slug, title, excerpt }) => (
+              <Link key={slug} href={"/articles/" + slug}>
+                <div>
+                  <Image
+                    src={getArticleCover(slug).src}
+                    alt=""
+                    fill
+                    sizes="(max-width:700px) 100vw,60vw"
+                  />
+                </div>
+                <h3>{title}</h3>
+                <p>{excerpt}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+        <section className="invitation">
+          <div className="story-copy">
+            <span className="story-kicker" lang="en">
+              Scent Passport
+            </span>
+            <h2>
+              กลิ่นแบบไหน
+              <br />
+              ที่ทำให้คุณนึกถึงบ้าน
+            </h2>
+            <Link className="btn btn-primary" href="/quiz">
+              ลองตอบ 5 คำถาม <ArrowRight />
+            </Link>
+          </div>
+          <Image
+            src="/images/editorial/workshop-table-warm.jpg"
+            alt="ชามเซรามิกบนโต๊ะไม้"
+            width={900}
+            height={650}
+          />
+        </section>
+        <ScentMemoryCommunitySection />
+      </div>
     </>
   );
 }

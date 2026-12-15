@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
-import Link from "next/link";
+import { useEffect, useState, useTransition, type FormEvent } from "react";
+import Link, { NavigationIndicator } from "@/components/ui/NavigationLink";
 import { usePathname, useRouter } from "next/navigation";
 import { Menu, Search, X } from "lucide-react";
-import { FontScaleToggle } from "@/components/layout/FontScaleToggle";
 import { LineOaLink } from "@/components/ui/LineOaLink";
 import { WORKSHOP_ENABLED } from "@/lib/features";
 
@@ -22,6 +21,7 @@ export function SiteHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [isScrolled, setIsScrolled] = useState(false);
+  const [searchPending, startSearch] = useTransition();
 
   useEffect(() => {
     const onScroll = () => {
@@ -40,7 +40,9 @@ export function SiteHeader() {
   const handleSearchSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const trimmed = searchQuery.trim();
-    router.push(trimmed ? `/articles?q=${encodeURIComponent(trimmed)}` : "/articles");
+    startSearch(() => {
+      router.push(trimmed ? `/articles?q=${encodeURIComponent(trimmed)}` : "/articles");
+    });
     setMobileMenuOpen(false);
   };
 
@@ -53,10 +55,6 @@ export function SiteHeader() {
             <span className="sm:hidden">หอมดี มีเรื่องเล่า</span>
             <span className="hidden sm:inline">คลังความรู้เรื่องกลิ่นธรรมชาติและชีวิตประจำวัน</span>
           </p>
-
-          <div className="hidden shrink-0 sm:block">
-            <FontScaleToggle variant="dark-bar" />
-          </div>
         </div>
       </div>
 
@@ -144,9 +142,6 @@ export function SiteHeader() {
 
           {/* Mobile Controls (Strict >=48px Touch Targets) */}
           <div className="flex shrink-0 items-center gap-2 lg:hidden">
-            <div className="sm:hidden">
-              <FontScaleToggle variant="compact" />
-            </div>
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -162,7 +157,7 @@ export function SiteHeader() {
       </div>
 
       {/* Mobile Clean Navigation Drawer */}
-      {mobileMenuOpen && (
+      <div hidden={!mobileMenuOpen}>
         <div
           id="mobile-nav-drawer"
           className="fixed inset-0 top-[98px] z-50 overflow-y-auto bg-[#FCFBF8] lg:hidden"
@@ -206,10 +201,6 @@ export function SiteHeader() {
                   </Link>
                 ))}
               </nav>
-
-              <div className="border-t border-[#E5E0D6] pt-4">
-                <FontScaleToggle variant="light" />
-              </div>
             </div>
 
             <div className="mt-8 border-t border-[#E5E0D6] pt-5">
@@ -224,7 +215,8 @@ export function SiteHeader() {
             </div>
           </div>
         </div>
-      )}
+      </div>
+      {searchPending && <NavigationIndicator />}
     </header>
   );
 }

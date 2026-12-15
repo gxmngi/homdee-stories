@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { SaveStory } from "@/components/ui/SaveStory";
+import Link from "@/components/ui/NavigationLink";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { EditorialImage } from "@/components/ui/EditorialImage";
@@ -70,28 +71,11 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
 
-      <div className="mx-auto max-w-[1260px] px-6 pt-6 pb-20 md:px-12">
-        {/* Full Editorial Breadcrumb */}
-        <nav aria-label="เส้นทางหน้า" className="text-[0.875rem] text-[#5E5951]">
-          <Link href="/" className="transition-colors hover:text-[#191816]">
-            หน้าแรก
-          </Link>
-          <span aria-hidden="true" className="mx-2 text-[#D6D0C4]">
-            /
-          </span>
-          <Link href="/articles" className="transition-colors hover:text-[#191816]">
-            คลังเรื่องเล่า
-          </Link>
-          <span aria-hidden="true" className="mx-2 text-[#D6D0C4]">
-            /
-          </span>
-          <span className="text-[#191816]">{article.title}</span>
-        </nav>
-
-        {/* TOAST-Inspired Centered Editorial Header */}
-        <header className="mx-auto mt-10 mb-12 max-w-[780px] space-y-4 text-center">
-          <p className="font-serif text-[0.9375rem] font-medium text-[#191816]">หอมดี มีเรื่องเล่า</p>
-
+      <div className="mx-auto px-[var(--gutter)] pt-2 pb-20 sm:pt-6">
+        <Link href="/articles" className="inline-flex min-h-12 items-center">
+          ← คลังเรื่องเล่า
+        </Link>
+        <header className="mx-auto mt-2 mb-6 max-w-[880px] space-y-1 text-center sm:mt-4 sm:mb-8 sm:space-y-3">
           <time
             dateTime={article.publishedAt}
             className="block font-serif text-[0.9375rem] text-[#6B655C]"
@@ -99,7 +83,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
             {formatThaiEditorialDate(article.publishedAt)}
           </time>
 
-          <h1 className="pt-1 font-serif text-[1.9375rem] font-normal leading-[1.36] text-[#191816] sm:text-[2.375rem]">
+          <h1 className="pt-1 text-balance font-serif text-[1.9375rem] font-normal leading-[1.36] text-[#191816] sm:text-[2.375rem]">
             <ThaiPhrases text={article.title} />
           </h1>
 
@@ -111,15 +95,16 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
               {PILLAR_LABELS[article.pillar].series}
             </Link>
           </p>
+          <SaveStory slug={article.slug} />
         </header>
 
         {/* Lead Photography Anchor (Wider than Reading Column) */}
-        <div className="mx-auto mb-14 max-w-[1060px]">
+        <div className="mx-auto mb-7 max-w-[1440px] sm:mb-14">
           <EditorialImage
             photo={coverPhoto}
-            aspect="3/2"
+            aspect="16/9"
             priority
-            sizes="(max-width: 1060px) 100vw, 1060px"
+            sizes="(max-width: 1440px) 100vw, 1440px"
           />
         </div>
 
@@ -179,7 +164,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
           aria-label="เรื่องเล่าที่เกี่ยวข้อง"
           className="border-t border-[#E5E0D6] bg-[#F2EFE9] py-18 sm:py-22"
         >
-          <div className="mx-auto max-w-[1260px] space-y-10 px-6 md:px-12">
+          <div className="mx-auto space-y-10 px-[var(--gutter)]">
             <div className="flex items-baseline justify-between gap-4">
               <h2 className="font-serif text-[1.5rem] font-normal text-[#191816] sm:text-[1.75rem]">
                 {PILLAR_LABELS[article.pillar].series}

@@ -1,0 +1,128 @@
+.notice {
+  position: fixed;
+  z-index: 60;
+  inset-inline-start: 50%;
+  inset-block-end: calc(5rem + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-inline-size: calc(100% - 2rem);
+  padding: 0.55rem 1.1rem 0.55rem 0.8rem;
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-canvas);
+  box-shadow: 0 3px 12px #1c241e12;
+  color: var(--color-text-secondary);
+  visibility: hidden;
+  pointer-events: none;
+  translate: -50% 0;
+  animation: notice-in var(--notice-enter) var(--notice-ease) var(--notice-delay) both;
+}
+
+.label {
+  font-size: var(--font-size-meta);
+  line-height: 1.6;
+}
+
+.book {
+  position: relative;
+  flex: 0 0 2rem;
+  block-size: 1.125rem;
+  color: var(--color-olive);
+  perspective: 3rem;
+}
+
+.book::before,
+.book::after,
+.leaf {
+  position: absolute;
+  inset-block: 0;
+  box-sizing: border-box;
+  inline-size: 50%;
+  border: 1px solid currentColor;
+}
+
+.book::before,
+.book::after {
+  content: "";
+}
+
+.book::before {
+  inset-inline-start: 0;
+  border-radius: 1px 3px 0 1px;
+  background: var(--color-surface-warm);
+  transform: skewY(9deg);
+}
+
+.book::after,
+.leaf {
+  inset-inline-start: 50%;
+  border-radius: 3px 1px 1px 0;
+  transform: skewY(-9deg);
+}
+
+.book::after {
+  background: var(--color-surface-warm);
+}
+
+.leaf {
+  z-index: 1;
+  border-color: var(--color-clay);
+  background: var(--color-bg-canvas);
+  transform-origin: left center;
+  animation: turn-leaf var(--page-turn) var(--page-ease) var(--notice-delay) 3 both;
+}
+
+@keyframes notice-in {
+  from {
+    visibility: visible;
+    opacity: 0;
+    transform: translateY(0.25rem);
+  }
+
+  to {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes turn-leaf {
+  0%,
+  12% {
+    opacity: 1;
+    transform: rotateY(0deg) skewY(-9deg);
+  }
+
+  72% {
+    opacity: 1;
+    transform: rotateY(-180deg) skewY(-9deg);
+  }
+
+  88%,
+  100% {
+    opacity: 0;
+    transform: rotateY(-180deg) skewY(-9deg);
+  }
+}
+
+@media (min-width: 48rem) {
+  .notice {
+    inset-block-end: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice {
+    animation: notice-reveal 0s step-end var(--notice-delay) forwards;
+  }
+
+  .leaf {
+    animation: none;
+  }
+}
+
+@keyframes notice-reveal {
+  to {
+    visibility: visible;
+  }
+}

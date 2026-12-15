@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/NavigationLink";
 import { AnimatePresence, motion } from "motion/react";
 import { EDITORIAL_PHOTOS } from "@/lib/media";
 import { CALM_EASE, TAB_SPRING } from "@/lib/motion-tokens";

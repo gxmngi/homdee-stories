@@ -1,0 +1,6 @@
+interface:
+  display_name: "Homdee Visual Review"
+  short_description: "Review Homdee screens, motion and reader journeys"
+  default_prompt: "$homdee-visual-review ตรวจหน้าแรกกับ Quiz ในเบราว์เซอร์จริงทั้งโหมดปกติและลดการเคลื่อนไหว พร้อมหลักฐาน"
+policy:
+  allow_implicit_invocation: true
