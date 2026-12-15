@@ -16,7 +16,7 @@ export default function ArticlesPage() {
   const articles = getAllArticles();
 
   return (
-    <Container className="py-6 pb-20 space-y-6 sm:py-8 sm:pb-24">
+    <Container className="pt-4 pb-20 space-y-4 sm:space-y-6 sm:py-8 sm:pb-24">
       <header>
         <h1 className="archive-heading">
           <MaskedTextReveal immediate>คลังเรื่องเล่า</MaskedTextReveal>
@@ -25,7 +25,7 @@ export default function ArticlesPage() {
       <Suspense
         fallback={
           <div className="border-y border-[var(--color-border-subtle)] py-12 text-center text-[color:var(--color-text-secondary)]">
-            กำลังจัดเรียงคลังเรื่องเล่า...
+            กำลังเปิดคลังเรื่องเล่า…
           </div>
         }
       >

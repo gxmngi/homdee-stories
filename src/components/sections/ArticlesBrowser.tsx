@@ -1,7 +1,7 @@
 "use client";
 
 import { SaveStory, useSaved } from "@/components/ui/SaveStory";
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import Link from "@/components/ui/NavigationLink";
 import { useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
@@ -22,27 +22,33 @@ interface ArticlesBrowserProps {
   articles: ArticleSummary[];
 }
 
+function updateArchive(filters: { pillar?: ArticlePillar | "all"; q?: string }) {
+  const url = new URL(window.location.href);
+  if (filters.pillar === "all") url.searchParams.delete("pillar");
+  else if (filters.pillar) url.searchParams.set("pillar", filters.pillar);
+  if (filters.q === "") url.searchParams.delete("q");
+  else if (filters.q) url.searchParams.set("q", filters.q);
+  if (url.href === window.location.href) return;
+  if (filters.pillar) window.history.pushState(null, "", url);
+  else window.history.replaceState(null, "", url);
+}
+
 export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
   const searchParams = useSearchParams();
-  return <ArticleResults articles={articles} key={searchParams.toString()} />;
-}
-function ArticleResults({ articles }: ArticlesBrowserProps) {
-  const searchParams = useSearchParams();
-  useEffect(() => {
-    if (window.location.hash === "#article-search")
-      document.getElementById("article-search")?.focus();
-  }, []);
   const saved = useSaved();
   const onlySaved = searchParams.get("saved") === "1";
-  const initialPillarParam = searchParams.get("pillar");
-  const initialQueryParam = searchParams.get("q") ?? "";
-  const validInitialPillar: ArticlePillar | "all" =
-    initialPillarParam && (ARTICLE_PILLARS as readonly string[]).includes(initialPillarParam)
-      ? (initialPillarParam as ArticlePillar)
-      : "all";
-
-  const [selectedPillar, setSelectedPillar] = useState<ArticlePillar | "all">(validInitialPillar);
-  const [query, setQuery] = useState(initialQueryParam);
+  const selectedPillar =
+    ARTICLE_PILLARS.find((pillar) => pillar === searchParams.get("pillar")) ?? "all";
+  const query = searchParams.get("q") ?? "";
+  const search = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (window.location.hash === "#article-search") search.current?.focus();
+  }, [onlySaved]);
+  useEffect(() => {
+    const input = search.current;
+    if (input && input.value !== query)
+      input.value = new URLSearchParams(window.location.search).get("q") ?? "";
+  }, [query]);
   const prefersReducedMotion = useHydratedReducedMotion();
 
   const savedSlugs = new Set(saved.split(","));
@@ -79,65 +85,43 @@ function ArticleResults({ articles }: ArticlesBrowserProps) {
   }
 
   return (
-    <div className="space-y-14 library">
+    <div className="space-y-7 sm:space-y-12 library">
       {onlySaved && (
-        <div className="shelf-title">
+        <div className="shelf-title items-center">
           <strong>เรื่องที่บันทึก</strong>
-          <Link href="/articles">ดูทุกเรื่อง →</Link>
+          <Link href="/articles" className="inline-flex min-h-12 items-center">
+            ดูทุกเรื่อง →
+          </Link>
         </div>
       )}
 
-      <div className="flex flex-col justify-between gap-4 border-y border-[var(--color-border-subtle)] py-1.5 lg:flex-row lg:items-center lg:gap-6">
+      <div className="flex flex-col justify-between gap-2 border-y border-[var(--color-border-subtle)] py-1.5 lg:flex-row lg:items-center lg:gap-6">
         <div
           role="group"
           aria-label="กรองเรื่องเล่าตามหมวดหมู่"
-          className="flex flex-wrap items-center gap-x-4 sm:gap-x-7"
+          className="grid grid-cols-2 gap-x-3 sm:flex sm:flex-wrap sm:items-center sm:gap-x-7"
         >
-          <button
-            type="button"
-
-            aria-pressed={selectedPillar === "all"}
-            onClick={() => setSelectedPillar("all")}
-            className={`tactile-press relative min-h-12 shrink-0 whitespace-nowrap py-2 text-[0.9375rem] transition-colors ${
-              selectedPillar === "all"
-                ? "font-medium text-[color:var(--color-text-primary)]"
-                : "text-[color:var(--color-text-secondary)] hover:text-[color:var(--color-text-primary)]"
-            }`}
-          >
-            <span>ทั้งหมด ({matches.length})</span>
-            {selectedPillar === "all" && (
-              <motion.span
-                layoutId="archive-series-underline"
-                transition={prefersReducedMotion ? { duration: 0 } : TAB_SPRING}
-                className="absolute right-0 bottom-0 left-0 h-[1.5px] bg-[var(--color-border-strong)]"
-              />
-            )}
-          </button>
-
-          {ARTICLE_PILLARS.map((pillar) => {
-            const count = matches.filter((a) => a.pillar === pillar).length;
+          {(["all", ...ARTICLE_PILLARS] as const).map((pillar) => {
+            const count =
+              pillar === "all" ? matches.length : matches.filter((a) => a.pillar === pillar).length;
+            const label = pillar === "all" ? "ทั้งหมด" : PILLAR_LABELS[pillar].series;
             const active = selectedPillar === pillar;
             return (
               <button
                 key={pillar}
                 type="button"
-
                 aria-pressed={active}
-                onClick={() => setSelectedPillar(pillar)}
-                className={`tactile-press relative min-h-12 shrink-0 whitespace-nowrap py-2 text-[0.9375rem] transition-colors ${
-                  active
-                    ? "font-medium text-[color:var(--color-text-primary)]"
-                    : "text-[color:var(--color-text-secondary)] hover:text-[color:var(--color-text-primary)]"
-                }`}
+                onClick={() => updateArchive({ pillar })}
+                className="tactile-press relative min-h-12 min-w-0 py-2 text-left text-base leading-relaxed text-balance text-[color:var(--color-text-secondary)] transition-colors hover:text-[color:var(--sea)] aria-pressed:font-medium aria-pressed:text-[color:var(--sea)]"
               >
                 <span>
-                  {PILLAR_LABELS[pillar].series} ({count})
+                  {label}&nbsp;({count})
                 </span>
                 {active && (
                   <motion.span
                     layoutId="archive-series-underline"
                     transition={prefersReducedMotion ? { duration: 0 } : TAB_SPRING}
-                    className="absolute right-0 bottom-0 left-0 h-[1.5px] bg-[var(--color-border-strong)]"
+                    className="absolute right-0 bottom-0 left-0 h-[1.5px] bg-current"
                   />
                 )}
               </button>
@@ -145,7 +129,7 @@ function ArticleResults({ articles }: ArticlesBrowserProps) {
           })}
         </div>
 
-        <div className="relative w-full pb-2 lg:w-72 lg:pb-0">
+        <div className="relative w-full lg:w-72 lg:shrink-0">
           <label htmlFor="article-search" className="sr-only">
             ค้นหาบทความภาษาไทย
           </label>
@@ -156,10 +140,13 @@ function ArticleResults({ articles }: ArticlesBrowserProps) {
           <input
             id="article-search"
             type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder={onlySaved ? "ค้นหาในเรื่องที่บันทึก" : "ค้นหาเรื่องเล่า…"}
-            className="min-h-12 w-full border-b border-[var(--color-border-strong)] bg-transparent py-2 pr-2 pl-7 text-[length:var(--font-size-sm)] text-[color:var(--color-text-primary)] placeholder:text-[color:var(--color-text-muted)] focus:outline-none"
+            name="q"
+            autoComplete="off"
+            ref={search}
+            defaultValue={query}
+            onChange={(event) => updateArchive({ q: event.target.value })}
+            placeholder={onlySaved ? "ค้นหาในเรื่องที่บันทึก…" : "ค้นหาเรื่องเล่า เช่น กลิ่นไม้…"}
+            className="min-h-12 w-full border-b border-[var(--color-border-strong)] bg-transparent py-2 pr-2 pl-7 text-[length:var(--font-size-sm)] text-[color:var(--color-text-primary)] placeholder:text-[color:var(--color-text-muted)]"
           />
         </div>
       </div>
@@ -182,10 +169,7 @@ function ArticleResults({ articles }: ArticlesBrowserProps) {
               </p>
               <button
                 type="button"
-                onClick={() => {
-                  setQuery("");
-                  setSelectedPillar("all");
-                }}
+                onClick={() => updateArchive({ pillar: "all", q: "" })}
                 className="editorial-link tactile-press text-[length:var(--font-size-sm)]"
               >
                 ล้างตัวกรอง
@@ -222,12 +206,12 @@ function ArticleResults({ articles }: ArticlesBrowserProps) {
                         </Link>
                       </h2>
 
-                      <p className="text-[1.0625rem] font-normal leading-[1.82] text-[color:var(--color-text-secondary)]">
+                      <p className="text-[length:var(--font-size-base)] font-normal leading-[1.82] text-[color:var(--color-text-secondary)]">
                         {article.excerpt}
                       </p>
                     </div>
 
-                    <div className="flex items-baseline justify-between gap-3 border-t border-[var(--color-border-subtle)]/70 pt-3">
+                    <div className="flex flex-wrap items-baseline justify-between gap-3 border-t border-[var(--color-border-subtle)]/70 pt-3">
                       <span className="text-[0.875rem] text-[color:var(--color-text-secondary)]">
                         {PILLAR_LABELS[article.pillar].series}
                       </span>

@@ -7,7 +7,7 @@ import { motion } from "motion/react";
 import { LineOaLink } from "@/components/ui/LineOaLink";
 import { ThaiPhrases } from "@/components/ui/ThaiText";
 import { WORKSHOP_ENABLED } from "@/lib/features";
-import { CALM_EASE } from "@/lib/motion-tokens";
+import { CALM_EASE, DURATION } from "@/lib/motion-tokens";
 import { useHydratedReducedMotion } from "@/components/motion/useHydratedReducedMotion";
 import {
   calculateScentTone,
@@ -20,7 +20,7 @@ export function ScentQuizFlow() {
   const [stepIndex, setStepIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, ScentToneId>>({});
   const [completedTone, setCompletedTone] = useState<ScentToneId | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copying" | "copied" | "failed">("idle");
   const prefersReducedMotion = useHydratedReducedMotion();
 
   const panel = useRef<HTMLElement>(null);
@@ -50,29 +50,28 @@ export function ScentQuizFlow() {
     setAnswers({});
     setStepIndex(0);
     setCompletedTone(null);
-    setCopied(false);
+    setCopyStatus("idle");
   };
 
-  const handleCopyResult = async (tone: ScentToneId) => {
-    const profile = SCENT_PROFILES[tone];
+  const handleCopyResult = async (summary: string) => {
+    const result = panel.current;
+    setCopyStatus("copying");
+    try {
+      await navigator.clipboard.writeText(summary);
+      if (panel.current === result) setCopyStatus("copied");
+    } catch {
+      if (panel.current === result) setCopyStatus("failed");
+    }
+  };
+
+  if (completedTone) {
+    const profile = SCENT_PROFILES[completedTone];
     const summary = [
       `Scent Passport — หอมดี มีเรื่องเล่า (Homdee Stories)`,
       `โทนกลิ่นที่เหมาะกับฉัน: ${profile.nameEn} (${profile.nameTh})`,
       `บุคลิกกลิ่น: ${profile.subtitle}`,
       `แนวทางจัดบรรยากาศบ้าน: ${profile.homeAtmosphere}`,
     ].join("\n");
-
-    try {
-      await navigator.clipboard.writeText(summary);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 3000);
-    } catch {
-      setCopied(false);
-    }
-  };
-
-  if (completedTone) {
-    const profile = SCENT_PROFILES[completedTone];
 
     return (
       <motion.div
@@ -158,10 +157,11 @@ export function ScentQuizFlow() {
 
             <button
               type="button"
-              onClick={() => handleCopyResult(completedTone)}
+              disabled={copyStatus === "copying"}
+              onClick={() => handleCopyResult(summary)}
               className="editorial-link text-[length:var(--font-size-sm)]"
             >
-              {copied ? "คัดลอกผลลัพธ์เรียบร้อยแล้ว" : "คัดลอกบัตรผลลัพธ์"}
+              คัดลอกบัตรผลลัพธ์
             </button>
 
             <button
@@ -171,6 +171,20 @@ export function ScentQuizFlow() {
             >
               ทำแบบสำรวจอีกครั้ง
             </button>
+            <p role="status" aria-live="polite" className="w-full text-base empty:sr-only">
+              {copyStatus === "copied" && "คัดลอกผลลัพธ์แล้ว"}
+              {copyStatus === "failed" && "คัดลอกไม่สำเร็จ ลองเลือกข้อความด้านล่างแล้วคัดลอกเอง"}
+            </p>
+            {copyStatus === "failed" && (
+              <textarea
+                aria-label="ข้อความผลสำรวจสำหรับคัดลอก"
+                className="w-full rounded border border-[var(--sea)] p-3 text-base"
+                readOnly
+                rows={5}
+                value={summary}
+                onFocus={(event) => event.currentTarget.select()}
+              />
+            )}
           </div>
         </section>
 
@@ -190,8 +204,6 @@ export function ScentQuizFlow() {
   }
 
   if (!currentQuestion) return null;
-
-  const progressPercent = Math.round(((stepIndex + 1) / totalQuestions) * 100);
 
   return (
     <section
@@ -233,8 +245,8 @@ export function ScentQuizFlow() {
             className="h-px w-full bg-[var(--color-border-subtle)]"
           >
             <div
-              className="h-[2px] motion-safe:transition-[width] duration-400 ease-out"
-              style={{ width: `${progressPercent}%` }}
+              className="h-[2px] origin-left motion-safe:transition-transform duration-300 ease-out"
+              style={{ transform: `scaleX(${(stepIndex + 1) / totalQuestions})` }}
             />
           </div>
         </div>
@@ -243,7 +255,7 @@ export function ScentQuizFlow() {
           key={currentQuestion.id}
           initial={prefersReducedMotion || stepIndex === 0 ? false : { opacity: 0.6, y: 5 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: CALM_EASE }}
+          transition={{ duration: prefersReducedMotion ? 0 : DURATION.question, ease: CALM_EASE }}
           className="space-y-3 sm:space-y-6"
         >
           <h2 id="scent-question" className="text-balance">
@@ -266,7 +278,7 @@ export function ScentQuizFlow() {
                   }`}
                 >
                   <span className="block space-y-0.5">
-                    <span className="block text-balance font-medium text-[color:var(--color-text-primary)] transition-colors group-hover:text-[color:var(--color-olive)]">
+                    <span className="block text-balance font-medium text-[color:var(--ink)] transition-colors group-hover:text-[color:var(--sea)]">
                       <ThaiPhrases text={option.label} />
                     </span>
                     <span className="block text-[length:var(--font-size-sm)] text-[color:var(--color-text-secondary)]">
