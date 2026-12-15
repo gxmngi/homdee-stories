@@ -12,10 +12,10 @@ Warm editorial photography, tactile materials, quiet ink-blue Thai lettering and
 
 ## Working palette and type
 
-- Opening background #F9F6F1, heading ink #192D39, blue #335E77 and opening mist #DFEBF1. The lower journal uses ink #203540 and mist #DCE7EB. Other editorial pages may use the #FCFBF8 canvas. Check computed styles in src/styles/journal.css and src/styles/tokens.css before changing tokens.
+- Use cream #F9F6F1, ink #192D39, sea #335E77 and mist #DFEBF1 across the journal. See [the design system](docs/DESIGN_SYSTEM.md) for implementation and review.
 - Manrope and Anuphan carry the current masthead and UI. Preserve looped Thai body type, Noto Serif Thai for reading accents and Newsreader for Latin botanical names. Inspect upper and lower marks at all three font scales. Aim for 48 CSS px interactive areas where practical.
 - Use a physical source for each scent. Citrus peel and glazed ceramic, jasmine and soft light, grain and late sunlight, fresh mint and water. Keep an uncluttered area near copy. Check [image credits](docs/IMAGE_CREDITS.md) before publishing.
 
 ## Motion
 
-A single continuous opening. The image establishes the scene, the Thai title resolves in groups, then supporting text and quiet notes appear. The current sequence settles around 2.3 seconds. Keep the CTA operable throughout. In reduced motion use restrained opacity changes without zoom or travel. Skip redundant transitions on hash links. Keep the lower video controls independent. Compare reloads in the actual viewing browser, including reduced motion and slow image loading. Keep test controls and alternate layouts out of production.
+A single continuous opening. The image establishes the scene, the Thai title resolves in groups, then supporting text and quiet notes appear. The current sequence settles around 1.9 seconds. Keep the CTA operable throughout. In reduced motion use restrained opacity changes without zoom or travel. Skip redundant transitions on hash links. Keep the lower video controls independent. Compare reloads in the actual viewing browser, including reduced motion and slow image loading. Keep test controls and alternate layouts out of production.
