@@ -2,89 +2,102 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "@/components/ui/NavigationLink";
-import { ArrowUpRight, Plus, Minus } from "lucide-react";
-const names = ["Citrus", "Floral", "Woody", "Herbal"] as const;
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 const families = [
-  [
-    "ซิตรัส",
-    "เปลือกส้มที่เพิ่งปอก ให้กลิ่นสดใสอมขมเล็กน้อย ลองสังเกตว่ากลิ่นเปลี่ยนไปอย่างไรเมื่อวางทิ้งไว้",
-    "understanding-natural-scent-notes",
-  ],
-  [
-    "ดอกไม้",
-    "กลิ่นหวานนวลของมะลิในเช้าวันใหม่ บางเบาใกล้หน้าต่าง แต่ชัดขึ้นเมื่ออยู่ในห้องเล็ก",
-    "shared-home-scent-etiquette",
-  ],
-  [
-    "เนื้อไม้",
-    "กลิ่นแห้งอุ่นของไม้จันทน์ ชวนให้นึกถึงชั้นหนังสือและแสงบ่ายที่พาดผ่านพื้นไม้",
-    "afternoon-reading-corner-atmosphere",
-  ],
-  [
-    "สมุนไพร",
-    "ความเขียวเย็นของใบสะระแหน่ตัดกับกลิ่นอุ่นของชา ลองแยกกลิ่นใบสดออกจากกลิ่นที่ค้างในถ้วย",
-    "essential-oil-vs-fragrance-oil",
-  ],
+  {
+    name: "citrus",
+    label: "ซิตรัส",
+    icon: "/story/0.webp",
+    alt: "ส้มและผิวส้ม",
+    note: "เปลือกส้มที่เพิ่งปอก ให้กลิ่นสดใสอมขมเล็กน้อย ลองสังเกตว่ากลิ่นเปลี่ยนไปอย่างไรเมื่อวางทิ้งไว้",
+    slug: "understanding-natural-scent-notes",
+  },
+  {
+    name: "floral",
+    label: "ดอกไม้",
+    icon: "/story/1.webp",
+    alt: "ดอกมะลิ",
+    note: "กลิ่นหวานนวลของมะลิในเช้าวันใหม่ บางเบาใกล้หน้าต่าง แต่ชัดขึ้นเมื่ออยู่ในห้องเล็ก",
+    slug: "shared-home-scent-etiquette",
+  },
+  {
+    name: "woody",
+    label: "เนื้อไม้",
+    icon: "/story/2.webp",
+    alt: "ไม้จันทน์",
+    note: "กลิ่นแห้งอุ่นของไม้จันทน์ ชวนให้นึกถึงชั้นหนังสือและแสงบ่ายที่พาดผ่านพื้นไม้",
+    slug: "afternoon-reading-corner-atmosphere",
+  },
+  {
+    name: "herbal",
+    label: "สมุนไพร",
+    icon: "/story/3.webp",
+    alt: "ใบสะระแหน่",
+    note: "ความเขียวเย็นของใบสะระแหน่ตัดกับกลิ่นอุ่นของชา ลองแยกกลิ่นใบสดออกจากกลิ่นที่ค้างในถ้วย",
+    slug: "essential-oil-vs-fragrance-oil",
+  },
 ] as const;
 
-function Specimen({ index }: { index: number }) {
-  return (
-    <Image
-      src={"/story/" + names[index]!.toLowerCase() + ".webp"}
-      width={623}
-      height={623}
-      alt={["ผิวส้ม", "ดอกมะลิ", "ไม้จันทน์", "ใบสะระแหน่"][index] ?? ""}
-    />
-  );
-}
 export function BotanicalIndex() {
-  const [{ active, expanded }, setSelection] = useState({ active: 0, expanded: true });
+  const [active, setActive] = useState<number | null>(null);
   return (
     <section id="scent-index" aria-label="สารบัญกลิ่น">
-      <div>
-        <h2>สารบัญกลิ่น</h2>
-        {families.map(([label, note, slug], i) => {
-          const open = expanded && i === active;
-          return (
-            <div className="entry" key={label}>
-              <button
-                aria-expanded={open}
-                aria-controls={"note-" + i}
-                onClick={(event) => {
-                  const row = event.currentTarget;
-                  setSelection({ active: i, expanded: !open });
-                  requestAnimationFrame(() => {
-                    if (row.getBoundingClientRect().top < 0)
-                      row.scrollIntoView({ block: "start", behavior: "instant" });
-                  });
-                }}
-              >
-                <small>0{i + 1}</small>
-                {label}
-                <i>{names[i]}</i>
-                {open ? <Minus /> : <Plus />}
-              </button>
-              <div id={"note-" + i} hidden={!open}>
-                <Specimen index={i} />
-                <p>{note}</p>
-                <Link href={"/articles/" + slug}>
-                  อ่านเรื่องที่เกี่ยวข้อง <ArrowUpRight />
-                </Link>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-      <div aria-hidden="true" className="grid">
-        {names.map((name, i) => (
-          <div
+      <h2 className="sr-only">สารบัญกลิ่น</h2>
+      <div className="scent-tiles">
+        {families.map(({ name, label, icon }, i) => (
+          <button
             key={name}
-            className={`col-start-1 row-start-1 motion-safe:transition-opacity motion-safe:duration-500 ${active === i ? "z-10 opacity-100" : "opacity-0"}`}
+            type="button"
+            aria-expanded={active === i}
+            aria-controls={"note-" + name}
+            onClick={() => {
+              if (active === i) return setActive(null);
+              setActive(i);
+              requestAnimationFrame(() => {
+                const panel = document.getElementById("note-" + name);
+                if (panel && panel.getBoundingClientRect().bottom > window.innerHeight)
+                  panel.scrollIntoView({ block: "nearest" });
+              });
+            }}
           >
-            <Specimen index={i} />
-          </div>
+            <Image
+              src={icon}
+              width={400}
+              height={400}
+              sizes="(max-width: 700px) 30vw, 14vw"
+              alt=""
+            />
+            <span>
+              {label}
+              <ArrowRight aria-hidden="true" />
+            </span>
+          </button>
         ))}
       </div>
+      {families.map(({ name, label, alt, note, slug }, i) => (
+        <div key={name} id={"note-" + name} hidden={active !== i} className="scent-note">
+          {active === i && (
+            <>
+              <Image
+                src={"/story/" + name + ".webp"}
+                alt={alt}
+                width={623}
+                height={623}
+                sizes="(max-width: 700px) 100vw, 38vw"
+              />
+              <div>
+                <h3>
+                  {label} <i lang="en">{name}</i>
+                </h3>
+                <p>{note}</p>
+                <Link href={"/articles/" + slug}>
+                  อ่านเรื่องที่เกี่ยวข้อง <ArrowUpRight aria-hidden="true" />
+                </Link>
+              </div>
+            </>
+          )}
+        </div>
+      ))}
     </section>
   );
 }

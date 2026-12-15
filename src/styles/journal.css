@@ -485,15 +485,13 @@ body:has(dialog[open]) {
 .journal-home {
   .picks,
   .invitation,
-  #scent-community,
-  #scent-index {
+  #scent-community {
     margin-top: var(--space);
   }
-  .picks,
-  #scent-index {
+  .picks {
     margin-inline: 2cqw;
   }
-  :is(.picks, .invitation, #scent-index) h2 {
+  :is(.picks, .invitation) h2 {
     font: 550 clamp(2rem, 3.7cqw, 5rem)/1.35 var(--display);
     letter-spacing: -0.03em;
   }
@@ -596,73 +594,122 @@ body:has(dialog[open]) {
 }
 
 .journal-home #scent-index {
-  scroll-margin-top: 24px;
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 8cqw;
-  align-items: center;
-  h2 {
-    margin-bottom: 0.8em;
-  }
-  .entry {
-    border-top: 1px solid #c6c6bc;
-  }
-  .entry:last-child {
-    border-bottom: 1px solid #c6c6bc;
-  }
-  button,
-  a {
-    display: flex;
-    align-items: center;
-    gap: 0.7em;
-    min-height: 48px;
+  --tile-gap: clamp(10px, 1.25cqw, 24px);
+  scroll-margin-top: 16px;
+  margin-top: clamp(16px, 1.6cqw, 32px);
+  .scent-tiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--tile-gap);
   }
   button {
+    background: #f1ede6;
+    border-radius: clamp(14px, 1.45cqw, 26px);
+    padding: 0 clamp(14px, 1.7cqw, 32px) clamp(12px, 1.25cqw, 24px);
+    isolation: isolate;
+    color: var(--ink);
+    font: 550 clamp(1rem, 1.4cqw, 1.375rem)/1.5 var(--display);
+  }
+  button img {
+    margin: 0 auto;
+    width: clamp(106px, 13cqw, 220px);
+    mix-blend-mode: multiply;
+    filter: saturate(0.76);
+    transition: transform 0.65s var(--ease);
+  }
+  span {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  span svg {
+    width: 1.94em;
+    height: 1.94em;
+    padding: 0.43em;
+    border-radius: 50%;
+    background: #e6dfd4;
+    transition:
+      transform var(--reveal) var(--ease),
+      background-color var(--feedback),
+      color var(--feedback);
+  }
+  button:is(:focus-visible, [aria-expanded="true"]) svg {
+    background: var(--sea);
+    color: var(--cream);
+    transform: rotate(90deg);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    button:hover img {
+      transform: translateY(-3px) scale(1.05);
+    }
+    button:hover svg {
+      background: var(--sea);
+      color: var(--cream);
+    }
+  }
+  .scent-note:not([hidden]) {
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    align-items: center;
+    gap: 5cqw;
+    margin-top: var(--tile-gap);
+    scroll-margin-block: 20px;
+    background: var(--color-surface-primary);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .scent-note img {
     width: 100%;
-    padding: 0.7em 0;
-    font: 500 clamp(22px, 2.1cqw, 42px)/1.45 var(--display);
-  }
-  button:hover,
-  button[aria-expanded="true"],
-  a {
-    color: var(--sea);
-  }
-  small {
-    font-size: 0.55em;
-  }
-  i {
-    font-size: 0.88em;
-    margin-left: auto;
-  }
-  svg {
-    width: 0.9em;
-  }
-  p {
-    max-width: 32em;
-    line-height: 1.8;
-  }
-  a {
-    margin: 6px 0 18px;
-    width: fit-content;
-    font-weight: 600;
-  }
-  img {
-    width: 100%;
-    border-radius: var(--radius-photo);
+    height: 100%;
+    max-height: 380px;
     object-fit: cover;
   }
-  .entry img {
-    display: none;
+  .scent-note > div {
+    padding: 24px 24px 24px 0;
   }
-  @container (max-width: 700px) {
-    display: block;
-    > div:last-child {
-      display: none;
+  h3 {
+    font: 550 clamp(1.5rem, 2.25cqw, 2.5rem)/1.5 var(--display);
+  }
+  i {
+    text-transform: capitalize;
+    font-size: 0.9em;
+    margin-left: 0.3em;
+  }
+  p {
+    margin-block: 12px;
+    max-width: 34em;
+    line-height: 1.8;
+    font-family: var(--font-sans);
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--touch-target-min);
+    color: var(--sea);
+    font-weight: 600;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  @container (max-width:700px) {
+    .scent-tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .entry img {
-      display: block;
-      aspect-ratio: 1.85;
-      margin-bottom: 16px;
+    button img {
+      width: clamp(96px, 28cqw, 150px);
+    }
+    .scent-note:not([hidden]) {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .scent-note img {
+      height: clamp(130px, 42cqw, 230px);
+    }
+    .scent-note > div {
+      padding: 18px;
     }
   }
 }
@@ -788,7 +835,7 @@ body:has(dialog[open]) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .journal-home :is(.caption > div, #scent-index img),
+  .journal-home :is(.caption > div, .scent-note:not([hidden])),
   .quiz-scene img {
     animation: section-rise 0.54s var(--ease) backwards;
   }
@@ -809,7 +856,7 @@ body:has(dialog[open]) {
       color 0.24s;
   }
   @supports (animation-timeline: view()) {
-    .journal-home :is(.picks, .invitation, #scent-index) {
+    .journal-home :is(.picks, .invitation) {
       animation: section-rise linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 20%;
@@ -829,7 +876,7 @@ body:has(dialog[open]) {
 }
 
 .journal-home #featured {
-  margin-top: var(--space);
+  margin-top: clamp(16px, 1.6cqw, 32px);
 }
 .journal-header,
 .journal-opening {
