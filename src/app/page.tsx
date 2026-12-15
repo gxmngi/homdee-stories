@@ -53,7 +53,7 @@ export default function HomePage() {
               <br />
               ที่ทำให้คุณนึกถึงบ้าน
             </h2>
-            <Link className="pill" href="/quiz">
+            <Link className="btn btn-primary pill" href="/quiz">
               ลองตอบ 5 คำถาม <ArrowRight />
             </Link>
           </div>

@@ -1,27 +1,11 @@
 "use client";
 import candle from "../../../public/story/hero.webp";
 import Image from "next/image";
+import { CALM_EASE, DURATION } from "@/lib/motion-tokens";
 import Link from "@/components/ui/NavigationLink";
 import { useState, useEffect, useRef, type HTMLAttributes } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, Leaf, Pause, Play } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
-
-function RollingLabel({ text, arrow = true }: { text: string; arrow?: boolean }) {
-  return (
-    <>
-      <span className="roll-label">
-        <span>{text}</span>
-        <span aria-hidden="true">{text}</span>
-      </span>
-      {arrow && (
-        <span className="roll-icon" aria-hidden="true">
-          <ArrowRight />
-          <ArrowRight />
-        </span>
-      )}
-    </>
-  );
-}
 
 function JournalTitle() {
   return (
@@ -32,7 +16,7 @@ function JournalTitle() {
       ].map((line, row) => (
         <span className="title-line" key={row} aria-hidden="true">
           {line.map((word, i) => (
-            <span key={word} style={{ animationDelay: row * 305 + i * 76 + "ms" }}>
+            <span key={word} style={{ animationDelay: row * 285 + i * 56 + "ms" }}>
               {word}
             </span>
           ))}
@@ -153,7 +137,7 @@ function Scene({
           initial={
             reduced
               ? false
-              : { transform: "translate3d(" + dir * 4 + "%,0,0) scale(1.05)", opacity: 0 }
+              : { transform: "translate3d(" + dir * 3 + "%,0,0) scale(1.065)", opacity: 0 }
           }
           animate={{ transform: "translate3d(0%,0,0) scale(1)", opacity: 1 }}
           exit="out"
@@ -163,7 +147,7 @@ function Scene({
               opacity: 0,
             }),
           }}
-          transition={{ duration: reduced ? 0 : 0.58, ease: [0.32, 0.06, 0.16, 1] }}
+          transition={{ duration: reduced ? 0 : DURATION.slide, ease: CALM_EASE }}
         >
           <Image
             unoptimized
@@ -175,6 +159,7 @@ function Scene({
           />
           {banner && index > 0 && !reduced && (
             <video
+              aria-hidden="true"
               ref={video}
               muted
               loop
@@ -221,26 +206,26 @@ export function JournalHome() {
           <div className="eyebrow">บันทึกกลิ่นธรรมชาติ</div>
           <JournalTitle />
           <p>
-            จากเปลือกส้มในมือ ถึงกลิ่นไม้ในบ้าน
+            จากเปลือกส้มในมือ <span className="thai-phrase">ถึงกลิ่นไม้ในบ้าน</span>
             <br />
             ชวนสังเกตกลิ่นเล็ก ๆ ในแต่ละวัน
           </p>
           <div className="actions">
-            <Link className="pill" href="/articles">
-              <RollingLabel text="เลือกเรื่องอ่าน" />
+            <Link className="btn btn-primary pill" href="/articles">
+              เลือกเรื่องอ่าน <ArrowRight aria-hidden="true" />
             </Link>
-            <Link className="pill outline" href="/quiz">
-              <RollingLabel text="ทำ Quiz" arrow={false} />
+            <Link className="btn pill" href="/quiz">
+              ทำ Quiz
             </Link>
           </div>
           <a className="index-jump" href="#scent-index">
             สำรวจ 4 ตระกูลกลิ่น ↓
           </a>
         </div>
-        <aside className="season">
-          <Link href={"/articles/" + hero.item.slug} aria-live="polite" key={hero.index}>
+        <aside className="season" aria-live="polite" aria-atomic="true">
+          <Link href={"/articles/" + hero.item.slug}>
             <Image width={72} height={72} src={"/story/" + hero.item.icon + ".webp"} alt="" />
-            <div>
+            <div key={hero.index}>
               เรื่องเด่น<strong>{hero.item.heading}</strong>
               <span>อ่านเรื่องนี้ ↗</span>
             </div>

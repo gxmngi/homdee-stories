@@ -10,8 +10,8 @@
   --color-stone: var(--color-text-secondary);
   --color-rule: var(--color-border-subtle);
 
-  --color-olive: var(--color-olive);
-  --color-clay: var(--color-clay);
+  --color-olive: var(--amber);
+  --color-clay: #9a6b4c;
 
   --font-sans: var(--font-ibm-plex-sans-thai-looped), "Sarabun", sans-serif;
   --font-serif: var(--font-newsreader), var(--font-noto-serif-thai), Georgia, serif;
@@ -69,7 +69,7 @@
     letter-spacing: 0;
     word-break: keep-all;
     line-break: strict;
-    text-wrap: pretty;
+    text-wrap: balance;
   }
 
   h1,
@@ -111,7 +111,7 @@
 .editorial-link {
   position: relative;
   display: inline-flex;
-  min-height: 3rem;
+  min-height: var(--touch-target-min);
   align-items: center;
   gap: 0.5rem;
   color: var(--color-text-primary);
@@ -135,11 +135,11 @@
 }
 
 .editorial-link:hover {
-  color: var(--color-olive);
+  color: var(--amber);
 }
 
 .editorial-link:hover::after {
-  background-color: var(--color-olive);
+  background-color: var(--amber);
   transform: scaleX(0.42);
   transform-origin: left center;
 }
@@ -147,7 +147,7 @@
 /* Tactile physical press feedback for buttons & controls */
 .tactile-press {
   transition:
-    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform var(--press) var(--ease),
     background-color 220ms ease,
     border-color 220ms ease,
     color 220ms ease,
@@ -158,43 +158,60 @@
   transform: scale(0.985);
 }
 
-/* One sitewide button. Secondary actions use .editorial-link. */
 .btn {
   display: inline-flex;
-  min-height: 3rem;
+  min-height: var(--touch-target-min);
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   padding: 0.75rem 1.75rem;
-  border: 1px solid #191816;
+  border: 1px solid var(--sea);
+  border-radius: var(--radius-control);
+  font-family: var(--display);
   background: transparent;
-  color: #191816;
-  font-size: 0.9375rem;
+  color: var(--sea);
+  font-size: 1rem;
   font-weight: 500;
   letter-spacing: 0;
   line-height: 1.4;
   text-decoration: none;
   cursor: pointer;
   transition:
-    background-color 200ms ease,
-    color 200ms ease,
-    border-color 200ms ease;
+    transform var(--press) var(--ease),
+    background-color var(--feedback) var(--ease),
+    color var(--feedback) var(--ease),
+    border-color var(--feedback) var(--ease);
 }
 
-.btn:hover {
-  background: #191816;
+@media (prefers-reduced-motion: no-preference) {
+  .btn svg {
+    transition: transform var(--feedback) var(--ease);
+  }
+  .btn:is(:hover, :focus-visible) svg {
+    transform: translateX(3px);
+  }
+  .btn:not(:disabled):active {
+    transform: scale(0.985);
+  }
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn:not(:disabled):hover {
+  background: var(--ink);
   color: #fcfbf8;
 }
 
 .btn-primary {
-  background: #1c241e;
-  border-color: #1c241e;
+  background: var(--sea);
+  border-color: var(--sea);
   color: #fcfbf8;
 }
 
-.btn-primary:hover {
-  background: #465645;
-  border-color: #465645;
+.btn-primary:not(:disabled):hover {
+  background: var(--ink);
+  border-color: var(--ink);
   color: #fcfbf8;
 }
 
@@ -205,7 +222,7 @@
 
 .btn-ghost:hover {
   background: #f2efe9;
-  color: #191816;
+  color: var(--ink);
 }
 
 /* Luxury Upward Curtain-Fill Button */
@@ -224,9 +241,9 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-color: var(--curtain-fill, #191816);
+  background-color: var(--curtain-fill, var(--ink));
   transform: translateY(101%);
-  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform var(--reveal) var(--ease);
 }
 
 .btn-curtain:hover::before,
@@ -254,9 +271,8 @@
 
 /* Accessible high-contrast focus ring */
 :focus-visible {
-  outline: 2px solid var(--color-olive);
+  outline: 2px solid var(--focus-color, var(--amber));
   outline-offset: 3px;
-  border-radius: 0px;
 }
 
 /* Luminous natural botanical film grading (per sensory-olfactory-storytelling) */

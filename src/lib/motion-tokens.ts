@@ -22,6 +22,8 @@ export const PROGRESS_SPRING = {
 
 export const DURATION = {
   micro: 0.18,
+  slide: 0.68,
+  question: 0.26,
   gentle: 0.42,
   hero: 0.55,
   slow: 0.6,
