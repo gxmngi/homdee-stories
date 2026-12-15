@@ -30,7 +30,7 @@ homdee-stories/
     ├── app/                # App Router segments (layout, home, articles, quiz, workshop, about, privacy)
     ├── components/
     │   ├── ui/             # Accessible primitives (Button, Container, Card, etc.)
-    │   ├── layout/         # SiteHeader (with font-scale toggle), SiteFooter (with Disclosure), Providers
+    │   ├── layout/         # JournalHeader, SiteFooter (with Disclosure), Providers
     │   ├── motion/         # CalmMotionProvider, FadeIn, RevealSection
     │   └── sections/       # Editorial page sections (built in Phase 2+)
     ├── lib/                # mdx.ts, attribution.ts, seo.ts, fonts.ts, motion-tokens.ts
@@ -40,6 +40,6 @@ homdee-stories/
 ## 4. Key Architectural Patterns
 
 - **Server-First Rendering:** MDX reading, frontmatter parsing, and Thai reading-time estimation run strictly on the server in `src/lib/mdx.ts`.
-- **Global Font-Scale Context:** Stored on `<html data-font-scale="normal|large|xlarge">` and synced to `localStorage` (`homdee:font-scale`). CSS variables scale typography cleanly without breaking layouts.
+- Typography uses one rem-based scale in `src/styles/tokens.css` and follows browser zoom.
 - **Privacy-Safe Attribution:** UTM parameters (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`) and Content IDs (`cid` / `content_id`) are captured in `sessionStorage` and propagated to LINE OA links, Scent Quiz, and Workshop registration forms without third-party tracking cookies.
 - **Security Headers:** Configured in `next.config.ts` (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `HSTS`).

@@ -4,7 +4,6 @@ import { LineOaLink } from "@/components/ui/LineOaLink";
 import { Bookmark, Search, Menu, X } from "lucide-react";
 import { useSelectedLayoutSegment } from "next/navigation";
 import { useRef } from "react";
-import { useFontScale } from "./FontScaleContext";
 
 const menu = [
   ["/articles", "คลังเรื่องเล่า"],
@@ -13,18 +12,9 @@ const menu = [
   ["/about", "เกี่ยวกับเรา"],
 ] as const;
 
-const sizes = {
-  normal: { label: "ปกติ", mark: "ก", next: "large" },
-  large: { label: "ใหญ่", mark: "ก+", next: "xlarge" },
-  xlarge: { label: "ใหญ่พิเศษ", mark: "ก++", next: "normal" },
-} as const;
-
 export function JournalHeader() {
   const segment = useSelectedLayoutSegment();
   const dialog = useRef<HTMLDialogElement>(null);
-  const { scale, setScale } = useFontScale();
-  const size = sizes[scale];
-  const cycleSize = () => setScale(size.next);
   const items = menu.map(([href, label]) => (
     <Link key={href} href={href} aria-current={href === `/${segment}` ? "location" : undefined}>
       {label}
@@ -56,18 +46,6 @@ export function JournalHeader() {
         <Link href="/articles?saved=1" aria-label="เรื่องที่บันทึก">
           <Bookmark />
         </Link>
-        <button
-          className="scale-button"
-          aria-label="ปรับขนาดตัวอักษร"
-          aria-describedby="current-font-size"
-          title={`ปรับขนาดตัวอักษรเป็น${sizes[size.next].label}`}
-          onClick={cycleSize}
-        >
-          <span aria-hidden="true">{size.mark}</span>
-          <span id="current-font-size" className="sr-only" aria-live="polite">
-            ขนาดตัวอักษรปัจจุบัน {size.label}
-          </span>
-        </button>
         <LineOaLink className="header-line">คุยทาง LINE</LineOaLink>
         <button
           className="open-menu"
@@ -92,9 +70,6 @@ export function JournalHeader() {
           </button>
           {items}
           <LineOaLink>คุยทาง LINE</LineOaLink>
-          <button onClick={cycleSize}>
-            ขนาดตัวอักษร · <span aria-live="polite">{size.label}</span>
-          </button>
         </div>
       </dialog>
     </header>

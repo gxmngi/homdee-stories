@@ -40,8 +40,7 @@
   --color-border-subtle: #e5e0d6; /* 1px Crisp Warm Rule */
   --color-border-strong: var(--ink);
 
-  /* Global Font Scale System (scaled uniformly via html root font-size) */
-  --font-scale: 1;
+  /* Respect the browser’s default text size and zoom. */
   --font-size-base: 1.125rem; /* 18px all-ages crisp print base (per global-universal-uxui) */
   --font-size-meta: 0.875rem; /* 14px comfortable metadata */
   --font-size-sm: 1rem; /* 16px secondary UI & captions */
@@ -59,19 +58,4 @@
   --container-max: 1260px;
   --radius-none: 0px;
   --touch-target-min: 48px;
-}
-
-html[data-font-scale="normal"] {
-  --font-scale: 1;
-  font-size: 100%;
-}
-
-html[data-font-scale="large"] {
-  --font-scale: 1.15;
-  font-size: 115%;
-}
-
-html[data-font-scale="xlarge"] {
-  --font-scale: 1.3;
-  font-size: 130%;
 }

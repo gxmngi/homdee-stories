@@ -4,7 +4,6 @@ import { useEffect, useState, useTransition, type FormEvent } from "react";
 import Link, { NavigationIndicator } from "@/components/ui/NavigationLink";
 import { usePathname, useRouter } from "next/navigation";
 import { Menu, Search, X } from "lucide-react";
-import { FontScaleToggle } from "@/components/layout/FontScaleToggle";
 import { LineOaLink } from "@/components/ui/LineOaLink";
 import { WORKSHOP_ENABLED } from "@/lib/features";
 
@@ -56,10 +55,6 @@ export function SiteHeader() {
             <span className="sm:hidden">หอมดี มีเรื่องเล่า</span>
             <span className="hidden sm:inline">คลังความรู้เรื่องกลิ่นธรรมชาติและชีวิตประจำวัน</span>
           </p>
-
-          <div className="hidden shrink-0 sm:block">
-            <FontScaleToggle variant="dark-bar" />
-          </div>
         </div>
       </div>
 
@@ -147,9 +142,6 @@ export function SiteHeader() {
 
           {/* Mobile Controls (Strict >=48px Touch Targets) */}
           <div className="flex shrink-0 items-center gap-2 lg:hidden">
-            <div className="sm:hidden">
-              <FontScaleToggle variant="compact" />
-            </div>
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -209,10 +201,6 @@ export function SiteHeader() {
                   </Link>
                 ))}
               </nav>
-
-              <div className="border-t border-[#E5E0D6] pt-4">
-                <FontScaleToggle variant="light" />
-              </div>
             </div>
 
             <div className="mt-8 border-t border-[#E5E0D6] pt-5">
