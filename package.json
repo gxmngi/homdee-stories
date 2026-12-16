@@ -12,6 +12,8 @@
     "format:check": "prettier --check --end-of-line auto src docs content .agent README.md package.json package-lock.json next.config.ts eslint.config.mjs tsconfig.json .github"
   },
   "dependencies": {
+    "@carbon/icons-react": "^11.93.0",
+    "@fortawesome/free-brands-svg-icons": "^7.3.1",
     "gray-matter": "^4.0.3",
     "lucide-react": "^1.86.0",
     "motion": "^14.14.0",

@@ -242,6 +242,28 @@ body:has(dialog[open]) {
 .journal-end a:hover {
   color: #f4be8d;
 }
+.journal-end .social-marks {
+  display: flex;
+  color: var(--cream);
+}
+.social-marks a {
+  width: var(--touch-target-min);
+  justify-content: center;
+}
+.social-marks .brand-icon {
+  width: 24px;
+  height: 24px;
+}
+a.line-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.line-contact .brand-icon {
+  width: 1.3rem;
+  height: 1.3rem;
+  flex: none;
+}
 .journal-end .talk {
   padding: 0 18px;
   border: 1px solid #fff6;
@@ -974,7 +996,9 @@ body:has(dialog[open]) {
     text-wrap: balance;
   }
   .season span {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 0.25em;
     color: var(--sea);
   }
   .slide-controls {
@@ -1178,6 +1202,7 @@ body:has(dialog[open]) {
   }
   .index-jump {
     display: inline-flex;
+    gap: 0.35em;
     align-items: center;
     min-height: var(--touch-target-min);
     color: var(--amber);

@@ -1,3 +1,4 @@
+import { ArrowLeft } from "lucide-react";
 import { SaveStory } from "@/components/ui/SaveStory";
 import Link from "@/components/ui/NavigationLink";
 import { notFound } from "next/navigation";
@@ -7,7 +8,6 @@ import { LineOaLink } from "@/components/ui/LineOaLink";
 import { ReadingProgressBar } from "@/components/motion/ReadingProgressBar";
 import { mdxComponents } from "@/components/mdx/MdxComponents";
 import { getArticleCover } from "@/lib/media";
-import { formatThaiEditorialDate, formatThaiShortDate } from "@/lib/format-date";
 import { getAllArticles, getArticleBySlug, getRelatedArticles, PILLAR_LABELS } from "@/lib/mdx";
 import { buildArticleJsonLd, buildPageMetadata, SITE_CONFIG } from "@/lib/seo";
 import { WORKSHOP_ENABLED } from "@/lib/features";
@@ -72,17 +72,10 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
       />
 
       <div className="mx-auto px-[var(--gutter)] pt-2 pb-20 sm:pt-6">
-        <Link href="/articles" className="inline-flex min-h-12 items-center">
-          ← คลังเรื่องเล่า
+        <Link href="/articles" className="inline-flex min-h-12 items-center gap-2">
+          <ArrowLeft size={18} aria-hidden="true" /> คลังเรื่องเล่า
         </Link>
         <header className="mx-auto mt-2 mb-6 max-w-[880px] space-y-1 text-center sm:mt-4 sm:mb-8 sm:space-y-3">
-          <time
-            dateTime={article.publishedAt}
-            className="block font-serif text-[0.9375rem] text-[#6B655C]"
-          >
-            {formatThaiEditorialDate(article.publishedAt)}
-          </time>
-
           <h1 className="pt-1 text-balance font-serif text-[1.9375rem] font-normal leading-[1.36] text-[#191816] sm:text-[2.375rem]">
             <ThaiPhrases text={article.title} />
           </h1>
@@ -207,12 +200,6 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
                       <span className="text-[0.875rem] text-[#5E5951]">
                         {PILLAR_LABELS[related.pillar].series}
                       </span>
-                      <time
-                        dateTime={related.publishedAt}
-                        className="shrink-0 font-serif text-[0.875rem] text-[#6B655C]"
-                      >
-                        {formatThaiShortDate(related.publishedAt)}
-                      </time>
                     </div>
                   </div>
                 </article>

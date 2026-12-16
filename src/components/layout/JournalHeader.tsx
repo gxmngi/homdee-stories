@@ -25,7 +25,7 @@ export function JournalHeader() {
       <Link className="identity" href="/" aria-label="หอมดี มีเรื่องเล่า หน้าแรก">
         <svg width="38" height="38" viewBox="0 0 36 36" aria-hidden="true">
           <path fill="currentColor" d="M2 33V14L18 2l16 12v19H23V21a5 5 0 00-10 0v12Z" />
-          <path fill="#f7f0eb" d="M17 15Q13 9 22 8q0 6-5 7" />
+          <path fill="var(--cream)" d="M17 15Q13 9 22 8q0 6-5 7" />
         </svg>
         <span translate="no">
           HOMDEE<small>หอมดี มีเรื่องเล่า</small>
@@ -46,7 +46,9 @@ export function JournalHeader() {
         <Link href="/articles?saved=1" aria-label="เรื่องที่บันทึก">
           <Bookmark />
         </Link>
-        <LineOaLink className="header-line">คุยทาง LINE</LineOaLink>
+        <LineOaLink showIcon className="header-line">
+          คุยทาง LINE
+        </LineOaLink>
         <button
           className="open-menu"
           aria-label="เปิดเมนู"
@@ -69,7 +71,7 @@ export function JournalHeader() {
             <X />
           </button>
           {items}
-          <LineOaLink>คุยทาง LINE</LineOaLink>
+          <LineOaLink showIcon>คุยทาง LINE</LineOaLink>
         </div>
       </dialog>
     </header>

@@ -9,7 +9,6 @@ import { getArticleCover } from "@/lib/media";
 import { WORKSHOP_ENABLED } from "@/lib/features";
 import { ThaiPhrases } from "@/components/ui/ThaiText";
 import { PILLAR_LABELS, type ArticlePillar, type ArticleSummary } from "@/lib/article-types";
-import { formatThaiShortDate } from "@/lib/format-date";
 import { CALM_EASE, DURATION, HERO_EASE, TAB_SPRING } from "@/lib/motion-tokens";
 import { useHydratedReducedMotion } from "@/components/motion/useHydratedReducedMotion";
 import {
@@ -499,12 +498,6 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
                 <div className="space-y-4 lg:col-span-5">
                   <div className="flex items-baseline justify-between text-[0.875rem] text-[#5E5951]">
                     <span>{PILLAR_LABELS[leadArticle.pillar].series}</span>
-                    <time
-                      dateTime={leadArticle.publishedAt}
-                      className="font-serif text-[0.875rem] tracking-normal text-[#6B655C]"
-                    >
-                      {formatThaiShortDate(leadArticle.publishedAt)}
-                    </time>
                   </div>
 
                   <h2 className="font-serif text-[1.6875rem] font-normal leading-[1.38] text-[#191816] md:text-[1.9375rem]">
@@ -576,12 +569,6 @@ export function ToastMagazineHome({ articles }: ToastMagazineHomeProps) {
                         <span className="text-[0.875rem] text-[#5E5951]">
                           {PILLAR_LABELS[article.pillar].series}
                         </span>
-                        <time
-                          dateTime={article.publishedAt}
-                          className="shrink-0 font-serif text-[0.875rem] text-[#6B655C]"
-                        >
-                          {formatThaiShortDate(article.publishedAt)}
-                        </time>
                       </div>
                     </div>
                   </article>

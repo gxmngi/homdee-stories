@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Warning from "@carbon/icons-react/es/Warning";
 import Image from "next/image";
 import { EditorialRevealFrame } from "@/components/motion/EditorialRevealFrame";
 import { EDITORIAL_PHOTOS } from "@/lib/media";
@@ -149,8 +150,8 @@ export function SafetyCallout({ title = "ข้อควรระวังสำ
       aria-label={title}
       className="mx-auto my-11 max-w-[64ch] border-y border-[#191816] bg-[#F6F3EC] px-6 py-6 sm:px-7 space-y-2.5"
     >
-      <p className="flex items-center gap-2.5 text-[0.875rem] font-medium text-[#7E5438]">
-        <span aria-hidden="true" className="inline-block h-1.5 w-1.5 bg-[#9A6B4C]" />
+      <p className="flex items-start gap-2.5 text-base font-medium leading-6 text-[var(--amber)]">
+        <Warning size={20} aria-hidden="true" className="mt-0.5 shrink-0" />
         <span>{title}</span>
       </p>
       <div className="space-y-2 text-[1.0625rem] leading-[1.85] text-[#191816]">{children}</div>

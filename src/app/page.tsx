@@ -8,11 +8,14 @@ import { ScentMemoryCommunitySection } from "@/components/sections/ScentMemoryCo
 import { JournalHome, FeaturedStories } from "@/components/sections/JournalHome";
 import { buildPageMetadata, SITE_CONFIG } from "@/lib/seo";
 
-export const metadata = buildPageMetadata({
-  title: "หน้าแรก",
-  description: SITE_CONFIG.tagline,
-  path: "/",
-});
+export const metadata = {
+  ...buildPageMetadata({
+    title: "หน้าแรก",
+    description: SITE_CONFIG.tagline,
+    path: "/",
+  }),
+  title: { absolute: "homdeestories" },
+};
 export default function HomePage() {
   const stories = getAllArticles().slice(0, 3);
   return (

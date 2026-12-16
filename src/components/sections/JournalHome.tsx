@@ -4,7 +4,16 @@ import Image from "next/image";
 import { CALM_EASE, DURATION } from "@/lib/motion-tokens";
 import Link from "@/components/ui/NavigationLink";
 import { useState, useEffect, useRef, type HTMLAttributes } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, Leaf, Pause, Play } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  Leaf,
+  Pause,
+  Play,
+} from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 
 function JournalTitle() {
@@ -229,7 +238,7 @@ export function JournalHome() {
             </Link>
           </div>
           <a className="index-jump" href="#scent-index">
-            สำรวจ 4 ตระกูลกลิ่น ↓
+            สำรวจ 4 ตระกูลกลิ่น <ArrowDown aria-hidden="true" />
           </a>
         </div>
         <aside className="season" aria-live="polite" aria-atomic="true">
@@ -237,7 +246,9 @@ export function JournalHome() {
             <Image width={72} height={72} src={"/story/" + hero.item.icon + ".webp"} alt="" />
             <div key={hero.index}>
               เรื่องเด่น<strong>{hero.item.heading}</strong>
-              <span>อ่านเรื่องนี้ ↗</span>
+              <span>
+                อ่านเรื่องนี้ <ArrowUpRight aria-hidden="true" />
+              </span>
             </div>
           </Link>
           {hero.controls}

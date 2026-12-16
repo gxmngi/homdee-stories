@@ -4,11 +4,10 @@ import { SaveStory, useSaved } from "@/components/ui/SaveStory";
 import { useEffect, useRef } from "react";
 import Link from "@/components/ui/NavigationLink";
 import { useSearchParams } from "next/navigation";
-import { Search } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { EditorialImage } from "@/components/ui/EditorialImage";
 import { getArticleCover } from "@/lib/media";
-import { formatThaiShortDate } from "@/lib/format-date";
 import { CALM_EASE, TAB_SPRING } from "@/lib/motion-tokens";
 import { useHydratedReducedMotion } from "@/components/motion/useHydratedReducedMotion";
 import {
@@ -78,7 +77,7 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
         <h2 className="font-serif text-2xl">ยังไม่มีเรื่องที่บันทึก</h2>
         <p>กด “เก็บไว้อ่าน” ใต้เรื่องที่สนใจ แล้วกลับมาอ่านได้ในเบราว์เซอร์นี้</p>
         <Link className="editorial-link inline-flex min-h-12 items-center" href="/articles">
-          เลือกเรื่องจากคลัง →
+          เลือกเรื่องจากคลัง <ArrowRight size={18} aria-hidden="true" />
         </Link>
       </div>
     );
@@ -89,8 +88,8 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
       {onlySaved && (
         <div className="shelf-title items-center">
           <strong>เรื่องที่บันทึก</strong>
-          <Link href="/articles" className="inline-flex min-h-12 items-center">
-            ดูทุกเรื่อง →
+          <Link href="/articles" className="inline-flex min-h-12 items-center gap-2">
+            ดูทุกเรื่อง <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
       )}
@@ -215,12 +214,6 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
                       <span className="text-[0.875rem] text-[color:var(--color-text-secondary)]">
                         {PILLAR_LABELS[article.pillar].series}
                       </span>
-                      <time
-                        dateTime={article.publishedAt}
-                        className="shrink-0 font-serif text-[0.875rem] text-[color:var(--color-text-muted)]"
-                      >
-                        {formatThaiShortDate(article.publishedAt)}
-                      </time>
                     </div>
                   </div>
                   <SaveStory slug={article.slug} />

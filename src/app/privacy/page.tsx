@@ -100,11 +100,12 @@ export default function PrivacyPage() {
             มีเรื่องเล่าได้โดยตรงทาง LINE OA เราจะดำเนินการภายใน 7 วันทำการครับ
           </p>
           <LineOaLink
+            showIcon
             fallbackContentId="PRIVACY-PDPA"
             prefillMessage="สวัสดีครับ/ค่ะ ต้องการติดต่อเรื่องสิทธิข้อมูลส่วนบุคคล (PDPA)"
             className="editorial-link text-[length:var(--font-size-sm)] font-medium"
           >
-            ติดต่อทีมงานเรื่อง PDPA ทาง LINE OA →
+            ติดต่อทีมงานเรื่อง PDPA ทาง LINE OA
           </LineOaLink>
         </section>
       </div>
