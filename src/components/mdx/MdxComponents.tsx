@@ -1,3 +1,4 @@
+import { ArticleHeading } from "./ArticleHeading";
 import type { ReactNode } from "react";
 import Warning from "@carbon/icons-react/es/Warning";
 import Image from "next/image";
@@ -204,6 +205,7 @@ export function KeyTakeaway({ title = "บทสรุปท้ายเรื�
 }
 
 export const mdxComponents = {
+  ArticleHeading,
   EditorialSpread,
   PhotoDiptych,
   SafetyCallout,
