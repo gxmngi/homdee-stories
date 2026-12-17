@@ -107,7 +107,7 @@ export function Studio({ children }: { children: ReactNode }) {
         <div className="survey mx-auto max-w-[1480px] px-[var(--gutter)] pb-16">
           <header className="mb-4 sm:mb-10">
             <h1>แบบสำรวจโทนกลิ่น</h1>
-            <p>ตอบ 5 ข้อ เพื่อรับ Scent Passport ของคุณ</p>
+            <p>ลองตอบ 5 ข้อ เพื่อหากลิ่นที่ชอบ</p>
           </header>
           <ScentQuizFlow />
         </div>

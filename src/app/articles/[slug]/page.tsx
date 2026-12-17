@@ -80,19 +80,19 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
             <ThaiPhrases text={article.title} />
           </h1>
 
-          <p className="pt-1">
+          <div className="story-byline">
             <Link
               href={`/articles?pillar=${article.pillar}`}
               className="inline-flex min-h-12 items-center text-[0.875rem] text-[#5E5951] transition-colors hover:text-[#191816]"
             >
               {PILLAR_LABELS[article.pillar].series}
             </Link>
-          </p>
-          <SaveStory slug={article.slug} />
+            <SaveStory slug={article.slug} />
+          </div>
         </header>
 
         {/* Lead Photography Anchor (Wider than Reading Column) */}
-        <div className="mx-auto mb-7 max-w-[1440px] sm:mb-14">
+        <div className="story-cover mx-auto mb-7 max-w-[1440px] sm:mb-14">
           <EditorialImage
             photo={coverPhoto}
             aspect="16/9"

@@ -13,11 +13,11 @@ Warm editorial photography, tactile materials, quiet ink-blue Thai lettering and
 ## Working palette and type
 
 - Use cream #F9F6F1, ink #192D39, sea #335E77 and mist #DFEBF1 across the journal. See [the design system](docs/DESIGN_SYSTEM.md) for implementation and review.
-- Manrope and Anuphan carry the current masthead and UI. Preserve looped Thai body type, Noto Serif Thai for reading accents and Newsreader for Latin botanical names. Inspect upper and lower marks at default and 200% browser zoom. Aim for 48 CSS px interactive areas where practical.
+- Manrope and Anuphan carry the current masthead and UI. Preserve looped Thai body type, Noto Serif Thai for page titles and story headings and Newsreader for Latin botanical names. Inspect upper and lower marks at default and 200% browser zoom. Aim for 48 CSS px interactive areas where practical.
 - Use a physical source for each scent. Citrus peel and glazed ceramic, jasmine and soft light, grain and late sunlight, fresh mint and water. Keep an uncluttered area near copy. Check [image credits](docs/IMAGE_CREDITS.md) before publishing.
 
 ## Motion
 
-The candle settles over 1.55s. Each Thai line rises as a unit over 920ms with a 180ms offset. Keep both actions visible from the first frame. Reduced motion removes entry animations and uses posters in the story film.
+The candle settles over 1.55s. Each Thai line rises as a unit over 880ms with a 170ms offset. Keep both actions visible from the first frame. Reduced motion removes entry animations and uses posters in the story film.
 
 See the [editorial review guide](docs/DESIGN_REVIEW.md) for checks and examples.

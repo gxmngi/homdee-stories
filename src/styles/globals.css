@@ -237,14 +237,14 @@
   font: 500 var(--font-size-meta)/1.55 var(--display);
 }
 .story-copy h2 {
-  font: 550 var(--story-title)/1.33 var(--display);
+  font: 550 var(--story-title)/1.48 var(--font-serif);
   margin-block: 0.5rem;
   letter-spacing: -0.015em;
   text-wrap: balance;
   color: inherit;
 }
 .story-copy p {
-  font: 400 var(--font-size-base)/1.65 var(--display);
+  font: 400 var(--font-size-base)/1.7 var(--font-sans);
   max-width: 21em;
   text-wrap: balance;
 }

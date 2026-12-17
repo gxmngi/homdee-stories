@@ -1,4 +1,5 @@
 "use client";
+import { CitrusSprig } from "@/components/ui/CitrusSprig";
 import Link from "@/components/ui/NavigationLink";
 import { LineOaLink } from "@/components/ui/LineOaLink";
 import { Bookmark, Search, Menu, X } from "lucide-react";
@@ -70,6 +71,7 @@ export function JournalHeader() {
           <button aria-label="ปิดเมนู" onClick={() => dialog.current?.close()}>
             <X />
           </button>
+          <CitrusSprig />
           {items}
           <LineOaLink showIcon>คุยทาง LINE</LineOaLink>
         </div>

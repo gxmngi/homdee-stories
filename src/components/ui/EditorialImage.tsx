@@ -19,10 +19,6 @@ const ASPECT_MAP: Record<NonNullable<EditorialImageProps["aspect"]>, string> = {
   "16/9": "aspect-[16/9]",
 };
 
-/**
- * Pure real-photography editorial frame (zero border-radius, zero drop shadow).
- * Subtle unified warm film harmonization across all photography.
- */
 export function EditorialImage({
   photo,
   aspect = "4/3",
@@ -40,7 +36,7 @@ export function EditorialImage({
           src={photo.src}
           alt={photo.alt}
           fill
-          priority={priority}
+          preload={priority}
           sizes={sizes}
           className="editorial-film object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025]"
         />

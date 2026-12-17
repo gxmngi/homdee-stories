@@ -12,9 +12,9 @@ export const metadata = buildPageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <Container narrow className="py-12 sm:py-16 space-y-12">
+    <Container narrow className="journal-privacy py-8 sm:py-16 space-y-12">
       <header className="space-y-4 border-b border-[var(--color-border-subtle)] pb-8">
-        <p className="editorial-meta">นโยบายข้อมูลส่วนบุคคล · ฉบับที่ 1.0</p>
+        <p className="editorial-meta">ฉบับที่ 1.0</p>
         <h1 className="text-balance">นโยบายความเป็นส่วนตัว</h1>
         <p className="text-[color:var(--color-text-secondary)]">
           ทีมหอมดี มีเรื่องเล่า (Homdee Stories) เคารพความเป็นส่วนตัวของผู้อ่านทุกท่าน
