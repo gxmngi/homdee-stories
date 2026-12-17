@@ -6,9 +6,9 @@ Warm editorial photography, tactile materials, quiet ink-blue Thai lettering and
 
 ## Composition and references
 
-- Keep the overlapping candle, vase, knit and side notes in the opening. Preserve the two-tone Thai title and the two paths into reading and Quiz. On phones check the title above the photograph and leave controls reachable during entry.
-- Preserve the lower botanical index, story film, latest articles, Quiz invitation and reader poll. Avoid a separate loading screen, decorative progress readout, generic sales badges and a visible animation toggle.
-- The supplied Nestora reference informs still-life composition. Use [Choroo](https://choroo.webflow.io/) for whitespace and stagger, [Aroma Studio](https://aroma-studio.webflow.io/) for light and [Invaro](https://invaro.webflow.io/) for the relationship between notes and image. These references suggest individual techniques. Keep Homdee imagery, language and destinations.
+- Keep the overlapping candle, vase, knit in the opening. Preserve the two-tone Thai title and the two paths into reading and Quiz. On phones check the title above the photograph and leave controls reachable during entry.
+- Preserve the lower botanical index, story film, three additional articles, Quiz invitation and reader poll. Avoid a separate loading screen, decorative progress readout, generic sales badges and a visible animation toggle.
+- The supplied Nestora reference informs still-life composition. Use [Choroo](https://choroo.webflow.io/) for whitespace and stagger, [Aroma Studio](https://aroma-studio.webflow.io/) for light and leave the photograph free of panels. These references suggest individual techniques. Keep Homdee imagery, language and destinations.
 
 ## Working palette and type
 
@@ -18,4 +18,6 @@ Warm editorial photography, tactile materials, quiet ink-blue Thai lettering and
 
 ## Motion
 
-A single continuous opening. The image establishes the scene, the Thai title resolves in groups, then supporting text and quiet notes appear. The current sequence settles around 1.9 seconds. Keep the CTA operable throughout. In reduced motion use restrained opacity changes without zoom or travel. Skip redundant transitions on hash links. Keep the lower video controls independent. Compare reloads in the actual viewing browser, including reduced motion and slow image loading. Keep test controls and alternate layouts out of production.
+The candle settles over 1.55s. Each Thai line rises as a unit over 920ms with a 180ms offset. Keep both actions visible from the first frame. Reduced motion removes entry animations and uses posters in the story film.
+
+See the [editorial review guide](docs/DESIGN_REVIEW.md) for checks and examples.

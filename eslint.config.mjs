@@ -15,8 +15,8 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
-  // The vendored pstack tools use their own runtime and tooling.
-  globalIgnores([".agents/skills/statechart/scripts/**"]),
+  // The vendored skill tools use their own runtime and tooling.
+  globalIgnores([".agents/skills/statechart/scripts/**", ".agents/skills/taste-skill/**"]),
 ]);
 
 export default eslintConfig;

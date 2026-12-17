@@ -1,3 +1,4 @@
+import { collections } from "@/lib/featured-stories";
 import { BotanicalIndex } from "@/components/sections/BotanicalIndex";
 import Image from "next/image";
 import Link from "@/components/ui/NavigationLink";
@@ -8,13 +9,18 @@ import { ScentMemoryCommunitySection } from "@/components/sections/ScentMemoryCo
 import { JournalHome, FeaturedStories } from "@/components/sections/JournalHome";
 import { buildPageMetadata, SITE_CONFIG } from "@/lib/seo";
 
-export const metadata = buildPageMetadata({
-  title: "หน้าแรก",
-  description: SITE_CONFIG.tagline,
-  path: "/",
-});
+export const metadata = {
+  ...buildPageMetadata({
+    title: "หน้าแรก",
+    description: SITE_CONFIG.tagline,
+    path: "/",
+  }),
+  title: { absolute: "homdeestories" },
+};
 export default function HomePage() {
-  const stories = getAllArticles().slice(0, 3);
+  const stories = getAllArticles()
+    .filter((article) => !collections.some((item) => item.slug === article.slug))
+    .slice(0, 3);
   return (
     <>
       <JournalHome />
@@ -23,7 +29,7 @@ export default function HomePage() {
         <FeaturedStories />
         <section className="picks">
           <header>
-            <h2>เรื่องล่าสุด</h2>
+            <h2>อ่านต่อ</h2>
             <Link href="/articles">
               ดูทั้งหมด <ArrowRight />
             </Link>
@@ -47,9 +53,7 @@ export default function HomePage() {
         </section>
         <section className="invitation">
           <div className="story-copy">
-            <span className="story-kicker" lang="en">
-              Scent Passport
-            </span>
+            <span className="story-kicker">แบบสำรวจกลิ่น</span>
             <h2>
               กลิ่นแบบไหน
               <br />

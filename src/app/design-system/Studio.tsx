@@ -77,7 +77,7 @@ export function Studio({ children }: { children: ReactNode }) {
               ยังไม่เปิด
             </button>
           </div>
-          <p className={styles.note}>ดูปุ่มบนภาพเข้มและลูกศรเปลี่ยนเรื่องในตัวอย่างฉากเปิด</p>
+          <p className={styles.note}>ดูปุ่มบนภาพเข้มและลูกศรเปลี่ยนเรื่องในแบนเนอร์ใต้สารบัญกลิ่น</p>
           <h2>จังหวะการเคลื่อนไหว</h2>
           <p>
             เปลี่ยนคำถาม {DURATION.question * 1000} ms · เปลี่ยนภาพ {DURATION.slide * 1000} ms

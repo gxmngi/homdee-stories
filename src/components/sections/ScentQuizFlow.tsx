@@ -1,5 +1,5 @@
 "use client";
-import { ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
@@ -149,11 +149,12 @@ export function ScentQuizFlow() {
 
           <div className="flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-[var(--color-border-subtle)] pt-5">
             <LineOaLink
+              showIcon
               fallbackContentId={profile.contentId}
               prefillMessage={`สวัสดีครับ/ค่ะ ทำแบบสำรวจโทนกลิ่นได้ผลลัพธ์ “${profile.nameEn} (${profile.nameTh})” อยากขอรับคู่มือเพิ่มเติมครับ/ค่ะ`}
               className="btn btn-primary"
             >
-              ขอคู่มือเพิ่มเติมทาง LINE <ArrowRight aria-hidden="true" />
+              ขอคู่มือเพิ่มเติมทาง LINE
             </LineOaLink>
 
             <button
@@ -299,7 +300,7 @@ export function ScentQuizFlow() {
               onClick={() => setStepIndex((prev) => Math.max(0, prev - 1))}
               className="editorial-link tactile-press text-[length:var(--font-size-sm)] text-[color:var(--color-text-secondary)]"
             >
-              ← ย้อนกลับไปข้อก่อนหน้า
+              <ArrowLeft size={18} aria-hidden="true" /> ย้อนกลับไปข้อก่อนหน้า
             </button>
           </div>
         )}
