@@ -111,7 +111,7 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => updateArchive({ pillar })}
-                className="tactile-press relative min-h-12 min-w-0 py-2 text-left text-base leading-relaxed text-balance text-[color:var(--color-text-secondary)] transition-colors hover:text-[color:var(--sea)] aria-pressed:font-medium aria-pressed:text-[color:var(--sea)]"
+                className="tactile-press relative min-h-12 min-w-0 py-2 text-left text-base leading-relaxed text-balance text-[color:var(--color-text-secondary)] transition-colors aria-pressed:font-medium aria-pressed:text-[color:var(--sea)]"
               >
                 <span>
                   {label} <sup>{count}</sup>
@@ -181,7 +181,10 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
           ) : (
             <div className="grid gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
               {filteredArticles.map((article, index) => (
-                <article key={article.slug} className="group flex flex-col story-card">
+                <article
+                  key={article.slug}
+                  className="group flex flex-col story-card story-preview"
+                >
                   <Link
                     href={`/articles/${article.slug}`}
                     aria-label={article.title}
@@ -202,10 +205,7 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
                   <div className="mt-5 flex flex-1 flex-col justify-between space-y-5">
                     <div className="space-y-2.5">
                       <h2 className="font-serif text-[1.3125rem] font-normal leading-[1.42]">
-                        <Link
-                          href={`/articles/${article.slug}`}
-                          className="text-[color:var(--color-text-primary)] transition-colors duration-200 group-hover:text-[color:var(--color-olive)]"
-                        >
+                        <Link href={`/articles/${article.slug}`} className="story-title">
                           {article.title}
                         </Link>
                       </h2>

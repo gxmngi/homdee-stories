@@ -4,6 +4,8 @@
   --mist: #dfebf1;
   --cream: #f9f6f1;
   --amber: #8e4c26;
+  --link-interaction: var(--amber);
+  --link-interaction-on-dark: #f4be8d;
   --sand: #e9e1d5;
   --dust: #7896a5;
   --sky: #bdd8e7;

@@ -14,7 +14,7 @@ const colors = [
   ["cream", "กระดาษ"],
   ["ink", "หมึก"],
   ["sea", "ปุ่มหลัก"],
-  ["amber", "เน้นข้อความ"],
+  ["link-interaction", "ชี้ โฟกัส หรือกดลิงก์"],
   ["fresh", "ซิตรัส"],
   ["floral", "ดอกไม้"],
   ["woody", "เนื้อไม้"],
@@ -78,6 +78,13 @@ export function Studio({ children }: { children: ReactNode }) {
             </button>
           </div>
           <p className={styles.note}>ดูปุ่มบนภาพเข้มและลูกศรเปลี่ยนเรื่องในแบนเนอร์ใต้สารบัญกลิ่น</p>
+          <p className={styles.note}>
+            ลองชี้ที่ภาพหรือชื่อเรื่องใน{" "}
+            <Link className="editorial-link" href="/articles">
+              คลังเรื่องเล่า
+            </Link>{" "}
+            หรือใช้ Tab เพื่อดูสีลิงก์เมื่อโฟกัส
+          </p>
           <h2>จังหวะการเคลื่อนไหว</h2>
           <p>
             เปลี่ยนคำถาม {DURATION.question * 1000} ms · เปลี่ยนภาพ {DURATION.slide * 1000} ms

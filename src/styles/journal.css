@@ -122,10 +122,31 @@ body:has(dialog[open]) {
   padding: 14px 0;
   text-align: left;
 }
-.journal-header a:hover,
-.journal-header button:hover {
-  color: var(--amber);
+/* A cover and its title form one link. Saving a story is a separate action. */
+.journal-frame
+  :where(
+    a:not(.btn),
+    button.editorial-link,
+    .journal-header button,
+    .series-menu button,
+    .story-title
+  ) {
+  transition: color var(--feedback) var(--ease);
 }
+.journal-frame
+  :is(a:not(.btn), button.editorial-link, .journal-header button, .series-menu button):is(
+    :hover,
+    :focus-visible,
+    :active
+  ),
+.story-preview:is(a:hover, a:focus-visible, a:active, :has(a:is(:hover, :focus-visible, :active)))
+  .story-title {
+  color: var(--link-interaction);
+}
+.story-title {
+  color: var(--ink);
+}
+
 .journal-frame main {
   min-height: 65vh;
 }
@@ -160,7 +181,7 @@ body:has(dialog[open]) {
   flex-wrap: wrap;
 }
 .shelf-title a {
-  color: var(--amber);
+  color: var(--ink);
 }
 @media (max-width: 700px) {
   .journal-header nav,
@@ -186,6 +207,7 @@ body:has(dialog[open]) {
 .journal-end {
   padding: 2cqw var(--gutter);
   --focus-color: var(--cream);
+  --link-interaction: var(--link-interaction-on-dark);
   background: var(--ink);
   color: #fff9f1;
   font: 500 1rem/1.6 var(--display);
@@ -220,9 +242,7 @@ body:has(dialog[open]) {
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
-.journal-end a:hover {
-  color: #f4be8d;
-}
+
 .journal-end .social-marks {
   display: flex;
   color: var(--cream);
@@ -295,12 +315,12 @@ a.line-contact {
   right: 0;
   bottom: 0.4em;
   height: 1px;
-  background: var(--sea);
+  background: currentColor;
   transform-origin: right;
   transform: scaleX(0);
   transition: transform 0.24s var(--ease);
 }
-.journal-header nav a:is(:hover, :focus-visible, [aria-current])::after {
+.journal-header nav a:is(:hover, :focus-visible, :active, [aria-current])::after {
   transform: scaleX(1);
   transform-origin: left;
 }
@@ -520,12 +540,10 @@ a.line-contact {
   }
   svg {
     width: 1em;
-    color: var(--sea);
+    color: inherit;
     transition: transform var(--feedback) var(--ease);
   }
-  a:is(:hover, :focus-visible) {
-    color: var(--sea);
-  }
+
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     a:hover img {
       transform: scale(1.035);
@@ -751,8 +769,7 @@ a.line-contact {
     text-underline-offset: 0.38em;
     text-decoration-color: var(--dust);
   }
-  .quiz-link:hover {
-    color: var(--sea);
+  .quiz-link:is(:hover, :focus-visible, :active) {
     text-decoration-color: currentColor;
   }
   @container (700px < width <= 900px) {
@@ -861,16 +878,13 @@ a.line-contact {
 .journal-end {
   padding-block: clamp(36px, 4.5cqw, 76px);
 }
-.journal-end a,
-.journal-header a {
-  transition: color var(--feedback) var(--ease);
-}
+
 .journal-end .talk {
   transition:
     background-color var(--feedback),
     color var(--feedback);
 }
-.journal-end .talk:hover {
+.journal-frame .journal-end a.talk:is(:hover, :focus-visible, :active) {
   color: var(--ink);
   background: var(--cream);
 }
@@ -936,12 +950,7 @@ a.line-contact {
 .journal-home .picks header a {
   font-size: var(--font-size-sm);
 }
-.journal-home .picks a:is(:hover, :focus-visible) h3 {
-  color: var(--sea);
-}
-.journal-home .picks h3 {
-  transition: color var(--feedback);
-}
+
 .journal-home #scent-community {
   padding-bottom: var(--space);
 }
@@ -1010,11 +1019,11 @@ a.line-contact {
   font-size: var(--font-size-sm);
   min-width: 8rem;
 }
-.journal-frame .save-story:hover {
+.journal-frame .save-story:not(:disabled):is(:hover, :focus-visible, :active) {
   background: var(--mist);
   color: var(--ink);
 }
-.journal-frame .save-story[aria-pressed="true"] {
+.journal-frame .save-story:not(:disabled)[aria-pressed="true"] {
   color: var(--cream);
   background: var(--sea);
 }
