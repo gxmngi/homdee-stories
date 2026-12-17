@@ -1,7 +1,7 @@
 "use client";
 import candle from "../../../public/story/hero.webp";
 import Image from "next/image";
-import { CALM_EASE, DURATION } from "@/lib/motion-tokens";
+import { BREATHE_EASE, DURATION } from "@/lib/motion-tokens";
 import Link from "@/components/ui/NavigationLink";
 import { useState, useEffect, useRef, type HTMLAttributes } from "react";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
@@ -12,7 +12,7 @@ function wrap(value: number) {
   return ((value % collections.length) + collections.length) % collections.length;
 }
 function useSlider(label: string) {
-  const [position, set] = useState(0);
+  const [{ position, revision }, set] = useState({ position: 0, revision: 0 });
   const start = useRef({ x: 0, y: 0 });
   const [dir, direction] = useState(1);
   const index = wrap(position);
@@ -30,7 +30,7 @@ function useSlider(label: string) {
     }
     if (pending.current === target) {
       direction(d);
-      set(target);
+      set((previous) => ({ position: target, revision: previous.revision + 1 }));
     }
   }
   const props: HTMLAttributes<HTMLElement> = {
@@ -46,8 +46,9 @@ function useSlider(label: string) {
       if (Math.abs(dx) > 55) go(dx < 0 ? 1 : -1);
     },
     onKeyDown: (e) => {
-      if (e.key === "ArrowRight") go(1);
-      if (e.key === "ArrowLeft") go(-1);
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      void go(e.key === "ArrowRight" ? 1 : -1);
     },
   };
   const controls = (
@@ -63,13 +64,19 @@ function useSlider(label: string) {
       <button className="round-control" type="button" aria-label="เรื่องถัดไป" onClick={() => go(1)}>
         <ArrowRight aria-hidden="true" />
       </button>
+      <span className="film-count" aria-hidden="true">
+        <span key={index}>{String(index + 1).padStart(2, "0")}</span>
+        <i />
+        {String(collections.length).padStart(2, "0")}
+      </span>
     </div>
   );
-  return { index, dir, props, controls, item: collections[index]! };
+  return { index, revision, dir, props, controls, item: collections[index]! };
 }
 function Scene({ slide }: { slide: ReturnType<typeof useSlider> }) {
   const reduced = useReducedMotion();
   const { index, dir } = slide;
+  const transition = { duration: reduced ? 0 : DURATION.slide, ease: BREATHE_EASE };
   const video = useRef<HTMLVideoElement>(null);
   const [paused, pause] = useState(false);
   useEffect(() => {
@@ -89,35 +96,40 @@ function Scene({ slide }: { slide: ReturnType<typeof useSlider> }) {
     <>
       <AnimatePresence initial={false} custom={dir}>
         <motion.div
-          className={"scene s" + index}
-          key={index}
-          initial={
-            reduced
-              ? false
-              : { transform: "translate3d(" + dir * 3 + "%,0,0) scale(1.065)", opacity: 0 }
-          }
-          animate={{ transform: "translate3d(0%,0,0) scale(1)", opacity: 1 }}
-          exit="out"
-          variants={{
-            out: (d: number) => ({
-              transform: "translate3d(" + (reduced ? 0 : -d * 3) + "%,0,0) scale(1.015)",
-              opacity: 0,
-            }),
-          }}
-          transition={{ duration: reduced ? 0 : DURATION.slide, ease: CALM_EASE }}
+          className="scene"
+          key={slide.revision}
+          initial={reduced ? false : { x: dir * 100 + "%" }}
+          animate={{ x: "0%" }}
+          exit={{ x: "0%" }}
+          transition={transition}
         >
-          <Image unoptimized fill src={slide.item.photo} alt="" />
-          {index > 0 && !reduced && (
-            <video
-              aria-hidden="true"
-              ref={video}
-              muted
-              loop
-              playsInline
-              poster={slide.item.photo}
-              src={slide.item.photo.replace("/posters", "").replace(".jpg", "-sm.mp4")}
-            />
-          )}
+          {/* Keep the outgoing image full width so separate animation frames cannot expose a seam. */}
+          <motion.div
+            className="film-print"
+            initial={reduced ? false : { x: -dir * 84 + "%", scale: 1.055 }}
+            animate={{ x: "0%", scale: 1 }}
+            exit="leave"
+            variants={{
+              leave: (d: number) => ({
+                x: (reduced ? 0 : -d * 2) + "%",
+                scale: reduced ? 1 : 1.055,
+              }),
+            }}
+            transition={transition}
+          >
+            <Image unoptimized fill src={slide.item.photo} alt="" />
+            {index > 0 && !reduced && (
+              <video
+                aria-hidden="true"
+                ref={video}
+                muted
+                loop
+                playsInline
+                poster={slide.item.photo}
+                src={slide.item.photo.replace("/posters", "").replace(".jpg", "-sm.mp4")}
+              />
+            )}
+          </motion.div>
         </motion.div>
       </AnimatePresence>
       {index > 0 && !reduced && (
@@ -187,7 +199,7 @@ export function FeaturedStories() {
       <Scene slide={feature} />
       <div className="story-copy" aria-live="polite">
         <div key={feature.index}>
-          <span className="story-kicker">เรื่องเล่าจากบ้าน · {feature.item.title}</span>
+          <span className="story-kicker">{feature.item.title}</span>
           <h2>{feature.item.heading}</h2>
           <p>
             {feature.item.copy[0]}

@@ -41,9 +41,9 @@ const BRAND_PROMISES = [
 
 export default function AboutPage() {
   return (
-    <Container className="py-12 sm:py-16 space-y-20">
+    <Container className="journal-about py-8 sm:py-16 space-y-20">
       {/* Editorial Opening */}
-      <div className="grid items-center gap-12 lg:grid-cols-12">
+      <div className="grid items-center gap-7 lg:gap-12 lg:grid-cols-12">
         <FadeIn className="space-y-6 lg:col-span-6">
           <p className="editorial-meta">เกี่ยวกับหอมดี มีเรื่องเล่า</p>
           <h1 className="text-balance">จากกลิ่นที่คุ้นเคยในบ้าน</h1>

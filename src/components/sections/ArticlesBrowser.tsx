@@ -8,7 +8,7 @@ import { ArrowRight, Search } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { EditorialImage } from "@/components/ui/EditorialImage";
 import { getArticleCover } from "@/lib/media";
-import { CALM_EASE, TAB_SPRING } from "@/lib/motion-tokens";
+import { CALM_EASE, DURATION } from "@/lib/motion-tokens";
 import { useHydratedReducedMotion } from "@/components/motion/useHydratedReducedMotion";
 import {
   ARTICLE_PILLARS,
@@ -94,11 +94,11 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
         </div>
       )}
 
-      <div className="flex flex-col justify-between gap-2 border-y border-[var(--color-border-subtle)] py-1.5 lg:flex-row lg:items-center lg:gap-6">
+      <div className="flex flex-col justify-between gap-2 border-t border-[var(--color-border-subtle)] pt-1.5 lg:flex-row lg:items-center lg:gap-6">
         <div
           role="group"
           aria-label="กรองเรื่องเล่าตามหมวดหมู่"
-          className="grid grid-cols-2 gap-x-3 sm:flex sm:flex-wrap sm:items-center sm:gap-x-7"
+          className="series-menu grid grid-cols-2 gap-x-3 sm:flex sm:flex-wrap sm:items-center sm:gap-x-7"
         >
           {(["all", ...ARTICLE_PILLARS] as const).map((pillar) => {
             const count =
@@ -111,15 +111,19 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => updateArchive({ pillar })}
-                className="tactile-press relative min-h-12 min-w-0 py-2 text-left text-base leading-relaxed text-balance text-[color:var(--color-text-secondary)] transition-colors hover:text-[color:var(--sea)] aria-pressed:font-medium aria-pressed:text-[color:var(--sea)]"
+                className="tactile-press relative min-h-12 min-w-0 py-2 text-left text-base leading-relaxed text-balance text-[color:var(--color-text-secondary)] transition-colors aria-pressed:font-medium aria-pressed:text-[color:var(--sea)]"
               >
                 <span>
-                  {label}&nbsp;({count})
+                  {label} <sup>{count}</sup>
                 </span>
                 {active && (
                   <motion.span
                     layoutId="archive-series-underline"
-                    transition={prefersReducedMotion ? { duration: 0 } : TAB_SPRING}
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : { duration: DURATION.question, ease: CALM_EASE }
+                    }
                     className="absolute right-0 bottom-0 left-0 h-[1.5px] bg-current"
                   />
                 )}
@@ -128,7 +132,7 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
           })}
         </div>
 
-        <div className="relative w-full lg:w-72 lg:shrink-0">
+        <div className="archive-search relative w-full lg:w-72 lg:shrink-0">
           <label htmlFor="article-search" className="sr-only">
             ค้นหาบทความภาษาไทย
           </label>
@@ -145,7 +149,7 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
             defaultValue={query}
             onChange={(event) => updateArchive({ q: event.target.value })}
             placeholder={onlySaved ? "ค้นหาในเรื่องที่บันทึก…" : "ค้นหาเรื่องเล่า เช่น กลิ่นไม้…"}
-            className="min-h-12 w-full border-b border-[var(--color-border-strong)] bg-transparent py-2 pr-2 pl-7 text-[length:var(--font-size-sm)] text-[color:var(--color-text-primary)] placeholder:text-[color:var(--color-text-muted)]"
+            className="min-h-12 w-full border-b border-[var(--sand)] bg-transparent py-2 pr-2 pl-7 text-[length:var(--font-size-sm)] text-[color:var(--color-text-primary)] placeholder:text-[color:var(--color-text-muted)]"
           />
         </div>
       </div>
@@ -153,10 +157,10 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={selectedPillar}
-          initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 6 }}
+          initial={{ opacity: 0.45, y: prefersReducedMotion ? 0 : 6 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: prefersReducedMotion ? 0 : -4 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.25, ease: CALM_EASE }}
+          transition={{ duration: prefersReducedMotion ? 0 : DURATION.micro, ease: CALM_EASE }}
         >
           {filteredArticles.length === 0 ? (
             <div className="border-y border-[var(--color-border-subtle)] py-16 text-center space-y-4">
@@ -177,7 +181,10 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
           ) : (
             <div className="grid gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
               {filteredArticles.map((article, index) => (
-                <article key={article.slug} className="group flex flex-col story-card">
+                <article
+                  key={article.slug}
+                  className="group flex flex-col story-card story-preview"
+                >
                   <Link
                     href={`/articles/${article.slug}`}
                     aria-label={article.title}
@@ -185,6 +192,7 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
                   >
                     <EditorialImage
                       photo={getArticleCover(article.slug)}
+                      priority={index === 0}
                       aspect="3/2"
                       sizes={
                         index === 0
@@ -197,10 +205,7 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
                   <div className="mt-5 flex flex-1 flex-col justify-between space-y-5">
                     <div className="space-y-2.5">
                       <h2 className="font-serif text-[1.3125rem] font-normal leading-[1.42]">
-                        <Link
-                          href={`/articles/${article.slug}`}
-                          className="text-[color:var(--color-text-primary)] transition-colors duration-200 group-hover:text-[color:var(--color-olive)]"
-                        >
+                        <Link href={`/articles/${article.slug}`} className="story-title">
                           {article.title}
                         </Link>
                       </h2>

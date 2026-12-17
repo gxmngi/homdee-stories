@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
 import Link from "@/components/ui/NavigationLink";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { LineOaLink } from "@/components/ui/LineOaLink";
 import { ThaiPhrases } from "@/components/ui/ThaiText";
 import { WORKSHOP_ENABLED } from "@/lib/features";
@@ -78,7 +78,7 @@ export function ScentQuizFlow() {
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: prefersReducedMotion ? 0 : 0.5, ease: CALM_EASE }}
+        transition={{ duration: prefersReducedMotion ? 0 : DURATION.slow, ease: CALM_EASE }}
         className="space-y-12"
       >
         <section
@@ -93,7 +93,7 @@ export function ScentQuizFlow() {
             <div className="space-y-3 md:col-span-7">
               <p className="editorial-meta">พาสปอร์ตกลิ่นหอมดี</p>
               <h2 id="scent-result" className="text-balance">
-                {profile.nameEn} · {profile.nameTh}
+                {profile.nameTh} <em lang="en">{profile.nameEn}</em>
               </h2>
               <p className="text-balance font-serif text-lg text-[color:var(--color-clay-text)]">
                 {profile.subtitle}
@@ -216,22 +216,32 @@ export function ScentQuizFlow() {
       className="questions"
     >
       <div className="quiz-scene">
-        <Image
-          fill
-          sizes="(max-width: 768px) 100vw,40vw"
-          alt=""
-          key={stepIndex}
-          loading="eager"
-          src={
-            [
-              "/images/editorial/article-3.jpg",
-              "/images/editorial/hero-warm-botanical-table.jpg",
-              "/story/floral.webp",
-              "/images/editorial/article-home-light.jpg",
-              "/story/woody.webp",
-            ][stepIndex] ?? "/story/hero.webp"
-          }
-        />
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={stepIndex}
+            initial={{ opacity: 0, scale: prefersReducedMotion ? 1 : 1.04 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: prefersReducedMotion ? 0 : DURATION.gentle, ease: CALM_EASE }}
+          >
+            <Image
+              fill
+              sizes="(max-width: 767px) 100vw,40vw"
+              style={stepIndex === 0 ? { objectPosition: "25% center" } : undefined}
+              alt=""
+              loading="eager"
+              src={
+                [
+                  "/images/editorial/article-3.jpg",
+                  "/images/editorial/hero-warm-botanical-table.jpg",
+                  "/story/floral.webp",
+                  "/images/editorial/article-home-light.jpg",
+                  "/story/woody.webp",
+                ][stepIndex] ?? "/story/hero.webp"
+              }
+            />
+          </motion.div>
+        </AnimatePresence>
       </div>
       <div className="space-y-3 sm:space-y-5">
         <div className="flex items-center gap-4">
@@ -273,11 +283,7 @@ export function ScentQuizFlow() {
                   type="button"
                   onClick={() => handleSelectOption(currentQuestion.id, option.tone)}
                   aria-pressed={isSelected}
-                  className={`tactile-press group block min-h-16 w-full px-1 py-2 text-left leading-[1.55] transition-colors duration-200 sm:px-2 sm:py-3 ${
-                    isSelected
-                      ? "bg-[var(--color-surface-warm)]"
-                      : "bg-transparent hover:bg-[var(--color-surface-warm)]/70"
-                  }`}
+                  className="scent-choice group"
                 >
                   <span className="block space-y-0.5">
                     <span className="block text-balance font-medium text-[color:var(--ink)] transition-colors group-hover:text-[color:var(--sea)]">
@@ -287,6 +293,7 @@ export function ScentQuizFlow() {
                       {option.helper}
                     </span>
                   </span>
+                  <span className="choice-mark" aria-hidden="true" />
                 </button>
               );
             })}

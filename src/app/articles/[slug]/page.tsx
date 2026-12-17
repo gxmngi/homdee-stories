@@ -80,19 +80,19 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
             <ThaiPhrases text={article.title} />
           </h1>
 
-          <p className="pt-1">
+          <div className="story-byline">
             <Link
               href={`/articles?pillar=${article.pillar}`}
-              className="inline-flex min-h-12 items-center text-[0.875rem] text-[#5E5951] transition-colors hover:text-[#191816]"
+              className="inline-flex min-h-12 items-center text-[0.875rem] text-[#5E5951]"
             >
               {PILLAR_LABELS[article.pillar].series}
             </Link>
-          </p>
-          <SaveStory slug={article.slug} />
+            <SaveStory slug={article.slug} />
+          </div>
         </header>
 
         {/* Lead Photography Anchor (Wider than Reading Column) */}
-        <div className="mx-auto mb-7 max-w-[1440px] sm:mb-14">
+        <div className="story-cover mx-auto mb-7 max-w-[1440px] sm:mb-14">
           <EditorialImage
             photo={coverPhoto}
             aspect="16/9"
@@ -112,26 +112,20 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
               {WORKSHOP_ENABLED && (
                 <>
                   สามารถดูตารางกิจกรรม{" "}
-                  <Link
-                    href="/workshop"
-                    className="underline decoration-[#191816]/60 decoration-1 underline-offset-[5px] transition-colors hover:text-[#465645] hover:decoration-[#465645]"
-                  >
+                  <Link href="/workshop" className="underline decoration-1 underline-offset-[5px]">
                     Discover Your Scent
                   </Link>{" "}
                 </>
               )}
               สำรวจโทนกลิ่นประจำตัวผ่าน{" "}
-              <Link
-                href="/quiz"
-                className="underline decoration-[#191816]/60 decoration-1 underline-offset-[5px] transition-colors hover:text-[#465645] hover:decoration-[#465645]"
-              >
+              <Link href="/quiz" className="underline decoration-1 underline-offset-[5px]">
                 Scent Passport
               </Link>{" "}
               หรือสอบถามทีมบรรณาธิการเพิ่มเติมได้ทาง{" "}
               <LineOaLink
                 fallbackContentId={article.contentId}
                 prefillMessage={`สวัสดีครับ/ค่ะ อ่านบทความ “${article.title}” แล้วมีคำถามอยากสอบถามเพิ่มเติม`}
-                className="underline decoration-[#191816]/60 decoration-1 underline-offset-[5px] transition-colors hover:text-[#465645] hover:decoration-[#465645]"
+                className="underline decoration-1 underline-offset-[5px]"
               >
                 LINE
               </LineOaLink>
@@ -172,7 +166,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
 
             <div className="grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-3">
               {relatedArticles.map((related) => (
-                <article key={related.slug} className="group flex flex-col">
+                <article key={related.slug} className="group story-preview flex flex-col">
                   <Link href={`/articles/${related.slug}`} className="block overflow-hidden">
                     <EditorialImage
                       photo={getArticleCover(related.slug)}
@@ -184,10 +178,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
                   <div className="mt-5 flex flex-1 flex-col justify-between space-y-4">
                     <div className="space-y-2">
                       <h3 className="font-serif text-[1.25rem] font-normal leading-[1.42]">
-                        <Link
-                          href={`/articles/${related.slug}`}
-                          className="text-[#191816] transition-colors duration-200 group-hover:text-[#465645]"
-                        >
+                        <Link href={`/articles/${related.slug}`} className="story-title">
                           {related.title}
                         </Link>
                       </h3>

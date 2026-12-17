@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "@/components/ui/NavigationLink";
-import { HairlineRuleDraw } from "@/components/motion/EditorialMotionPrimitives";
+import { CitrusSprig } from "@/components/ui/CitrusSprig";
 
 type PollChoice = "fresh" | "warm";
 
@@ -15,13 +15,13 @@ const POLL_OPTIONS: ReadonlyArray<{
 }> = [
   {
     id: "fresh",
-    title: "สดชื่นยามเช้า — เปลือกส้ม มะกรูด และใบสมุนไพร",
-    sensory: "ส้มและสมุนไพร",
+    title: "ผิวส้ม มะกรูด และใบสะระแหน่",
+    sensory: "เช้าหลังเปิดหน้าต่าง",
   },
   {
     id: "warm",
-    title: "อบอุ่นยามบ่าย — แก่นไม้ซีดาร์ ยางไม้ และดอกไม้ละมุน",
-    sensory: "ไม้และดอกไม้อ่อน",
+    title: "ไม้ซีดาร์กับกลิ่นดอกไม้อ่อน ๆ",
+    sensory: "บ่ายในมุมอ่านหนังสือ",
   },
 ] as const;
 
@@ -51,23 +51,21 @@ export function ScentMemoryCommunitySection() {
 
   return (
     <section id="scent-community" aria-labelledby="scent-community-heading" className="pb-12">
-      <div className="mx-auto px-[2cqw]">
-        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+      <div className="mx-auto">
+        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
           <div className="space-y-3 lg:col-span-5">
-            <p className="font-serif text-[0.875rem] text-[color:var(--color-text-secondary)]">
-              บันทึกไว้ในเบราว์เซอร์นี้
-            </p>
+            <CitrusSprig />
             <h2
               id="scent-community-heading"
               className="font-serif text-[1.5rem] font-normal leading-[1.38] text-[color:var(--ink)] sm:text-[1.75rem]"
             >
               วันนี้อยากให้บ้านมีกลิ่นแบบไหน
             </h2>
+            <p className="text-base text-[var(--sea)]">เก็บคำตอบไว้ในเบราว์เซอร์นี้</p>
             {selected && (
               <p className="pt-1 text-[1rem] leading-[1.8] text-[color:var(--color-text-secondary)]">
-                เลือกไว้แล้ว{" "}
                 <Link href="/quiz" className="editorial-link text-[1rem] text-[color:var(--ink)]">
-                  สำรวจโทนกลิ่นละเอียดขึ้นผ่าน Scent Passport →
+                  ลองสำรวจกลิ่นที่ชอบ →
                 </Link>
               </p>
             )}
@@ -83,13 +81,9 @@ export function ScentMemoryCommunitySection() {
                   type="button"
                   aria-pressed={isPicked}
                   onClick={() => handleVote(option.id)}
-                  className={`tactile-press group block min-h-20 w-full border-l-2 px-3 py-5 text-left ${
-                    isPicked
-                      ? "border-[var(--sea)] bg-[var(--mist)]"
-                      : "border-transparent hover:bg-[var(--mist)]/50"
-                  }`}
+                  className="scent-choice"
                 >
-                  <div className="flex items-baseline justify-between gap-4">
+                  <div className="flex items-center justify-between gap-4">
                     <div className="space-y-1">
                       <span className="block font-serif text-[0.875rem] text-[color:var(--color-text-secondary)]">
                         {option.sensory}
@@ -99,17 +93,13 @@ export function ScentMemoryCommunitySection() {
                       </span>
                     </div>
 
-                    <span className="shrink-0 text-base text-[color:var(--sea)]">
-                      เลือก<span className={isPicked ? "" : "invisible"}>แล้ว</span>
-                    </span>
+                    <span className="choice-mark" aria-hidden="true" />
                   </div>
                 </button>
               );
             })}
           </div>
         </div>
-
-        <HairlineRuleDraw className="mt-20" />
       </div>
     </section>
   );

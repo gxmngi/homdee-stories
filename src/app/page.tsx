@@ -36,7 +36,7 @@ export default function HomePage() {
           </header>
           <div>
             {stories.map(({ slug, title, excerpt }) => (
-              <Link key={slug} href={"/articles/" + slug}>
+              <Link className="story-preview" key={slug} href={"/articles/" + slug}>
                 <div>
                   <Image
                     src={getArticleCover(slug).src}
@@ -45,7 +45,7 @@ export default function HomePage() {
                     sizes="(max-width:700px) 100vw,60vw"
                   />
                 </div>
-                <h3>{title}</h3>
+                <h3 className="story-title">{title}</h3>
                 <p>{excerpt}</p>
               </Link>
             ))}
