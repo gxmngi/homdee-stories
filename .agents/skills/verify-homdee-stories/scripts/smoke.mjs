@@ -69,7 +69,7 @@ async function run() {
     }
 
     const passport = page.getByRole("region", { name: "บัตร Scent Passport ของคุณ", exact: true });
-    const result = passport.getByRole("heading", { name: "Fresh · โทนสดชื่น โปร่งโล่ง", exact: true });
+    const result = passport.getByRole("heading", { name: "โทนสดชื่น โปร่งโล่ง Fresh", exact: true });
     await result.waitFor();
     const recommendation = page.getByRole("link", { name: /เปิดอ่านเรื่องเล่านี้/u });
     assert.equal(await recommendation.getAttribute("href"), "/articles/understanding-natural-scent-notes");

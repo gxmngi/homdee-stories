@@ -154,6 +154,9 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
         </div>
       </div>
 
+      <p className="sr-only" role="status" aria-atomic="true">
+        พบ {filteredArticles.length} เรื่อง
+      </p>
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={selectedPillar}
@@ -172,7 +175,10 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
               </p>
               <button
                 type="button"
-                onClick={() => updateArchive({ pillar: "all", q: "" })}
+                onClick={() => {
+                  updateArchive({ pillar: "all", q: "" });
+                  search.current?.focus();
+                }}
                 className="editorial-link tactile-press text-[length:var(--font-size-sm)]"
               >
                 ล้างตัวกรอง

@@ -1,3 +1,4 @@
+import { HomdeeMark } from "@/components/ui/HomdeeMark";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import Link from "@/components/ui/NavigationLink";
 import { LineOaLink } from "@/components/ui/LineOaLink";
@@ -9,7 +10,7 @@ export function SiteFooter() {
     <footer className="journal-end">
       <div>
         <Link href="/" className="signature">
-          HOMDEE
+          <HomdeeMark /> HOMDEE
         </Link>
         <nav aria-label="อ่านต่อ">
           <Link href="/articles">คลังเรื่องเล่า</Link>

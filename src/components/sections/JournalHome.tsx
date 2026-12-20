@@ -66,7 +66,9 @@ function useSlider(label: string) {
       </button>
       <span className="film-count" aria-hidden="true">
         <span key={index}>{String(index + 1).padStart(2, "0")}</span>
-        <i />
+        <i>
+          <b style={{ transform: "scaleX(" + (index + 1) / collections.length + ")" }} />
+        </i>
         {String(collections.length).padStart(2, "0")}
       </span>
     </div>
@@ -77,26 +79,22 @@ function Scene({ slide }: { slide: ReturnType<typeof useSlider> }) {
   const reduced = useReducedMotion();
   const { index, dir } = slide;
   const transition = { duration: reduced ? 0 : DURATION.slide, ease: BREATHE_EASE };
-  const video = useRef<HTMLVideoElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
   const [paused, pause] = useState(false);
   useEffect(() => {
-    const el = video.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry?.isIntersecting && !paused && !reduced) void el.play().catch(() => pause(true));
-      else el.pause();
-    });
+    const el = frame.current;
+    if (!el || reduced || index === 0) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(!!entry?.isIntersecting));
     observer.observe(el);
-    return () => {
-      observer.disconnect();
-      el.pause();
-    };
-  }, [index, paused, reduced]);
+    return () => observer.disconnect();
+  }, [index, slide.revision, reduced]);
   return (
     <>
       <AnimatePresence initial={false} custom={dir}>
         <motion.div
           className="scene"
+          ref={frame}
           key={slide.revision}
           initial={reduced ? false : { x: dir * 100 + "%" }}
           animate={{ x: "0%" }}
@@ -117,25 +115,21 @@ function Scene({ slide }: { slide: ReturnType<typeof useSlider> }) {
             }}
             transition={transition}
           >
-            <Image unoptimized fill src={slide.item.photo} alt="" />
-            {index > 0 && !reduced && (
-              <video
-                aria-hidden="true"
-                ref={video}
-                muted
-                loop
-                playsInline
-                poster={slide.item.photo}
-                src={slide.item.photo.replace("/posters", "").replace(".jpg", "-sm.mp4")}
-              />
-            )}
+            <Image
+              unoptimized
+              fill
+              src={slide.item.photo}
+              alt=""
+              className={index > 0 && !reduced ? "story-drift" : undefined}
+              style={{ animationPlayState: visible && !paused ? "running" : "paused" }}
+            />
           </motion.div>
         </motion.div>
       </AnimatePresence>
       {index > 0 && !reduced && (
         <button
           className="play round-control"
-          aria-label={paused ? "เล่นวิดีโอ" : "หยุดวิดีโอ"}
+          aria-label={paused ? "เล่นภาพเคลื่อนไหวต่อ" : "หยุดภาพเคลื่อนไหว"}
           onClick={() => pause(!paused)}
         >
           {paused ? <Play /> : <Pause />}
@@ -195,10 +189,15 @@ export function JournalHome() {
 export function FeaturedStories() {
   const feature = useSlider("เรื่องเล่าจากบ้าน");
   return (
-    <section id="featured" {...feature.props}>
+    <section
+      id="featured"
+      data-slide={feature.index}
+      data-direction={feature.dir}
+      {...feature.props}
+    >
       <Scene slide={feature} />
       <div className="story-copy" aria-live="polite">
-        <div key={feature.index}>
+        <div key={feature.revision}>
           <span className="story-kicker">{feature.item.title}</span>
           <h2>{feature.item.heading}</h2>
           <p>

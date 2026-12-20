@@ -155,7 +155,9 @@ export function SafetyCallout({ title = "ข้อควรระวังสำ
         <Warning size={20} aria-hidden="true" className="mt-0.5 shrink-0" />
         <span>{title}</span>
       </p>
-      <div className="space-y-2 text-[1.0625rem] leading-[1.85] text-[#191816]">{children}</div>
+      <div className="space-y-2 text-[1.0625rem] leading-[1.85] text-[color:var(--ink)]">
+        {children}
+      </div>
     </aside>
   );
 }
@@ -171,14 +173,14 @@ export function MythVsFact({ myth, fact }: MythVsFactProps) {
       aria-label="เปรียบเทียบความเข้าใจผิดและข้อเท็จจริง"
       className="mx-auto my-11 max-w-[64ch] border-y border-[#191816]"
     >
-      <div className="grid divide-y divide-[#E5E0D6] sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+      <div className="grid divide-y divide-[var(--color-border-subtle)] sm:grid-cols-2 sm:divide-x sm:divide-y-0">
         <div className="space-y-2 py-6 sm:pr-6">
           <p className="text-[0.875rem] font-medium text-[#7E5438]">ความเชื่อที่พบบ่อย</p>
-          <p className="text-[1.0625rem] leading-[1.82] text-[#191816]">{myth}</p>
+          <p className="text-[1.0625rem] leading-[1.82] text-[color:var(--ink)]">{myth}</p>
         </div>
         <div className="space-y-2 py-6 sm:pl-6">
           <p className="text-[0.875rem] font-medium text-[#465645]">ข้อเท็จจริงที่ควรรู้</p>
-          <p className="text-[1.0625rem] leading-[1.82] text-[#191816]">{fact}</p>
+          <p className="text-[1.0625rem] leading-[1.82] text-[color:var(--ink)]">{fact}</p>
         </div>
       </div>
     </section>
@@ -194,10 +196,10 @@ export function KeyTakeaway({ title = "บทสรุปท้ายเรื�
   return (
     <aside
       aria-label={title}
-      className="mx-auto my-11 max-w-[64ch] space-y-3 border-y border-[#E5E0D6] py-7"
+      className="mx-auto my-11 max-w-[64ch] space-y-3 border-y border-[var(--color-border-subtle)] py-7"
     >
-      <p className="text-[0.875rem] text-[#5E5951]">{title}</p>
-      <div className="space-y-2 font-serif text-[1.25rem] leading-[1.72] text-[#191816]">
+      <p className="text-[0.875rem] text-[color:var(--color-text-secondary)]">{title}</p>
+      <div className="space-y-2 font-serif text-[1.25rem] leading-[1.72] text-[color:var(--ink)]">
         {children}
       </div>
     </aside>
@@ -213,37 +215,44 @@ export const mdxComponents = {
   KeyTakeaway,
   h2: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h2
-      className="mx-auto mt-14 mb-5 max-w-[64ch] font-serif text-[1.625rem] font-normal leading-[1.38] text-[#191816] sm:text-[1.8125rem]"
+      className="mx-auto mt-14 mb-5 max-w-[64ch] font-serif text-[1.625rem] font-normal leading-[1.38] text-[color:var(--ink)] sm:text-[1.8125rem]"
       {...props}
     />
   ),
   h3: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h3
-      className="mx-auto mt-9 mb-3 max-w-[64ch] font-serif text-[1.3125rem] font-normal leading-[1.42] text-[#191816]"
+      className="mx-auto mt-9 mb-3 max-w-[64ch] font-serif text-[1.3125rem] font-normal leading-[1.42] text-[color:var(--ink)]"
       {...props}
     />
   ),
   p: (props: React.HTMLAttributes<HTMLParagraphElement>) => (
-    <p className="mx-auto mb-6 max-w-[64ch] font-normal leading-[1.9] text-[#191816]" {...props} />
+    <p
+      className="mx-auto mb-6 max-w-[64ch] font-normal leading-[1.9] text-[color:var(--ink)]"
+      {...props}
+    />
   ),
   ul: (props: React.HTMLAttributes<HTMLUListElement>) => (
     <ul
-      className="mx-auto mb-7 max-w-[64ch] list-disc space-y-2.5 pl-6 leading-[1.85] text-[#191816]"
+      className="mx-auto mb-7 max-w-[64ch] list-disc space-y-2.5 pl-6 leading-[1.85] text-[color:var(--ink)]"
       {...props}
     />
   ),
   ol: (props: React.HTMLAttributes<HTMLOListElement>) => (
     <ol
-      className="mx-auto mb-7 max-w-[64ch] list-decimal space-y-2.5 pl-6 leading-[1.85] text-[#191816]"
+      className="mx-auto mb-7 max-w-[64ch] list-decimal space-y-2.5 pl-6 leading-[1.85] text-[color:var(--ink)]"
       {...props}
     />
   ),
-  li: (props: React.HTMLAttributes<HTMLLIElement>) => <li className="text-[#191816]" {...props} />,
+  li: (props: React.HTMLAttributes<HTMLLIElement>) => (
+    <li className="text-[color:var(--ink)]" {...props} />
+  ),
   blockquote: (props: React.HTMLAttributes<HTMLQuoteElement>) => (
     <blockquote
-      className="mx-auto my-10 max-w-[58ch] text-center font-serif text-[1.375rem] leading-[1.7] text-[#2C2A27] sm:text-[1.5rem]"
+      className="mx-auto my-10 max-w-[58ch] text-center font-serif text-[1.375rem] leading-[1.7] text-[color:var(--ink)] sm:text-[1.5rem]"
       {...props}
     />
   ),
-  hr: () => <hr className="mx-auto my-12 max-w-[64ch] border-0 border-t border-[#E5E0D6]" />,
+  hr: () => (
+    <hr className="mx-auto my-12 max-w-[64ch] border-0 border-t border-[var(--color-border-subtle)]" />
+  ),
 };

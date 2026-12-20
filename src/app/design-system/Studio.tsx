@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { HomdeeLoading } from "@/components/ui/HomdeeMark";
 import { ArrowRight } from "lucide-react";
 import { JournalHome, FeaturedStories } from "@/components/sections/JournalHome";
 import { BotanicalIndex } from "@/components/sections/BotanicalIndex";
@@ -9,7 +10,7 @@ import { DURATION } from "@/lib/motion-tokens";
 import Link from "@/components/ui/NavigationLink";
 import styles from "./studio.module.css";
 
-const samples = ["สีและตัวอักษร", "ฉากเปิด", "คลังเรื่องเล่า", "แบบสำรวจ"] as const;
+const samples = ["สีและตัวอักษร", "ฉากเปิด", "คลังเรื่องเล่า", "แบบสำรวจ", "โลโก้ขณะโหลด"] as const;
 const colors = [
   ["cream", "กระดาษ"],
   ["ink", "หมึก"],
@@ -31,7 +32,14 @@ export function Studio({ children }: { children: ReactNode }) {
         <p lang="en">HOMDEE　/　Design System</p>
         <div role="group" aria-label="เลือกตัวอย่าง">
           {samples.map((item) => (
-            <button key={item} aria-pressed={sample === item} onClick={() => setSample(item)}>
+            <button
+              key={item}
+              aria-pressed={sample === item}
+              onClick={() => {
+                setSample(item);
+                if (item === "โลโก้ขณะโหลด") setTake((n) => n + 1);
+              }}
+            >
               {item}
             </button>
           ))}
@@ -47,6 +55,11 @@ export function Studio({ children }: { children: ReactNode }) {
           </div>
         )}
       </div>
+      {sample === "โลโก้ขณะโหลด" && (
+        <div className="story-loading">
+          <HomdeeLoading key={take} preview label="กำลังเปิดเรื่องเล่า…" />
+        </div>
+      )}
       {sample === "สีและตัวอักษร" && (
         <div className={styles.sheet}>
           <h1>แสงเช้าที่โต๊ะริมหน้าต่าง</h1>

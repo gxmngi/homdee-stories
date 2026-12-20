@@ -126,6 +126,7 @@ export function buildOrganizationJsonLd() {
     alternateName: SITE_CONFIG.nameEn,
     url: SITE_CONFIG.url,
     description: SITE_CONFIG.tagline,
+    logo: `${SITE_CONFIG.url}/story/homdee.png`,
     sameAs: SOCIAL_PROFILES.map((profile) => profile.href),
   };
 }

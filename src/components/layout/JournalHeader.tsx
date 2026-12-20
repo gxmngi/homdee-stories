@@ -1,5 +1,6 @@
 "use client";
-import { CitrusSprig } from "@/components/ui/CitrusSprig";
+import { HomdeeMark } from "@/components/ui/HomdeeMark";
+import { useSaved } from "@/components/ui/SaveStory";
 import Link from "@/components/ui/NavigationLink";
 import { LineOaLink } from "@/components/ui/LineOaLink";
 import { Bookmark, Search, Menu, X } from "lucide-react";
@@ -14,6 +15,7 @@ const menu = [
 ] as const;
 
 export function JournalHeader() {
+  const savedCount = useSaved().split(",").filter(Boolean).length;
   const segment = useSelectedLayoutSegment();
   const dialog = useRef<HTMLDialogElement>(null);
   const items = menu.map(([href, label]) => (
@@ -24,10 +26,7 @@ export function JournalHeader() {
   return (
     <header className="journal-header">
       <Link className="identity" href="/" aria-label="หอมดี มีเรื่องเล่า หน้าแรก">
-        <svg width="38" height="38" viewBox="0 0 36 36" aria-hidden="true">
-          <path fill="currentColor" d="M2 33V14L18 2l16 12v19H23V21a5 5 0 00-10 0v12Z" />
-          <path fill="var(--cream)" d="M17 15Q13 9 22 8q0 6-5 7" />
-        </svg>
+        <HomdeeMark />
         <span translate="no">
           HOMDEE<small>หอมดี มีเรื่องเล่า</small>
         </span>
@@ -37,15 +36,23 @@ export function JournalHeader() {
         <Link
           href="/articles#article-search"
           aria-label="ค้นหาเรื่องเล่า"
-          onClick={() => {
-            if (location.pathname === "/articles" && !location.search)
-              document.getElementById("article-search")?.focus();
+          onClick={(event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            const input = document.getElementById("article-search");
+            if (location.pathname !== "/articles" || !(input instanceof HTMLInputElement)) return;
+            event.preventDefault();
+            input.focus({ preventScroll: true });
+            input.select();
+            input.scrollIntoView({ block: "center" });
           }}
         >
           <Search />
         </Link>
-        <Link href="/articles?saved=1" aria-label="เรื่องที่บันทึก">
-          <Bookmark />
+        <Link
+          href="/articles?saved=1"
+          aria-label={savedCount ? "เรื่องที่บันทึก " + savedCount + " เรื่อง" : "เรื่องที่บันทึก"}
+        >
+          <Bookmark fill={savedCount ? "currentColor" : "none"} />
         </Link>
         <LineOaLink showIcon className="header-line">
           คุยทาง LINE
@@ -71,7 +78,9 @@ export function JournalHeader() {
           <button aria-label="ปิดเมนู" onClick={() => dialog.current?.close()}>
             <X />
           </button>
-          <CitrusSprig />
+          <span className="menu-emblem">
+            <HomdeeMark />
+          </span>
           {items}
           <LineOaLink showIcon>คุยทาง LINE</LineOaLink>
         </div>

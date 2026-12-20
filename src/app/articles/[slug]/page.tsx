@@ -64,7 +64,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
   });
 
   return (
-    <article className="bg-[#FCFBF8]">
+    <article className="bg-transparent">
       <ReadingProgressBar />
       <script
         type="application/ld+json"
@@ -76,14 +76,14 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
           <ArrowLeft size={18} aria-hidden="true" /> คลังเรื่องเล่า
         </Link>
         <header className="mx-auto mt-2 mb-6 max-w-[880px] space-y-1 text-center sm:mt-4 sm:mb-8 sm:space-y-3">
-          <h1 className="pt-1 text-balance font-serif text-[1.9375rem] font-normal leading-[1.36] text-[#191816] sm:text-[2.375rem]">
+          <h1 className="pt-1 text-balance font-serif text-[1.9375rem] font-normal leading-[1.36] text-[color:var(--ink)] sm:text-[2.375rem]">
             <ThaiPhrases text={article.title} />
           </h1>
 
           <div className="story-byline">
             <Link
               href={`/articles?pillar=${article.pillar}`}
-              className="inline-flex min-h-12 items-center text-[0.875rem] text-[#5E5951]"
+              className="inline-flex min-h-12 items-center text-[0.875rem] text-[color:var(--color-text-secondary)]"
             >
               {PILLAR_LABELS[article.pillar].series}
             </Link>
@@ -102,12 +102,12 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
         </div>
 
         {/* Essay Body (Wide Container for Break-out Spreads; Prose Elements Self-Center at 64ch) */}
-        <div className="mx-auto max-w-[1060px]">
+        <div className="reading-column mx-auto max-w-[1060px]">
           <MDXRemote source={article.content} components={mdxComponents} />
 
           {/* Whisper-Quiet Commerce Closing Line & Editorial Credits */}
           <footer className="mx-auto mt-14 max-w-[64ch] space-y-8">
-            <p className="leading-[1.85] text-[#2C2A27]">
+            <p className="leading-[1.85] text-[color:var(--ink)]">
               หากอยากทดลองสัมผัสโทนกลิ่นธรรมชาติด้วยตัวเอง{" "}
               {WORKSHOP_ENABLED && (
                 <>
@@ -132,13 +132,15 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
             </p>
 
             {/* Magazine Credits */}
-            <div className="space-y-1.5 border-t border-[#E5E0D6] pt-6 font-serif text-[0.9375rem] text-[#4A4640]">
+            <div className="space-y-1.5 border-t border-[var(--color-border-subtle)] pt-6 font-serif text-[0.9375rem] text-[color:var(--color-text-secondary)]">
               <p>เรื่องโดย {article.author}</p>
               <p>ภาพ: {coverPhoto.credit}</p>
             </div>
 
-            <aside className="border-t border-[#E5E0D6] pt-5 text-[0.875rem] leading-[1.8] text-[#6B655C]">
-              <span className="font-medium text-[#4A4640]">หมายเหตุด้านข้อมูล:</span>{" "}
+            <aside className="border-t border-[var(--color-border-subtle)] pt-5 text-[0.875rem] leading-[1.8] text-[color:var(--color-text-secondary)]">
+              <span className="font-medium text-[color:var(--color-text-secondary)]">
+                หมายเหตุด้านข้อมูล:
+              </span>{" "}
               {article.safetyNote}
             </aside>
           </footer>
@@ -149,11 +151,11 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
       {relatedArticles.length > 0 && (
         <section
           aria-label="เรื่องเล่าที่เกี่ยวข้อง"
-          className="border-t border-[#E5E0D6] bg-[#F2EFE9] py-18 sm:py-22"
+          className="border-t border-[var(--color-border-subtle)] bg-[var(--color-surface-warm)] py-18 sm:py-22"
         >
-          <div className="mx-auto space-y-10 px-[var(--gutter)]">
+          <div className="related-stories mx-auto space-y-10">
             <div className="flex items-baseline justify-between gap-4">
-              <h2 className="font-serif text-[1.5rem] font-normal text-[#191816] sm:text-[1.75rem]">
+              <h2 className="font-serif text-[1.5rem] font-normal text-[color:var(--ink)] sm:text-[1.75rem]">
                 {PILLAR_LABELS[article.pillar].series}
               </h2>
               <Link
@@ -167,7 +169,11 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
             <div className="grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-3">
               {relatedArticles.map((related) => (
                 <article key={related.slug} className="group story-preview flex flex-col">
-                  <Link href={`/articles/${related.slug}`} className="block overflow-hidden">
+                  <Link
+                    href={`/articles/${related.slug}`}
+                    aria-label={related.title}
+                    className="block overflow-hidden"
+                  >
                     <EditorialImage
                       photo={getArticleCover(related.slug)}
                       aspect="3/2"
@@ -182,13 +188,13 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
                           {related.title}
                         </Link>
                       </h3>
-                      <p className="text-[1.0625rem] font-normal leading-[1.8] text-[#4A4640]">
+                      <p className="text-[1.0625rem] font-normal leading-[1.8] text-[color:var(--color-text-secondary)]">
                         {related.excerpt}
                       </p>
                     </div>
 
-                    <div className="flex items-baseline justify-between gap-3 border-t border-[#DED8CC] pt-3">
-                      <span className="text-[0.875rem] text-[#5E5951]">
+                    <div className="flex items-baseline justify-between gap-3 border-t border-[var(--color-border-subtle)] pt-3">
+                      <span className="text-[0.875rem] text-[color:var(--color-text-secondary)]">
                         {PILLAR_LABELS[related.pillar].series}
                       </span>
                     </div>

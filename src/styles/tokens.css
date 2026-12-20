@@ -14,8 +14,14 @@
   --press: 110ms;
   --feedback: 200ms;
   --reveal: 420ms;
+  --exposure: 1.65s;
+  --develop: cubic-bezier(0.2, 0.65, 0.22, 1);
   --space: clamp(64px, 8cqw, 144px);
-  --rail: clamp(16px, 2.7vw, 52px);
+  --rail: clamp(16px, 3.5vw, 72px);
+  --layout-wide: 1800px;
+  --layout-stories: 1600px;
+  --layout-quiz: 1280px;
+  --layout-reading: 760px;
   --control-height: var(--touch-target-min);
   --control-inset: clamp(1rem, 2.1cqw, 1.625rem);
   --control-gap: 0.625rem;

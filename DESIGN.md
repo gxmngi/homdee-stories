@@ -18,6 +18,6 @@ Warm editorial photography, tactile materials, quiet ink-blue Thai lettering and
 
 ## Motion
 
-The candle settles over 1.55s. Each Thai line rises as a unit over 880ms with a 170ms offset. Keep both actions visible from the first frame. Reduced motion removes entry animations and uses posters in the story film.
+A veil of window light clears as the candle settles over 1.65s. Each Thai line rises as a unit over 880ms with a 170ms offset. Keep both actions visible from the first frame. Reduced motion removes entry animations and keeps the featured photographs still. Slide text follows the direction of travel. The counter line shows the current position. Let quiz answers advance immediately and keep the previous photograph until its replacement is ready.
 
 See the [editorial review guide](docs/DESIGN_REVIEW.md) for checks and examples.

@@ -1,0 +1,72 @@
+.mark {
+  display: block;
+  position: relative;
+  flex: none;
+  inline-size: var(--mark-size, 3rem);
+  aspect-ratio: 1;
+  background: currentColor;
+  mask: url("/story/homdee.png") center / contain no-repeat;
+}
+
+.loading {
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+  color: var(--ink);
+  font: 500 var(--font-size-sm)/1.6 var(--display);
+  --mark-size: 5rem;
+}
+
+.mark[data-loading] {
+  background: var(--sky);
+}
+.mark[data-loading]::before {
+  content: "";
+  position: absolute;
+  inset: -40% 0;
+  background: linear-gradient(165deg, transparent 4%, var(--sea) 17%, var(--ink) 30%);
+  animation: draw-ink 1.85s cubic-bezier(0.42, 0, 0.32, 1) infinite;
+}
+@keyframes draw-ink {
+  0% {
+    transform: translateY(76%);
+  }
+  62%,
+  78% {
+    transform: translateY(-18%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-18%);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark[data-loading] {
+    background: currentColor;
+  }
+  .mark[data-loading]::before {
+    display: none;
+  }
+  .preview .mark[data-loading] {
+    background: var(--sky);
+  }
+  .preview .mark[data-loading]::before {
+    display: block;
+    animation-name: draw-ink !important;
+    animation-iteration-count: 2;
+  }
+}
+@media (forced-colors: active) {
+  .mark,
+  .mark[data-loading],
+  .preview .mark[data-loading] {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+  .mark[data-loading]::before,
+  .preview .mark[data-loading]::before {
+    display: none;
+  }
+}

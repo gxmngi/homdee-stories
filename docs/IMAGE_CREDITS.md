@@ -1,5 +1,7 @@
 # เครดิตภาพในที่เก็บนี้
 
+ภาพสไลด์หน้าแรก `public/story/tea.webp` และ `public/story/shared-home.webp` สร้างด้วย OpenAI ImageGen โดยใช้ `public/story/cozy.webp` เป็นภาพอ้างอิงแสงและสี
+
 ตรวจไฟล์ใน `public/images/editorial` เมื่อ 10 ธันวาคม 2026
 
 ทุกไฟล์ `.jpg` มีเฉพาะโปรไฟล์สี sRGB (ข้อความลิขสิทธิ์ของโปรไฟล์คือ Hewlett-Packard / IEC ไม่ใช่ชื่อช่างภาพ) ไม่มี EXIF ของผู้ถ่าย กล้อง ลิขสิทธิ์ หรือ URL ต้นทาง

@@ -1,3 +1,4 @@
+import { HomdeeLoading } from "@/components/ui/HomdeeMark";
 import { Suspense } from "react";
 import { Container } from "@/components/ui/Container";
 import { ArticlesBrowser } from "@/components/sections/ArticlesBrowser";
@@ -16,7 +17,7 @@ export default function ArticlesPage() {
   const articles = getAllArticles();
 
   return (
-    <Container className="pt-4 pb-20 space-y-4 sm:space-y-6 sm:py-8 sm:pb-24">
+    <Container className="archive-page pt-4 pb-20 space-y-4 sm:space-y-6 sm:py-8 sm:pb-24">
       <header>
         <h1 className="archive-heading">
           <MaskedTextReveal immediate>คลังเรื่องเล่า</MaskedTextReveal>
@@ -24,8 +25,8 @@ export default function ArticlesPage() {
       </header>
       <Suspense
         fallback={
-          <div className="border-y border-[var(--color-border-subtle)] py-12 text-center text-[color:var(--color-text-secondary)]">
-            กำลังเปิดคลังเรื่องเล่า…
+          <div className="story-loading">
+            <HomdeeLoading label="กำลังเปิดคลังเรื่องเล่า…" />
           </div>
         }
       >

@@ -1,3 +1,4 @@
+import { HomdeeLoading } from "@/components/ui/HomdeeMark";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArticlesBrowser } from "@/components/sections/ArticlesBrowser";
@@ -10,7 +11,7 @@ export default function DesignSystemPage() {
   if (process.env.NODE_ENV !== "development") notFound();
   return (
     <Studio>
-      <Suspense fallback={<p>กำลังเปิดคลังเรื่องเล่า…</p>}>
+      <Suspense fallback={<HomdeeLoading label="กำลังเปิดคลังเรื่องเล่า…" />}>
         <ArticlesBrowser articles={getAllArticles()} />
       </Suspense>
     </Studio>

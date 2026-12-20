@@ -5,6 +5,7 @@ import { ImageResponse } from "next/og";
 export const ogSize = { width: 1200, height: 630 };
 
 export async function renderOgImage(title: string, kicker: string) {
+  const logo = await readFile(join(process.cwd(), "public/story/homdee.png"));
   const font = await readFile(join(process.cwd(), "src/assets/fonts/NotoSerifThai-Regular.ttf"));
 
   return new ImageResponse(
@@ -16,7 +17,7 @@ export async function renderOgImage(title: string, kicker: string) {
         flexDirection: "column",
         justifyContent: "space-between",
         background: "#FCFBF8",
-        color: "#191816",
+        color: "#192D39",
         padding: "72px 80px",
       }}
     >
@@ -36,12 +37,19 @@ export async function renderOgImage(title: string, kicker: string) {
         {title}
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-        <div style={{ width: 72, height: 2, background: "#1C241E" }} />
+        {/* ImageResponse renders a standalone image outside the Next.js image pipeline. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          width={72}
+          height={72}
+          alt=""
+          src={`data:image/png;base64,${logo.toString("base64")}`}
+        />
         <div
           style={{
             display: "flex",
             fontSize: 28,
-            color: "#465645",
+            color: "#192D39",
             fontFamily: "Noto Serif Thai",
             letterSpacing: 0,
           }}
