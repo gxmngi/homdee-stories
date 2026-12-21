@@ -92,6 +92,9 @@ body:has(dialog[open]) {
   width: auto;
   padding-left: 1cqw;
 }
+.journal-tools a[aria-current="page"] {
+  color: var(--amber);
+}
 .journal-tools .open-menu {
   display: none;
 }
@@ -105,6 +108,76 @@ body:has(dialog[open]) {
   max-height: 100dvh;
   width: min(400px, 94vw);
   font-size: inherit;
+  transform: translateX(20px);
+  opacity: 0;
+  transition:
+    transform 280ms var(--ease),
+    opacity 220ms var(--ease),
+    overlay 280ms allow-discrete,
+    display 280ms allow-discrete;
+}
+.journal-header dialog[open] {
+  transform: translateX(0);
+  opacity: 1;
+}
+@starting-style {
+  .journal-header dialog[open] {
+    transform: translateX(20px);
+    opacity: 0;
+  }
+}
+.journal-header dialog::backdrop {
+  background: rgb(25 45 57 / 0);
+  transition:
+    background-color 240ms var(--ease),
+    overlay 240ms allow-discrete,
+    display 240ms allow-discrete;
+}
+.journal-header dialog[open]::backdrop {
+  background: rgb(25 45 57 / 0.32);
+}
+@starting-style {
+  .journal-header dialog[open]::backdrop {
+    background: rgb(25 45 57 / 0);
+  }
+}
+.sound-toggle {
+  color: var(--ink);
+  opacity: 0.72;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  transition:
+    color var(--feedback) var(--ease),
+    background-color var(--feedback) var(--ease),
+    opacity var(--feedback) var(--ease),
+    transform var(--press) var(--ease);
+}
+.sound-toggle[data-playing="true"] {
+  color: var(--amber);
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sound-toggle:active {
+    transform: scale(0.94);
+  }
+}
+.sound-toggle--menu {
+  width: 100%;
+  border-radius: 0;
+  border-top: 1px solid var(--sand);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font: 500 var(--font-size-sm)/1.6 var(--display);
+  color: var(--sea);
+  opacity: 1;
+}
+.sound-toggle--menu svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  stroke-width: 1.65;
 }
 .journal-header dialog div {
   display: grid;
@@ -134,13 +207,18 @@ body:has(dialog[open]) {
 }
 .journal-frame
   :is(a:not(.btn), button.editorial-link, .journal-header button, .series-menu button):is(
-    :hover,
     :focus-visible,
     :active
   ),
-.story-preview:is(a:hover, a:focus-visible, a:active, :has(a:is(:hover, :focus-visible, :active)))
-  .story-title {
+.story-preview:is(a:focus-visible, a:active, :has(a:is(:focus-visible, :active))) .story-title {
   color: var(--link-interaction);
+}
+@media (hover: hover) and (pointer: fine) {
+  .journal-frame
+    :is(a:not(.btn), button.editorial-link, .journal-header button, .series-menu button):hover,
+  .story-preview:is(a:hover, :has(a:hover)) .story-title {
+    color: var(--link-interaction);
+  }
 }
 .story-title {
   color: var(--ink);
@@ -184,6 +262,7 @@ body:has(dialog[open]) {
 }
 @media (max-width: 700px) {
   .journal-header nav,
+  .journal-tools .header-member,
   .journal-tools .header-line {
     display: none;
   }
@@ -326,9 +405,15 @@ a.line-contact {
   transform: scaleX(0);
   transition: transform 0.24s var(--ease);
 }
-.journal-header nav a:is(:hover, :focus-visible, :active, [aria-current])::after {
+.journal-header nav a:is(:focus-visible, :active, [aria-current])::after {
   transform: scaleX(1);
   transform-origin: left;
+}
+@media (hover: hover) and (pointer: fine) {
+  .journal-header nav a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
 }
 
 .journal-home :is(#featured, .invitation, #scent-community, #scent-heading) {
@@ -455,9 +540,55 @@ a.line-contact {
 }
 .journal-home {
   .picks,
+  .community-gallery,
   .invitation,
   #scent-community {
     margin-top: var(--space);
+  }
+  .community-gallery {
+    margin-inline: var(--gutter);
+    container-type: inline-size;
+  }
+  .community-gallery h2 {
+    font: 600 clamp(1.75rem, 2.65cqw, 3rem)/1.5 var(--font-serif);
+    margin-bottom: clamp(20px, 2.2cqw, 36px);
+  }
+  .community-mosaic {
+    display: grid;
+    gap: clamp(14px, 1.8cqw, 28px);
+  }
+  .community-lead {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--radius-photo);
+    background: var(--color-surface-warm);
+  }
+  .community-pair {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: clamp(14px, 1.8cqw, 28px);
+  }
+  .community-pair > div {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-photo);
+    background: var(--color-surface-warm);
+  }
+  .community-pair > div:first-child {
+    aspect-ratio: 4 / 3;
+  }
+  .community-pair > div:last-child {
+    min-height: 100%;
+  }
+  .community-mosaic img {
+    object-fit: cover;
+  }
+  .community-lead img {
+    object-position: center 42%;
+  }
+  .community-pair > div:first-child img {
+    object-position: center 24%;
   }
   .picks {
     margin-inline: var(--story-gutter);
@@ -494,7 +625,7 @@ a.line-contact {
     position: relative;
     aspect-ratio: 4/5;
     overflow: hidden;
-    border-radius: 6px;
+    border-radius: var(--radius-photo);
   }
   .picks img {
     object-fit: cover;
@@ -542,8 +673,16 @@ a.line-contact {
   }
   @container (max-width: 700px) {
     .picks > div,
+    .community-pair,
     .invitation {
       grid-template-columns: 1fr;
+    }
+    .community-lead {
+      aspect-ratio: 4 / 3;
+    }
+    .community-pair > div:last-child {
+      aspect-ratio: 4 / 3;
+      min-height: 0;
     }
     .picks > div {
       gap: 24px;
@@ -763,7 +902,7 @@ a.line-contact {
 .passport-image {
   aspect-ratio: 1.35;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: var(--radius-photo);
   width: 100%;
 }
 @media (max-width: 767px) {
@@ -793,8 +932,13 @@ a.line-contact {
   .journal-home .picks img {
     transition: transform 0.8s var(--ease);
   }
-  .journal-home .picks a:is(:hover, :focus-visible) img {
+  .journal-home .picks a:focus-visible img {
     transform: scale(1.025);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .journal-home .picks a:hover img {
+      transform: scale(1.025);
+    }
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -886,8 +1030,13 @@ a.line-contact {
     text-underline-offset: 0.38em;
     text-decoration-color: var(--dust);
   }
-  .quiz-link:is(:hover, :focus-visible, :active) {
+  .quiz-link:is(:focus-visible, :active) {
     text-decoration-color: currentColor;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .quiz-link:hover {
+      text-decoration-color: currentColor;
+    }
   }
   @container (width > 2680px) {
     .stage {
@@ -938,16 +1087,16 @@ a.line-contact {
     }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .stage img {
+    &:not([data-revisit="true"]) .stage img {
       animation: still-life var(--exposure) var(--develop) backwards;
     }
-    .stage::after {
+    &:not([data-revisit="true"]) .stage::after {
       animation: window-light var(--exposure) var(--develop) backwards;
     }
-    h1 span {
+    &:not([data-revisit="true"]) h1 span {
       animation: title-settle 0.88s cubic-bezier(0.25, 0.72, 0.32, 1) backwards;
     }
-    h1 span:last-child {
+    &:not([data-revisit="true"]) h1 span:last-child {
       animation-delay: 0.17s;
     }
   }
@@ -1021,9 +1170,15 @@ a.line-contact {
     background-color var(--feedback),
     color var(--feedback);
 }
-.journal-frame .journal-end a.talk:is(:hover, :focus-visible, :active) {
+.journal-frame .journal-end a.talk:is(:focus-visible, :active) {
   color: var(--ink);
   background: var(--cream);
+}
+@media (hover: hover) and (pointer: fine) {
+  .journal-frame .journal-end a.talk:hover {
+    color: var(--ink);
+    background: var(--cream);
+  }
 }
 .journal-end p {
   margin-block: 1.5rem;
@@ -1113,6 +1268,22 @@ a.line-contact {
 .series-menu button {
   font-family: var(--display);
 }
+.series-menu .series-tab::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 240ms var(--ease);
+}
+.series-menu .series-tab[aria-pressed="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
 .archive-search:after {
   content: "";
   position: absolute;
@@ -1190,12 +1361,6 @@ a.line-contact {
   border-top: 1px solid var(--sand);
   padding-top: 2rem;
 }
-.journal-frame main .journal-privacy section:last-child {
-  border-inline: none;
-  border-bottom: none;
-  background: transparent;
-  padding-inline: 0;
-}
 .journal-about figure img {
   object-position: 50% 58%;
 }
@@ -1235,24 +1400,29 @@ a.line-contact {
   height: 11px;
   border-radius: 50%;
   background: currentColor;
-  transform: scale(0);
-  transition: transform var(--feedback) var(--ease);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    transform var(--feedback) var(--ease),
+    opacity var(--feedback) var(--ease);
 }
 .scent-choice:is([aria-pressed="true"], :focus-visible, :active) {
   background: var(--mist);
 }
 .scent-choice:is([aria-pressed="true"], :active) .choice-mark:before {
+  opacity: 1;
   transform: scale(1);
 }
 .scent-choice:is([aria-pressed="true"], :focus-visible) .choice-mark {
   border-color: currentColor;
 }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .scent-choice:hover {
     background: var(--color-surface-warm);
   }
   .scent-choice[aria-pressed="false"]:hover:not(:active) .choice-mark:before {
-    transform: scale(0.55);
+    opacity: 0.45;
+    transform: scale(0.75);
   }
 }
 @media (max-width: 700px) {
@@ -1331,14 +1501,8 @@ a.line-contact {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .journal-opening .copy p {
+  .journal-opening:not([data-revisit="true"]) .copy p {
     animation: turn-page 0.68s 0.31s var(--ease) backwards;
-  }
-  .journal-header dialog[open] {
-    animation: open-menu 0.34s var(--ease);
-  }
-  .journal-header dialog[open]::backdrop {
-    animation: ink-in 0.28s ease-out;
   }
   .film-count > span {
     animation: turn-page var(--reveal) var(--ease);
@@ -1373,7 +1537,7 @@ a.line-contact {
   .scent-choice:active > span:first-child {
     transform: translateX(3px);
   }
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     .journal-tools a:hover svg,
     .social-marks a:hover svg {
       transform: translateY(-2px);
@@ -1387,6 +1551,7 @@ a.line-contact {
   }
   @supports (animation-timeline: view()) {
     .journal-home .picks a > div,
+    .journal-home .community-mosaic > div,
     .journal-home .invitation .story-copy,
     .journal-about section > div > h2 {
       animation: turn-page linear both;
@@ -1424,8 +1589,13 @@ a.line-contact {
     color var(--feedback),
     text-decoration-color var(--feedback);
 }
-.story-preview:is(a:hover, a:focus-visible, :has(a:is(:hover, :focus-visible))) .story-title {
+.story-preview:is(a:focus-visible, :has(a:focus-visible)) .story-title {
   text-decoration-color: color-mix(in srgb, currentColor 48%, transparent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .story-preview:is(a:hover, :has(a:hover)) .story-title {
+    text-decoration-color: color-mix(in srgb, currentColor 48%, transparent);
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .quiz-scene img + img:not([data-arriving]) {
@@ -1437,11 +1607,19 @@ a.line-contact {
   .round-control svg {
     transition: transform var(--feedback) var(--ease);
   }
-  .round-control:is(:hover, :focus-visible) .lucide-arrow-left {
+  .round-control:focus-visible .lucide-arrow-left {
     transform: translateX(-3px);
   }
-  .round-control:is(:hover, :focus-visible) .lucide-arrow-right {
+  .round-control:focus-visible .lucide-arrow-right {
     transform: translateX(3px);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .round-control:hover .lucide-arrow-left {
+      transform: translateX(-3px);
+    }
+    .round-control:hover .lucide-arrow-right {
+      transform: translateX(3px);
+    }
   }
   .journal-opening .quiz-link {
     text-decoration-color: transparent;
@@ -1452,11 +1630,19 @@ a.line-contact {
       background-size var(--reveal) var(--ease),
       color var(--feedback);
   }
-  .journal-opening .quiz-link:is(:hover, :focus-visible, :active) {
+  .journal-opening .quiz-link:is(:focus-visible, :active) {
     text-decoration-color: transparent;
     background-size:
       100% 1px,
       100% 1px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .journal-opening .quiz-link:hover {
+      text-decoration-color: transparent;
+      background-size:
+        100% 1px,
+        100% 1px;
+    }
   }
 }
 
@@ -1468,8 +1654,13 @@ a.line-contact {
     color var(--feedback),
     text-decoration-color var(--feedback);
 }
-.journal-end nav a:not(.talk):is(:hover, :focus-visible) {
+.journal-end nav a:not(.talk):focus-visible {
   text-decoration-color: currentColor;
+}
+@media (hover: hover) and (pointer: fine) {
+  .journal-end nav a:not(.talk):hover {
+    text-decoration-color: currentColor;
+  }
 }
 .journal-privacy li::marker {
   color: var(--sea);

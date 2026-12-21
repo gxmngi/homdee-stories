@@ -1,9 +1,10 @@
 "use client";
 import { HomdeeMark } from "@/components/ui/HomdeeMark";
+import { AmbientSoundButton } from "@/components/ui/AmbientAudio";
 import { useSaved } from "@/components/ui/SaveStory";
 import Link from "@/components/ui/NavigationLink";
 import { LineOaLink } from "@/components/ui/LineOaLink";
-import { Bookmark, Search, Menu, X } from "lucide-react";
+import { Bookmark, Search, Menu, X, UserRound } from "lucide-react";
 import { useSelectedLayoutSegment } from "next/navigation";
 import { useRef } from "react";
 
@@ -33,6 +34,7 @@ export function JournalHeader() {
       </Link>
       <nav aria-label="เมนูหลัก">{items}</nav>
       <div className="journal-tools">
+        <AmbientSoundButton />
         <Link
           href="/articles#article-search"
           aria-label="ค้นหาเรื่องเล่า"
@@ -53,6 +55,15 @@ export function JournalHeader() {
           aria-label={savedCount ? "เรื่องที่บันทึก " + savedCount + " เรื่อง" : "เรื่องที่บันทึก"}
         >
           <Bookmark fill={savedCount ? "currentColor" : "none"} />
+        </Link>
+        <Link
+          href="/member"
+          className="header-member"
+          aria-label="สมาชิก"
+          title="สมาชิก · Coming soon"
+          aria-current={segment === "member" ? "page" : undefined}
+        >
+          <UserRound />
         </Link>
         <LineOaLink showIcon className="header-line">
           คุยทาง LINE
@@ -82,6 +93,10 @@ export function JournalHeader() {
             <HomdeeMark />
           </span>
           {items}
+          <Link href="/member" aria-current={segment === "member" ? "page" : undefined}>
+            สมาชิก
+          </Link>
+          <AmbientSoundButton variant="menu" />
           <LineOaLink showIcon>คุยทาง LINE</LineOaLink>
         </div>
       </dialog>

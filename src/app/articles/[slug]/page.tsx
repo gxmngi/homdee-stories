@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { EditorialImage } from "@/components/ui/EditorialImage";
 import { LineOaLink } from "@/components/ui/LineOaLink";
-import { ReadingProgressBar } from "@/components/motion/ReadingProgressBar";
 import { mdxComponents } from "@/components/mdx/MdxComponents";
 import { getArticleCover } from "@/lib/media";
 import { getAllArticles, getArticleBySlug, getRelatedArticles, PILLAR_LABELS } from "@/lib/mdx";
@@ -65,7 +64,6 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
 
   return (
     <article className="bg-transparent">
-      <ReadingProgressBar />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}

@@ -38,25 +38,25 @@ export const QUIZ_QUESTIONS: readonly QuizQuestion[] = [
       {
         id: "q1-fresh",
         label: "เช้าวันหยุดที่เปิดหน้าต่างรับแสงแดดและลมเย็น",
-        helper: "โปร่ง โล่ง สว่าง สดใส",
+        helper: "กลิ่นอากาศสะอาดยามเช้า",
         tone: "fresh",
       },
       {
         id: "q1-floral",
         label: "ช่วงบ่ายแก่ๆ นั่งจิบชาในห้องที่นุ่มนวลและอ่อนโยน",
-        helper: "ละมุน เบาสบาย เป็นมิตร",
+        helper: "จังหวะที่ช้าลงหลังเที่ยงวัน",
         tone: "floral",
       },
       {
         id: "q1-woody",
         label: "มุมอ่านหนังสือเงียบๆ ที่มีเฟอร์นิเจอร์ไม้และแสงไฟอุ่น",
-        helper: "สงบ นิ่ง อบอุ่น มั่นคง",
+        helper: "แสงเฉียงบ่ายบนโต๊ะไม้",
         tone: "woody",
       },
       {
         id: "q1-herbal",
         label: "หลังฝนตกหรือเดินเล่นในสวนสมุนไพรที่มีกลิ่นใบไม้สด",
-        helper: "สะอาด เย็นสบาย เป็นธรรมชาติ",
+        helper: "ไอดินกับใบเขียวที่เพิ่งเปียกน้ำ",
         tone: "herbal",
       },
     ],
@@ -66,28 +66,28 @@ export const QUIZ_QUESTIONS: readonly QuizQuestion[] = [
     prompt: "ถ้าต้องเลือกภาพธรรมชาติ 1 ภาพมาแขวนไว้ที่มุมพักผ่อน คุณจะเลือกภาพใด?",
     options: [
       {
-        id: "q2-fresh",
-        label: "สวนส้มและมะกรูดริมระเบียงใต้แสงแดดอ่อน",
-        helper: "ให้ความรู้สึกตื่นตัวและมีชีวิตชีวา",
-        tone: "fresh",
-      },
-      {
         id: "q2-floral",
         label: "ทุ่งดอกไม้สีอ่อนที่พริ้วไหวตามลมเบาๆ",
-        helper: "ให้ความรู้สึกอ่อนหวานแต่ไม่ฉุน",
+        helper: "สีอ่อนสบายตา ไม่ฉูดฉาด",
         tone: "floral",
       },
       {
         id: "q2-woody",
         label: "ป่าสนและลำต้นไม้ใหญ่ที่มีแสงแดดลอดผ่านใบ",
-        helper: "ให้ความรู้สึกนิ่งและปลอดภัย",
+        helper: "ร่มเงาไม้เก่าที่ยืนนิ่ง",
         tone: "woody",
       },
       {
         id: "q2-herbal",
         label: "แปลงใบโรสแมรี สะระแหน่ และใบชาเขียวชอุ่ม",
-        helper: "ให้ความรู้สึกโล่งและเป็นระเบียบ",
+        helper: "กลิ่นใบเขียวแบบสวนครัวหลังบ้าน",
         tone: "herbal",
+      },
+      {
+        id: "q2-fresh",
+        label: "สวนส้มและมะกรูดริมระเบียงใต้แสงแดดอ่อน",
+        helper: "ผิวเปลือกผลไม้ที่โดนแดดอุ่น",
+        tone: "fresh",
       },
     ],
   },
@@ -98,25 +98,25 @@ export const QUIZ_QUESTIONS: readonly QuizQuestion[] = [
       {
         id: "q3-fresh",
         label: "ห้องนั่งเล่นหรือโถงทางเข้า ให้บ้านดูสว่างและสดชื่น",
-        helper: "ต้อนรับทุกคนด้วยความปลอดโปร่ง",
+        helper: "มุมแรกที่เปิดรับลมและคนกลับบ้าน",
         tone: "fresh",
       },
       {
         id: "q3-floral",
         label: "มุมพักผ่อนก่อนเข้านอน ที่อยากให้บรรยากาศนุ่มนวล",
-        helper: "ค่อยๆ ผ่อนจังหวะของวันลงอย่างช้าๆ",
+        helper: "ช่วงวางโทรศัพท์แล้วค่อยๆ พักสายตา",
         tone: "floral",
       },
       {
         id: "q3-woody",
         label: "มุมอ่านหนังสือหรือห้องทำงานส่วนตัวที่ต้องการความนิ่ง",
-        helper: "อยู่กับตัวเองได้อย่างเงียบสงบ",
+        helper: "พื้นที่เงียบไว้คิดงานคนเดียว",
         tone: "woody",
       },
       {
         id: "q3-herbal",
         label: "โต๊ะทำงานหรือมุมพัก 5 นาทีระหว่างวัน",
-        helper: "เปลี่ยนบรรยากาศให้รู้สึกโปร่งขึ้น",
+        helper: "เปลี่ยนบรรยากาศระหว่างชั่วโมงทำงาน",
         tone: "herbal",
       },
     ],
@@ -126,28 +126,28 @@ export const QUIZ_QUESTIONS: readonly QuizQuestion[] = [
     prompt: "ระดับความชัดของกลิ่นที่คุณรู้สึกว่าพอดีสำหรับจมูกของคุณคือแบบใด?",
     options: [
       {
-        id: "q4-fresh",
-        label: "หอมสว่าง รู้สึกได้ทันทีแล้วค่อยๆ จางลงอย่างไว",
-        helper: "ชอบกลิ่นต้น (Top Notes) ที่ไม่อ้อยอิ่ง",
-        tone: "fresh",
-      },
-      {
-        id: "q4-floral",
-        label: "หอมละมุนบางเบา ลอยอวลอ่อนๆ ในอากาศ",
-        helper: "ชอบกลิ่นกลาง (Heart Notes) ที่กลมกลืน",
-        tone: "floral",
-      },
-      {
         id: "q4-woody",
         label: "กลิ่นนุ่มลึก อบอุ่น และค่อยๆ อยู่เป็นฉากหลัง",
-        helper: "ชอบกลิ่นฐาน (Base Notes) ที่สุขุม",
+        helper: "ค่อยๆ คลี่คลายอยู่ใกล้เนื้อไม้",
         tone: "woody",
       },
       {
         id: "q4-herbal",
         label: "กลิ่นสะอาด ไม่หวาน และรู้สึกเหมือนเปิดหน้าต่างรับลม",
-        helper: "ชอบความชัดเจนแบบพืชใบเขียว",
+        helper: "ชัดตรงไปตรงมาแบบใบพืชสด",
         tone: "herbal",
+      },
+      {
+        id: "q4-fresh",
+        label: "หอมสว่าง รู้สึกได้ทันทีแล้วค่อยๆ จางลงอย่างไว",
+        helper: "ทักทายชัดเจนแล้วค่อยเบาลง",
+        tone: "fresh",
+      },
+      {
+        id: "q4-floral",
+        label: "หอมละมุนบางเบา ลอยอวลอ่อนๆ ในอากาศ",
+        helper: "เหมือนกลิ่นดอกไม้ริมหน้าต่างตามลม",
+        tone: "floral",
       },
     ],
   },
@@ -158,25 +158,25 @@ export const QUIZ_QUESTIONS: readonly QuizQuestion[] = [
       {
         id: "q5-fresh",
         label: "มุมผลไม้เมืองร้อน เปลือกซิตรัส และของตกแต่งสีสว่าง",
-        helper: "สดใส เข้าถึงง่าย",
+        helper: "สีสันที่ชวนให้นึกถึงหน้าร้อน",
         tone: "fresh",
       },
       {
         id: "q5-floral",
         label: "มุมดอกไม้แห้ง การ์ดกระดาษทำมือ และผ้าลินินสีอ่อน",
-        helper: "ละเมียดละไมและอ่อนโยน",
+        helper: "งานกระดาษและผ้าทอมือ",
         tone: "floral",
       },
       {
         id: "q5-woody",
         label: "มุมงานไม้ เซรามิกโทนดิน และสมุดบันทึกปกผ้า",
-        helper: "อบอุ่น มีเรื่องราว",
+        helper: "ผิวสัมผัสของไม้เก่าและดินเผา",
         tone: "woody",
       },
       {
         id: "q5-herbal",
         label: "มุมพืชสมุนไพร ใบชา และคู่มือพฤกษศาสตร์",
-        helper: "เรียบง่ายและจริงใจ",
+        helper: "ใบชาแห้งและสมุดภาพพืช",
         tone: "herbal",
       },
     ],
@@ -266,15 +266,20 @@ export function calculateScentTone(answers: Record<string, ScentToneId>): ScentT
     counts[tone] += 1;
   }
 
-  let bestTone: ScentToneId = "woody";
   let highest = -1;
-
   for (const tone of ["fresh", "floral", "woody", "herbal"] as const) {
     if (counts[tone] > highest) {
       highest = counts[tone];
-      bestTone = tone;
     }
   }
 
-  return bestTone;
+  // Break ties by the most recent answered question (q5 down to q1) so no tone is arbitrarily favored.
+  for (let i = QUIZ_QUESTIONS.length - 1; i >= 0; i -= 1) {
+    const tone = answers[QUIZ_QUESTIONS[i]!.id];
+    if (tone && counts[tone] === highest) {
+      return tone;
+    }
+  }
+
+  return "woody";
 }

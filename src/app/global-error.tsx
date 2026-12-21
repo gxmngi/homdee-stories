@@ -12,8 +12,8 @@ export default function GlobalError({
         style={{
           margin: 0,
           minHeight: "100vh",
-          background: "#FCFBF8",
-          color: "#191816",
+          background: "#F9F6F1",
+          color: "#192D39",
           fontFamily: "sans-serif",
           padding: "4.5rem 1.5rem",
         }}
@@ -31,9 +31,10 @@ export default function GlobalError({
             marginTop: "1.25rem",
             minHeight: "3rem",
             padding: "0.75rem 1.5rem",
-            background: "#1C241E",
+            background: "#335E77",
             color: "#FCFBF8",
-            border: "1px solid #1C241E",
+            border: "1px solid #335E77",
+            borderRadius: "999px",
             fontSize: "1rem",
           }}
         >

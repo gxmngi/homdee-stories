@@ -18,45 +18,49 @@ import {
 } from "@/lib/quiz-data";
 
 const scenes = [
-  "/images/editorial/article-3.jpg",
-  "/images/editorial/hero-warm-botanical-table.jpg",
-  "/story/floral.webp",
-  "/images/editorial/article-home-light.jpg",
-  "/story/woody.webp",
-];
+  { src: "/story/cozy.webp", position: "76% center" },
+  { src: "/story/tea.webp", position: "74% center" },
+  { src: "/story/shared-home.webp", position: "74% center" },
+  { src: "/images/editorial/article-3.jpg", position: "50% center" },
+  { src: "/images/editorial/article-home-warm.jpg", position: "50% 58%" },
+] as const;
 
 function QuizScene({ step }: { step: number }) {
   const [printed, setPrinted] = useState(0);
   // Keep the last photograph mounted until its successor has finished fading in.
   return (
     <div className="quiz-scene">
-      {(printed === step ? [step] : [printed, step]).map((index) => (
-        <Image
-          key={index}
-          fill
-          sizes="(max-width: 767px) 100vw,40vw"
-          style={index === 0 ? { objectPosition: "25% center" } : undefined}
-          alt=""
-          loading="eager"
-          src={scenes[index] ?? "/story/hero.webp"}
-          onLoad={(event) => {
-            const image = event.currentTarget;
-            if (index === printed || !image.isConnected) return;
-            image.dataset.arriving = "true";
-            Promise.allSettled(image.getAnimations().map((animation) => animation.finished)).then(
-              () => {
-                if (image.isConnected) setPrinted(index);
-              }
-            );
-          }}
-        />
-      ))}
+      {(printed === step ? [step] : [printed, step]).map((index) => {
+        const scene = scenes[index];
+        return (
+          <Image
+            key={index}
+            fill
+            sizes="(max-width: 767px) 100vw,40vw"
+            style={{ objectPosition: scene?.position ?? "center" }}
+            alt=""
+            loading="eager"
+            src={scene?.src ?? "/story/hero.webp"}
+            onLoad={(event) => {
+              const image = event.currentTarget;
+              if (index === printed || !image.isConnected) return;
+              image.dataset.arriving = "true";
+              Promise.allSettled(image.getAnimations().map((animation) => animation.finished)).then(
+                () => {
+                  if (image.isConnected) setPrinted(index);
+                }
+              );
+            }}
+          />
+        );
+      })}
     </div>
   );
 }
 
 export function ScentQuizFlow() {
   const [stepIndex, setStepIndex] = useState(0);
+  const [direction, setDirection] = useState<1 | -1>(1);
   const [answers, setAnswers] = useState<Record<string, ScentToneId>>({});
   const [completedTone, setCompletedTone] = useState<ScentToneId | null>(null);
   const [copyStatus, setCopyStatus] = useState<"idle" | "copying" | "copied" | "failed">("idle");
@@ -79,6 +83,7 @@ export function ScentQuizFlow() {
     setAnswers(nextAnswers);
 
     if (stepIndex + 1 < totalQuestions) {
+      setDirection(1);
       setStepIndex(stepIndex + 1);
     } else {
       setCompletedTone(calculateScentTone(nextAnswers));
@@ -87,6 +92,7 @@ export function ScentQuizFlow() {
 
   const handleRestart = () => {
     setAnswers({});
+    setDirection(1);
     setStepIndex(0);
     setCompletedTone(null);
     setCopyStatus("idle");
@@ -268,7 +274,7 @@ export function ScentQuizFlow() {
             className="h-px w-full bg-[var(--color-border-subtle)]"
           >
             <div
-              className="h-[2px] origin-left motion-safe:transition-transform duration-300 ease-out"
+              className="h-[2px] origin-left motion-safe:transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
               style={{ transform: `scaleX(${(stepIndex + 1) / totalQuestions})` }}
             />
           </div>
@@ -276,9 +282,11 @@ export function ScentQuizFlow() {
 
         <motion.div
           key={currentQuestion.id}
-          initial={prefersReducedMotion || stepIndex === 0 ? false : { opacity: 0.6, y: 5 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: prefersReducedMotion ? 0 : DURATION.question, ease: CALM_EASE }}
+          initial={
+            prefersReducedMotion || stepIndex === 0 ? false : { opacity: 0, x: direction * 14 }
+          }
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.24, ease: CALM_EASE }}
           className="space-y-3 sm:space-y-6"
         >
           <h2 id="scent-question" className="text-balance">
@@ -315,7 +323,10 @@ export function ScentQuizFlow() {
           <div>
             <button
               type="button"
-              onClick={() => setStepIndex((prev) => Math.max(0, prev - 1))}
+              onClick={() => {
+                setDirection(-1);
+                setStepIndex((prev) => Math.max(0, prev - 1));
+              }}
               className="editorial-link tactile-press text-[length:var(--font-size-sm)] text-[color:var(--color-text-secondary)]"
             >
               <ArrowLeft size={18} aria-hidden="true" /> ย้อนกลับไปข้อก่อนหน้า

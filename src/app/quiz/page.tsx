@@ -3,9 +3,8 @@ import { ScentQuizFlow } from "@/components/sections/ScentQuizFlow";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "แบบสำรวจโทนกลิ่นที่ใช่ (Scent Quiz)",
-  description:
-    "ตอบคำถามสั้นๆ 5 ข้อ เพื่อค้นหาโทนกลิ่นธรรมชาติ (Fresh, Floral, Woody, Herbal) ที่เหมาะกับบรรยากาศบ้านของคุณ",
+  title: "แบบสำรวจโทนกลิ่น",
+  description: "ตอบคำถามสั้นๆ 5 ข้อ เพื่อค้นหาโทนกลิ่นธรรมชาติที่เหมาะกับบรรยากาศบ้านของคุณ",
   path: "/quiz",
 });
 

@@ -8,34 +8,31 @@ import { buildPageMetadata } from "@/lib/seo";
 import { WORKSHOP_ENABLED } from "@/lib/features";
 
 export const metadata = buildPageMetadata({
-  title: "เกี่ยวกับเรา & ความโปร่งใส",
+  title: "เกี่ยวกับเราและความโปร่งใส",
   description:
-    "รู้จักแนวคิดแบรนด์ หอมดี มีเรื่องเล่า (Homdee Stories) หลักการทำงาน Education-First คำสัญญาแบรนด์ และการเปิดเผยบทบาทผู้แนะนำอิสระอย่างโปร่งใส",
+    "รู้จักหอมดี มีเรื่องเล่า แนวคิดการเขียนเรื่องกลิ่นธรรมชาติด้วยความจริงใจ และคำชี้แจงบทบาทผู้จัดทำอย่างตรงไปตรงมา",
   path: "/about",
 });
 
-const BRAND_PROMISES = [
+const EDITORIAL_PRINCIPLES = [
   {
-    index: "01",
-    title: "ให้ความรู้ก่อนเสมอ",
-    detail: "เราเชื่อว่าความเข้าใจที่ถูกต้องเกี่ยวกับกลิ่น วิธีใช้ และข้อควรระวัง สำคัญกว่าการเร่งตัดสินใจซื้อใดๆ",
-  },
-  {
-    index: "02",
-    title: "ไม่กล่าวอ้างรักษาโรค",
+    title: "เริ่มจากความเข้าใจก่อนเสมอ",
     detail:
-      "เนื้อหาทุกชิ้นสื่อสารเฉพาะมิติของกลิ่น การจัดบรรยากาศ และประสบการณ์ในชีวิตประจำวัน ไม่ใช่คำแนะนำทางการแพทย์",
+      "เราตั้งใจเขียนเรื่องที่มาของกลิ่น วิธีอยู่กับกลิ่น และข้อควรระวังให้ครบถ้วน เพื่อให้อ่านแล้วนำไปปรับใช้ในบ้านได้จริงโดยไม่เร่งรัดการตัดสินใจใดๆ",
   },
   {
-    index: "03",
-    title: "อ่านง่ายและเป็นมิตรกับทุกช่วงวัย",
+    title: "พูดเฉพาะเรื่องกลิ่นและบรรยากาศบ้าน",
     detail:
-      "ใช้ตัวอักษรไทยมีหัว เว้นระยะบรรทัดให้โปร่ง และเลือกพื้นสีกระดาษ เพื่อให้ตั้งแต่เด็กจนถึงผู้สูงอายุอ่านได้อย่างสบายตา",
+      "เนื้อหาทุกชิ้นบอกเล่าประสบการณ์ในชีวิตประจำวัน การจัดมุมพักผ่อน และความรับรู้เรื่องกลิ่น ไม่ใช่คำแนะนำทางการแพทย์หรือการรักษาโรค",
   },
   {
-    index: "04",
-    title: "โปร่งใสและเคารพการตัดสินใจ",
-    detail: "ไม่มีป๊อปอัปเด้งรบกวน ไม่มีข้อความเร่งซื้อ และเปิดเผยบทบาทของผู้จัดทำอย่างตรงไปตรงมาในทุกหน้า",
+    title: "ออกแบบให้ทุกช่วงวัยอ่านสบายตา",
+    detail:
+      "เลือกตัวอักษรไทยมีหัว เว้นระยะบรรทัดให้โปร่ง และใช้สีกระดาษโทนอุ่น เพื่อให้ทั้งคนรุ่นใหม่และผู้ใหญ่เปิดอ่านต่อเนื่องได้โดยไม่ล้าตา",
+  },
+  {
+    title: "ตรงไปตรงมาและเคารพพื้นที่ผู้อ่าน",
+    detail: "ไม่มีหน้าต่างเด้งรบกวน ไม่มีข้อความกระตุ้นให้รีบซื้อ และระบุบทบาทของผู้จัดทำไว้อย่างชัดเจนในทุกหน้า",
   },
 ] as const;
 
@@ -60,45 +57,47 @@ export default function AboutPage() {
             photo={EDITORIAL_PHOTOS.article4}
             aspect="4/3"
             priority
-            showCaption
             sizes="(max-width: 1024px) 100vw, 50vw"
           />
         </FadeIn>
       </div>
 
-      {/* Brand Promises (2-Column Print Grid) */}
-      <section aria-labelledby="promises-heading" className="space-y-8">
-        <div className="border-b border-[var(--color-border-subtle)] pb-4">
-          <h2 id="promises-heading" className="text-balance">
-            คำสัญญาของทีมหอมดี มีเรื่องเล่า
+      {/* Editorial Principles (Asymmetric Hairline Ledger) */}
+      <section
+        aria-labelledby="principles-heading"
+        className="grid gap-10 border-t border-[var(--color-border-subtle)] pt-12 lg:grid-cols-12 lg:gap-12"
+      >
+        <div className="space-y-3 lg:col-span-4">
+          <p className="editorial-meta">วิธีที่เราทำงาน</p>
+          <h2 id="principles-heading" className="text-balance">
+            หลักการเขียนของหอมดี
           </h2>
+          <p className="text-[length:var(--font-size-sm)] text-[color:var(--color-text-secondary)]">
+            สี่เรื่องเรียบง่ายที่เราถือปฏิบัติในทุกบทความและทุกหน้าของเว็บไซต์นี้
+          </p>
         </div>
 
-        <div className="grid gap-x-12 gap-y-10 md:grid-cols-2">
-          {BRAND_PROMISES.map((promise) => (
-            <div
-              key={promise.index}
-              className="border-t border-[var(--color-border-subtle)] pt-5 space-y-2"
-            >
-              <p className="editorial-meta">{promise.index}</p>
-              <h3 className="font-serif text-xl font-normal">{promise.title}</h3>
-              <p className="text-[length:var(--font-size-sm)] text-[color:var(--color-text-secondary)]">
-                {promise.detail}
+        <ul className="divide-y divide-[var(--color-border-subtle)] border-y border-[var(--color-border-subtle)] lg:col-span-8">
+          {EDITORIAL_PRINCIPLES.map((item) => (
+            <li key={item.title} className="py-6 first:pt-5 last:pb-5 space-y-2">
+              <h3 className="font-serif text-xl font-normal text-[color:var(--ink)]">
+                {item.title}
+              </h3>
+              <p className="max-w-[58ch] text-[length:var(--font-size-sm)] text-[color:var(--color-text-secondary)]">
+                {item.detail}
               </p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       {/* Transparent Independent Advisor Disclosure */}
       <section
         id="disclosure"
         aria-labelledby="disclosure-heading"
-        className="border border-[var(--color-border-strong)] bg-[var(--color-surface-warm)] p-7 sm:p-12 space-y-4"
+        className="rounded-[var(--radius-photo)] border border-[var(--color-border-subtle)] bg-[var(--mist)]/55 p-7 sm:p-11 space-y-4"
       >
-        <p className="editorial-meta text-[color:var(--color-clay-text)]">
-          การเปิดเผยบทบาทอย่างโปร่งใส
-        </p>
+        <p className="editorial-meta text-[color:var(--sea)]">การเปิดเผยบทบาทอย่างโปร่งใส</p>
         <h2 id="disclosure-heading">บทบาทของผู้จัดทำเว็บไซต์</h2>
         <p className="max-w-[66ch] text-[color:var(--color-text-primary)]">
           เว็บไซต์นี้{" "}

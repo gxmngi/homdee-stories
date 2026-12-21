@@ -116,8 +116,8 @@ function Scene({ slide }: { slide: ReturnType<typeof useSlider> }) {
             transition={transition}
           >
             <Image
-              unoptimized
               fill
+              sizes="(max-width: 700px) 100vw, 92vw"
               src={slide.item.photo}
               alt=""
               className={index > 0 && !reduced ? "story-drift" : undefined}
@@ -138,9 +138,13 @@ function Scene({ slide }: { slide: ReturnType<typeof useSlider> }) {
     </>
   );
 }
+let hasPlayedHeroIntro = false;
+
 export function JournalHome() {
   const opening = useRef<HTMLDivElement>(null);
+  const [isRevisit] = useState(() => hasPlayedHeroIntro);
   useEffect(() => {
+    hasPlayedHeroIntro = true;
     function finishOnJump() {
       if (location.hash !== "#scent-index") return;
       for (const animation of opening.current?.getAnimations({ subtree: true }) ?? []) {
@@ -152,7 +156,7 @@ export function JournalHome() {
     return () => window.removeEventListener("hashchange", finishOnJump);
   }, []);
   return (
-    <div ref={opening} className="journal-opening">
+    <div ref={opening} className="journal-opening" data-revisit={isRevisit ? "true" : undefined}>
       <section className="hero" aria-labelledby="journal-title">
         <div className="stage">
           <Image

@@ -5,10 +5,10 @@ import { useEffect, useRef } from "react";
 import Link from "@/components/ui/NavigationLink";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, Search } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import { EditorialImage } from "@/components/ui/EditorialImage";
 import { getArticleCover } from "@/lib/media";
-import { CALM_EASE, DURATION } from "@/lib/motion-tokens";
+import { CALM_EASE } from "@/lib/motion-tokens";
 import { useHydratedReducedMotion } from "@/components/motion/useHydratedReducedMotion";
 import {
   ARTICLE_PILLARS,
@@ -111,22 +111,11 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => updateArchive({ pillar })}
-                className="tactile-press relative min-h-12 min-w-0 py-2 text-left text-base leading-relaxed text-balance text-[color:var(--color-text-secondary)] transition-colors aria-pressed:font-medium aria-pressed:text-[color:var(--sea)]"
+                className="series-tab tactile-press relative min-h-12 min-w-0 py-2 text-left text-base leading-relaxed text-balance text-[color:var(--color-text-secondary)] transition-colors aria-pressed:font-medium aria-pressed:text-[color:var(--sea)]"
               >
                 <span>
                   {label} <sup>{count}</sup>
                 </span>
-                {active && (
-                  <motion.span
-                    layoutId="archive-series-underline"
-                    transition={
-                      prefersReducedMotion
-                        ? { duration: 0 }
-                        : { duration: DURATION.question, ease: CALM_EASE }
-                    }
-                    className="absolute right-0 bottom-0 left-0 h-[1.5px] bg-current"
-                  />
-                )}
               </button>
             );
           })}
@@ -157,83 +146,77 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
       <p className="sr-only" role="status" aria-atomic="true">
         พบ {filteredArticles.length} เรื่อง
       </p>
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div
-          key={selectedPillar}
-          initial={{ opacity: 0.45, y: prefersReducedMotion ? 0 : 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: prefersReducedMotion ? 0 : -4 }}
-          transition={{ duration: prefersReducedMotion ? 0 : DURATION.micro, ease: CALM_EASE }}
-        >
-          {filteredArticles.length === 0 ? (
-            <div className="border-y border-[var(--color-border-subtle)] py-16 text-center space-y-4">
-              <p className="font-serif text-2xl text-[color:var(--color-text-primary)]">
-                {query.trim() ? "ไม่พบเรื่องที่ตรงกับคำค้น" : "ยังไม่มีเรื่องในหมวดนี้"}
-              </p>
-              <p className="text-[length:var(--font-size-sm)] text-[color:var(--color-text-secondary)]">
-                ลองเลือกหมวดอื่น หรือล้างตัวกรองเพื่อดู{onlySaved ? "เรื่องที่บันทึกไว้" : "ทุกเรื่องในคลัง"}
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  updateArchive({ pillar: "all", q: "" });
-                  search.current?.focus();
-                }}
-                className="editorial-link tactile-press text-[length:var(--font-size-sm)]"
-              >
-                ล้างตัวกรอง
-              </button>
-            </div>
-          ) : (
-            <div className="grid gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
-              {filteredArticles.map((article, index) => (
-                <article
-                  key={article.slug}
-                  className="group flex flex-col story-card story-preview"
+      <motion.div
+        key={selectedPillar}
+        initial={prefersReducedMotion ? false : { opacity: 0.65, y: 4 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: prefersReducedMotion ? 0 : 0.16, ease: CALM_EASE }}
+      >
+        {filteredArticles.length === 0 ? (
+          <div className="border-y border-[var(--color-border-subtle)] py-16 text-center space-y-4">
+            <p className="font-serif text-2xl text-[color:var(--color-text-primary)]">
+              {query.trim() ? "ไม่พบเรื่องที่ตรงกับคำค้น" : "ยังไม่มีเรื่องในหมวดนี้"}
+            </p>
+            <p className="text-[length:var(--font-size-sm)] text-[color:var(--color-text-secondary)]">
+              ลองเลือกหมวดอื่น หรือล้างตัวกรองเพื่อดู{onlySaved ? "เรื่องที่บันทึกไว้" : "ทุกเรื่องในคลัง"}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                updateArchive({ pillar: "all", q: "" });
+                search.current?.focus();
+              }}
+              className="editorial-link tactile-press text-[length:var(--font-size-sm)]"
+            >
+              ล้างตัวกรอง
+            </button>
+          </div>
+        ) : (
+          <div className="grid gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
+            {filteredArticles.map((article, index) => (
+              <article key={article.slug} className="group flex flex-col story-card story-preview">
+                <Link
+                  href={`/articles/${article.slug}`}
+                  aria-label={article.title}
+                  className="block"
                 >
-                  <Link
-                    href={`/articles/${article.slug}`}
-                    aria-label={article.title}
-                    className="block"
-                  >
-                    <EditorialImage
-                      photo={getArticleCover(article.slug)}
-                      priority={index === 0}
-                      aspect="3/2"
-                      sizes={
-                        index === 0
-                          ? "(max-width:768px) 100vw,55vw"
-                          : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      }
-                    />
-                  </Link>
+                  <EditorialImage
+                    photo={getArticleCover(article.slug)}
+                    priority={index === 0}
+                    aspect="3/2"
+                    sizes={
+                      index === 0
+                        ? "(max-width:768px) 100vw,55vw"
+                        : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    }
+                  />
+                </Link>
 
-                  <div className="mt-5 flex flex-1 flex-col justify-between space-y-5">
-                    <div className="space-y-2.5">
-                      <h2 className="font-serif text-[1.3125rem] font-normal leading-[1.42]">
-                        <Link href={`/articles/${article.slug}`} className="story-title">
-                          {article.title}
-                        </Link>
-                      </h2>
+                <div className="mt-5 flex flex-1 flex-col justify-between space-y-5">
+                  <div className="space-y-2.5">
+                    <h2 className="font-serif text-[1.3125rem] font-normal leading-[1.42]">
+                      <Link href={`/articles/${article.slug}`} className="story-title">
+                        {article.title}
+                      </Link>
+                    </h2>
 
-                      <p className="text-[length:var(--font-size-base)] font-normal leading-[1.82] text-[color:var(--color-text-secondary)]">
-                        {article.excerpt}
-                      </p>
-                    </div>
-
-                    <div className="flex flex-wrap items-baseline justify-between gap-3 border-t border-[var(--color-border-subtle)]/70 pt-3">
-                      <span className="text-[0.875rem] text-[color:var(--color-text-secondary)]">
-                        {PILLAR_LABELS[article.pillar].series}
-                      </span>
-                    </div>
+                    <p className="text-[length:var(--font-size-base)] font-normal leading-[1.82] text-[color:var(--color-text-secondary)]">
+                      {article.excerpt}
+                    </p>
                   </div>
-                  <SaveStory slug={article.slug} />
-                </article>
-              ))}
-            </div>
-          )}
-        </motion.div>
-      </AnimatePresence>
+
+                  <div className="flex flex-wrap items-baseline justify-between gap-3 border-t border-[var(--color-border-subtle)]/70 pt-3">
+                    <span className="text-[0.875rem] text-[color:var(--color-text-secondary)]">
+                      {PILLAR_LABELS[article.pillar].series}
+                    </span>
+                  </div>
+                </div>
+                <SaveStory slug={article.slug} />
+              </article>
+            ))}
+          </div>
+        )}
+      </motion.div>
     </div>
   );
 }

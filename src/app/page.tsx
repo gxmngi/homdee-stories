@@ -53,6 +53,40 @@ export default function HomePage() {
             ))}
           </div>
         </section>
+        <section className="community-gallery" aria-labelledby="community-heading">
+          <h2 id="community-heading">บรรยากาศเวิร์กช็อป</h2>
+          <div className="community-mosaic">
+            <div className="community-lead">
+              <Image
+                src="/story/community-table.webp"
+                alt="ผู้เข้าร่วมกิจกรรมนั่งล้อมโต๊ะไม้ในแสงแดดอ่อน ทดลองดมกลิ่นจากเปลือกส้ม สมุนไพรสด และกระดาษทดลองกลิ่นร่วมกันอย่างเป็นกันเอง"
+                fill
+                sizes="(max-width: 700px) 100vw, 92vw"
+                className="editorial-film"
+              />
+            </div>
+            <div className="community-pair">
+              <div>
+                <Image
+                  src="/story/community-moments.webp"
+                  alt="ผู้เข้าร่วมสองคนยิ้มและพูดคุยกันขณะทดลองดมกลิ่นสมุนไพรสดและจดบันทึกลงสมุดบนโต๊ะไม้"
+                  fill
+                  sizes="(max-width: 700px) 100vw, 56vw"
+                  className="editorial-film"
+                />
+              </div>
+              <div>
+                <Image
+                  src="/story/community-hands.webp"
+                  alt="มือของผู้เข้าร่วมกำลังปอกผิวส้มสดและจัดเตรียมวัตถุดิบพฤกษศาสตร์บนชามเซรามิกและผ้าลินินในแสงบ่าย"
+                  fill
+                  sizes="(max-width: 700px) 100vw, 38vw"
+                  className="editorial-film"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
         <section className="invitation">
           <div className="story-copy">
             <span className="story-kicker">แบบสำรวจกลิ่น</span>

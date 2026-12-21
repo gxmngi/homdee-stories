@@ -51,3 +51,13 @@
 ## Botanical index
 
 public/story/{citrus,floral,woody,herbal}.webp — Original AI-generated botanical illustrations (OpenAI ImageGen), cropped and encoded as WebP for Homdee Stories.
+
+## บรรยากาศเวิร์กช็อป (หน้าแรก)
+
+ภาพทั้งสามสร้างด้วย AI (Gemini image generation) สำหรับ Homdee Stories เพื่อสื่อบรรยากาศกิจกรรมเรียนรู้กลิ่นธรรมชาติร่วมกัน โดยไม่มีสินค้า ขวด โลโก้ หรือเครื่องหมายการค้าของบุคคลที่สาม บันทึกเป็น WebP ใน `public/story`
+
+| ไฟล์                      | ใช้ในเว็บ                       |
+| ------------------------ | ----------------------------- |
+| `community-table.webp`   | ภาพหลักมุมกว้างผู้เข้าร่วมล้อมโต๊ะไม้   |
+| `community-moments.webp` | ภาพบรรยากาศการดมกลิ่นและจดบันทึก  |
+| `community-hands.webp`   | ภาพมือปอกผิวส้มและวัตถุดิบพฤกษศาสตร์ |

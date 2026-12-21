@@ -30,7 +30,7 @@ export function EditorialImage({
   return (
     <figure className={`space-y-2.5 ${className}`}>
       <div
-        className={`relative w-full overflow-hidden rounded-none bg-[var(--color-surface-warm)] ${ASPECT_MAP[aspect]}`}
+        className={`relative w-full overflow-hidden rounded-[var(--radius-photo)] bg-[var(--color-surface-warm)] ${ASPECT_MAP[aspect]}`}
       >
         <Image
           src={photo.src}
@@ -38,7 +38,7 @@ export function EditorialImage({
           fill
           preload={priority}
           sizes={sizes}
-          className="editorial-film object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025]"
+          className="editorial-film editorial-photo-img object-cover"
         />
       </div>
       {showCaption && (

@@ -51,7 +51,7 @@ export function EditorialSpread({
     <figure className="my-12 sm:my-16">
       <EditorialRevealFrame>
         <div
-          className={`relative w-full overflow-hidden rounded-none bg-[#F2EFE9] ${SPREAD_ASPECT_MAP[aspect]}`}
+          className={`relative w-full overflow-hidden rounded-[var(--radius-photo)] bg-[var(--color-surface-warm)] ${SPREAD_ASPECT_MAP[aspect]}`}
         >
           <Image
             src={resolved.src}
@@ -63,7 +63,7 @@ export function EditorialSpread({
         </div>
       </EditorialRevealFrame>
       {caption && (
-        <figcaption className="mx-auto mt-3 max-w-[64ch] text-[0.875rem] leading-[1.7] text-[#6B655C]">
+        <figcaption className="mx-auto mt-3 max-w-[64ch] text-[0.875rem] leading-[1.7] text-[color:var(--color-text-secondary)]">
           {caption}
         </figcaption>
       )}
@@ -104,7 +104,7 @@ export function PhotoDiptych({
   return (
     <figure className="my-12 sm:my-16">
       <EditorialRevealFrame className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
-        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-none bg-[#F2EFE9]">
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[var(--radius-photo)] bg-[var(--color-surface-warm)]">
           <Image
             src={left.src}
             alt={left.alt}
@@ -115,7 +115,7 @@ export function PhotoDiptych({
             }`}
           />
         </div>
-        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-none bg-[#F2EFE9]">
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[var(--radius-photo)] bg-[var(--color-surface-warm)]">
           <Image
             src={right.src}
             alt={right.alt}
@@ -128,7 +128,7 @@ export function PhotoDiptych({
         </div>
       </EditorialRevealFrame>
       {caption && (
-        <figcaption className="mx-auto mt-3 max-w-[64ch] text-[0.875rem] leading-[1.7] text-[#6B655C]">
+        <figcaption className="mx-auto mt-3 max-w-[64ch] text-[0.875rem] leading-[1.7] text-[color:var(--color-text-secondary)]">
           {caption}
         </figcaption>
       )}
@@ -149,7 +149,7 @@ export function SafetyCallout({ title = "ข้อควรระวังสำ
   return (
     <aside
       aria-label={title}
-      className="mx-auto my-11 max-w-[64ch] border-y border-[#191816] bg-[#F6F3EC] px-6 py-6 sm:px-7 space-y-2.5"
+      className="mx-auto my-11 max-w-[64ch] rounded-[var(--radius-photo)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-warm)] px-6 py-6 sm:px-7 space-y-2.5"
     >
       <p className="flex items-start gap-2.5 text-base font-medium leading-6 text-[var(--amber)]">
         <Warning size={20} aria-hidden="true" className="mt-0.5 shrink-0" />
@@ -171,15 +171,15 @@ export function MythVsFact({ myth, fact }: MythVsFactProps) {
   return (
     <section
       aria-label="เปรียบเทียบความเข้าใจผิดและข้อเท็จจริง"
-      className="mx-auto my-11 max-w-[64ch] border-y border-[#191816]"
+      className="mx-auto my-11 max-w-[64ch] border-y border-[var(--color-border-subtle)]"
     >
       <div className="grid divide-y divide-[var(--color-border-subtle)] sm:grid-cols-2 sm:divide-x sm:divide-y-0">
         <div className="space-y-2 py-6 sm:pr-6">
-          <p className="text-[0.875rem] font-medium text-[#7E5438]">ความเชื่อที่พบบ่อย</p>
+          <p className="text-[0.875rem] font-medium text-[color:var(--amber)]">ความเชื่อที่พบบ่อย</p>
           <p className="text-[1.0625rem] leading-[1.82] text-[color:var(--ink)]">{myth}</p>
         </div>
         <div className="space-y-2 py-6 sm:pl-6">
-          <p className="text-[0.875rem] font-medium text-[#465645]">ข้อเท็จจริงที่ควรรู้</p>
+          <p className="text-[0.875rem] font-medium text-[color:var(--sea)]">ข้อเท็จจริงที่ควรรู้</p>
           <p className="text-[1.0625rem] leading-[1.82] text-[color:var(--ink)]">{fact}</p>
         </div>
       </div>

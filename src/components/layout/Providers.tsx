@@ -2,6 +2,7 @@
 
 import { useEffect, type ReactNode } from "react";
 import { CalmMotionProvider } from "@/components/motion/CalmMotionProvider";
+import { AmbientAudioProvider } from "@/components/ui/AmbientAudio";
 import { extractAttributionFromSearch, persistAttribution } from "@/lib/attribution";
 
 function AttributionCapture() {
@@ -16,8 +17,10 @@ function AttributionCapture() {
 export function Providers({ children }: { children: ReactNode }) {
   return (
     <CalmMotionProvider>
-      <AttributionCapture />
-      {children}
+      <AmbientAudioProvider>
+        <AttributionCapture />
+        {children}
+      </AmbientAudioProvider>
     </CalmMotionProvider>
   );
 }

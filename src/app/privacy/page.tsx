@@ -4,9 +4,9 @@ import { buildPageMetadata } from "@/lib/seo";
 import { WORKSHOP_ENABLED } from "@/lib/features";
 
 export const metadata = buildPageMetadata({
-  title: "นโยบายความเป็นส่วนตัว (PDPA)",
+  title: "นโยบายความเป็นส่วนตัว",
   description:
-    "นโยบายคุ้มครองข้อมูลส่วนบุคคล (PDPA) ของ หอมดี มีเรื่องเล่า อธิบายข้อมูลที่เก็บ วัตถุประสงค์ ระยะเวลา และสิทธิของเจ้าของข้อมูลอย่างชัดเจน",
+    "นโยบายคุ้มครองข้อมูลส่วนบุคคลของ หอมดี มีเรื่องเล่า อธิบายข้อมูลที่เก็บ วัตถุประสงค์ ระยะเวลา และสิทธิของเจ้าของข้อมูลอย่างชัดเจน",
   path: "/privacy",
 });
 
@@ -14,7 +14,6 @@ export default function PrivacyPage() {
   return (
     <Container narrow className="journal-privacy py-8 sm:py-16 space-y-12">
       <header className="space-y-4 border-b border-[var(--color-border-subtle)] pb-8">
-        <p className="editorial-meta">ฉบับที่ 1.0</p>
         <h1 className="text-balance">นโยบายความเป็นส่วนตัว</h1>
         <p className="text-[color:var(--color-text-secondary)]">
           ทีมหอมดี มีเรื่องเล่า (Homdee Stories) เคารพความเป็นส่วนตัวของผู้อ่านทุกท่าน
@@ -42,7 +41,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className="space-y-3">
-          <h2>2. วัตถุประสงค์และการแยกความยินยอม (Unbundled Consent)</h2>
+          <h2>2. วัตถุประสงค์และการแยกความยินยอม</h2>
           <p>เราแยกความยินยอมออกเป็น 2 ส่วนอย่างชัดเจนและไม่ติ๊กเลือกล่วงหน้า:</p>
           <ul className="list-disc space-y-2 pl-6 text-[color:var(--color-text-secondary)]">
             <li>
@@ -93,7 +92,7 @@ export default function PrivacyPage() {
           </ul>
         </section>
 
-        <section className="border border-[var(--color-border-subtle)] bg-[var(--color-surface-warm)] p-6 space-y-3">
+        <section className="rounded-[var(--radius-photo)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-warm)] p-6 sm:p-8 space-y-3">
           <h2 className="text-xl">6. ช่องทางติดต่อขอใช้สิทธิ / ถอนความยินยอม</h2>
           <p className="text-[length:var(--font-size-sm)] text-[color:var(--color-text-secondary)]">
             หากท่านต้องการสอบถาม แก้ไข ถอนความยินยอม หรือขอลบข้อมูลส่วนบุคคล สามารถแจ้งทีมหอมดี
