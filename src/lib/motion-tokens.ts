@@ -24,9 +24,9 @@ export const DURATION = {
   micro: 0.18,
   slide: 0.68,
   question: 0.26,
-  gentle: 0.42,
-  hero: 0.55,
-  slow: 0.6,
+  gentle: 0.62,
+  hero: 0.85,
+  slow: 0.78,
 } as const;
 
 export const STAGGER = {
@@ -35,11 +35,12 @@ export const STAGGER = {
 } as const;
 
 export const OFFSET_Y = {
-  subtle: 4,
-  gentle: 6,
+  subtle: 16,
+  gentle: 24,
 } as const;
 
 export const VIEWPORT_ONCE = {
   once: true,
-  amount: 0.15,
+  amount: 0.18,
+  margin: "0px 0px -6% 0px",
 } as const;

@@ -95,8 +95,15 @@ export default function HomePage() {
               <br />
               ที่ทำให้คุณนึกถึงบ้าน
             </h2>
-            <Link className="btn btn-primary" href="/quiz">
-              ลองตอบ 5 คำถาม <ArrowRight />
+            <Link className="btn btn-primary btn-slot" href="/quiz">
+              <span className="btn-slot-track">
+                <span className="btn-slot-face">
+                  ลองตอบ 5 คำถาม <ArrowRight aria-hidden="true" />
+                </span>
+                <span className="btn-slot-face" aria-hidden="true">
+                  ลองตอบ 5 คำถาม <ArrowRight aria-hidden="true" />
+                </span>
+              </span>
             </Link>
           </div>
           <Image

@@ -18,26 +18,26 @@ interface EditorialRevealFrameProps {
 export function EditorialRevealFrame({ children, className = "" }: EditorialRevealFrameProps) {
   const ref = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useHydratedReducedMotion();
-  const isInView = useInView(ref, { once: true, amount: 0.05, margin: "120px 0px" });
+  const isInView = useInView(ref, { once: true, amount: 0.18, margin: "0px 0px -8% 0px" });
   const revealed = prefersReducedMotion || isInView;
 
   return (
-    <div ref={ref} className="relative overflow-hidden">
+    <div ref={ref} className="relative overflow-hidden rounded-[var(--radius-photo)]">
       <motion.div
-        initial={{ scale: 1.02, opacity: 0.96 }}
-        animate={revealed ? { scale: 1, opacity: 1 } : { scale: 1.02, opacity: 0.96 }}
-        transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.48, ease: CALM_EASE }}
+        initial={prefersReducedMotion ? false : { scale: 1.07, opacity: 0.85 }}
+        animate={revealed ? { scale: 1, opacity: 1 } : { scale: 1.07, opacity: 0.85 }}
+        transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.92, ease: CALM_EASE }}
         className={className}
       >
         {children}
       </motion.div>
       <motion.div
         aria-hidden="true"
-        initial={{ scaleY: 1 }}
+        initial={prefersReducedMotion ? { scaleY: 0 } : { scaleY: 1 }}
         animate={revealed ? { scaleY: 0 } : { scaleY: 1 }}
-        transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.45, ease: CALM_EASE }}
+        transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.78, ease: CALM_EASE }}
         style={{ transformOrigin: "top center" }}
-        className="pointer-events-none absolute inset-0 z-10 bg-[#F2EFE9]"
+        className="pointer-events-none absolute inset-0 z-10 bg-[var(--color-surface-warm)]"
       />
     </div>
   );

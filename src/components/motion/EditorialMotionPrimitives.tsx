@@ -76,12 +76,12 @@ export function MaskedTextReveal({
   const shouldShow = prefersReducedMotion || immediate || isInView;
 
   return (
-    <span ref={ref} className={`block overflow-hidden py-2 -my-1.5 ${className}`}>
+    <span ref={ref} className={`block overflow-hidden py-3 -my-2 ${className}`}>
       <motion.span
-        initial={{ y: "8%", opacity: 0.98 }}
-        animate={shouldShow ? { y: "0%", opacity: 1 } : { y: "8%", opacity: 0.98 }}
+        initial={prefersReducedMotion ? false : { y: "36%", opacity: 0 }}
+        animate={shouldShow ? { y: "0%", opacity: 1 } : { y: "36%", opacity: 0 }}
         transition={
-          prefersReducedMotion ? { duration: 0 } : { duration: 0.42, delay, ease: CALM_EASE }
+          prefersReducedMotion ? { duration: 0 } : { duration: 0.72, delay, ease: CALM_EASE }
         }
         className="block"
       >

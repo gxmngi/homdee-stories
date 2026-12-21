@@ -174,7 +174,17 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
         ) : (
           <div className="grid gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
             {filteredArticles.map((article, index) => (
-              <article key={article.slug} className="group flex flex-col story-card story-preview">
+              <motion.article
+                key={article.slug}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.52,
+                  delay: prefersReducedMotion ? 0 : Math.min(index * 0.065, 0.32),
+                  ease: CALM_EASE,
+                }}
+                className="group flex flex-col story-card story-preview"
+              >
                 <Link
                   href={`/articles/${article.slug}`}
                   aria-label={article.title}
@@ -212,7 +222,7 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
                   </div>
                 </div>
                 <SaveStory slug={article.slug} />
-              </article>
+              </motion.article>
             ))}
           </div>
         )}

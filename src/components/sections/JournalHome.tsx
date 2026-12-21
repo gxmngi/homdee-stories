@@ -4,8 +4,9 @@ import Image from "next/image";
 import { BREATHE_EASE, DURATION } from "@/lib/motion-tokens";
 import Link from "@/components/ui/NavigationLink";
 import { useState, useEffect, useRef, type HTMLAttributes } from "react";
-import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
+import { useHydratedReducedMotion } from "@/components/motion/useHydratedReducedMotion";
 
 import { collections } from "@/lib/featured-stories";
 function wrap(value: number) {
@@ -76,12 +77,11 @@ function useSlider(label: string) {
   return { index, revision, dir, props, controls, item: collections[index]! };
 }
 function Scene({ slide }: { slide: ReturnType<typeof useSlider> }) {
-  const reduced = useReducedMotion();
+  const reduced = useHydratedReducedMotion();
   const { index, dir } = slide;
   const transition = { duration: reduced ? 0 : DURATION.slide, ease: BREATHE_EASE };
   const frame = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
-  const [paused, pause] = useState(false);
   useEffect(() => {
     const el = frame.current;
     if (!el || reduced || index === 0) return;
@@ -121,70 +121,168 @@ function Scene({ slide }: { slide: ReturnType<typeof useSlider> }) {
               src={slide.item.photo}
               alt=""
               className={index > 0 && !reduced ? "story-drift" : undefined}
-              style={{ animationPlayState: visible && !paused ? "running" : "paused" }}
+              style={{ animationPlayState: visible ? "running" : "paused" }}
             />
           </motion.div>
         </motion.div>
       </AnimatePresence>
-      {index > 0 && !reduced && (
-        <button
-          className="play round-control"
-          aria-label={paused ? "เล่นภาพเคลื่อนไหวต่อ" : "หยุดภาพเคลื่อนไหว"}
-          onClick={() => pause(!paused)}
-        >
-          {paused ? <Play /> : <Pause />}
-        </button>
-      )}
     </>
   );
 }
+const LUXURY_EASE = [0.16, 1, 0.3, 1] as const;
+const STAGE_EASE = [0.19, 1, 0.22, 1] as const;
+
 let hasPlayedHeroIntro = false;
 
 export function JournalHome() {
-  const opening = useRef<HTMLDivElement>(null);
+  const reduced = useHydratedReducedMotion();
   const [isRevisit] = useState(() => hasPlayedHeroIntro);
+  const [isHashJump, setIsHashJump] = useState(false);
+
   useEffect(() => {
     hasPlayedHeroIntro = true;
-    function finishOnJump() {
-      if (location.hash !== "#scent-index") return;
-      for (const animation of opening.current?.getAnimations({ subtree: true }) ?? []) {
-        if (animation instanceof CSSAnimation) animation.finish();
+    const checkHash = () => {
+      if (window.location.hash === "#scent-index") {
+        setIsHashJump(true);
       }
-    }
-    finishOnJump();
-    window.addEventListener("hashchange", finishOnJump);
-    return () => window.removeEventListener("hashchange", finishOnJump);
+    };
+    checkHash();
+    window.addEventListener("hashchange", checkHash);
+    return () => window.removeEventListener("hashchange", checkHash);
   }, []);
+
+  const skipMotion = Boolean(reduced) || isHashJump;
+  const pace = isRevisit ? 0.62 : 1;
+
   return (
-    <div ref={opening} className="journal-opening" data-revisit={isRevisit ? "true" : undefined}>
+    <div className="journal-opening" data-revisit={isRevisit ? "true" : undefined}>
       <section className="hero" aria-labelledby="journal-title">
         <div className="stage">
-          <Image
-            src={candle}
-            alt="แสงเทียนข้างแจกันดินเผาและผ้าถัก"
-            fill
-            preload
-            sizes="(max-width:700px) 100vw, 80vw"
-            placeholder="blur"
-          />
+          <motion.div
+            className="stage-unveil"
+            initial={skipMotion ? false : { clipPath: "inset(0 0 0 100%)" }}
+            animate={{ clipPath: "inset(0 0 0 0%)" }}
+            transition={{
+              duration: skipMotion ? 0 : 1.55 * pace,
+              delay: skipMotion ? 0 : 0.16 * pace,
+              ease: STAGE_EASE,
+            }}
+          >
+            <motion.div
+              className="stage-scale"
+              initial={skipMotion ? false : { scale: 1.12 }}
+              animate={{ scale: 1 }}
+              transition={{
+                duration: skipMotion ? 0 : 2.1 * pace,
+                delay: skipMotion ? 0 : 0.16 * pace,
+                ease: STAGE_EASE,
+              }}
+            >
+              <Image
+                src={candle}
+                alt="แสงเทียนข้างแจกันดินเผาและผ้าถัก"
+                fill
+                preload
+                sizes="(max-width:700px) 100vw, 80vw"
+                placeholder="blur"
+              />
+            </motion.div>
+          </motion.div>
         </div>
         <div className="copy">
+          <motion.p
+            className="hero-eyebrow"
+            lang="en"
+            initial={skipMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: skipMotion ? 0 : 0.7 * pace,
+              delay: skipMotion ? 0 : 0.08 * pace,
+              ease: LUXURY_EASE,
+            }}
+          >
+            HOMDEE STORIES
+          </motion.p>
           <h1 id="journal-title">
-            <span>หอมดี</span> <span>มีเรื่องเล่า</span>
+            <span className="line-mask">
+              <motion.span
+                initial={skipMotion ? false : { y: "112%", opacity: 0.001 }}
+                animate={{ y: "0%", opacity: 1 }}
+                transition={{
+                  duration: skipMotion ? 0 : 1.0 * pace,
+                  delay: skipMotion ? 0 : 0.24 * pace,
+                  ease: LUXURY_EASE,
+                }}
+              >
+                หอมดี
+              </motion.span>
+            </span>{" "}
+            <span className="line-mask">
+              <motion.span
+                initial={skipMotion ? false : { y: "112%", opacity: 0.001 }}
+                animate={{ y: "0%", opacity: 1 }}
+                transition={{
+                  duration: skipMotion ? 0 : 1.0 * pace,
+                  delay: skipMotion ? 0 : 0.4 * pace,
+                  ease: LUXURY_EASE,
+                }}
+              >
+                มีเรื่องเล่า
+              </motion.span>
+            </span>
           </h1>
-          <p>
-            บันทึกกลิ่นธรรมชาติในบ้าน
-            <br />
-            จากผิวส้มในมือ ถึงกลิ่นตู้ไม้เก่า
+          <p className="hero-lead">
+            <span className="line-mask">
+              <motion.span
+                initial={skipMotion ? false : { y: "112%", opacity: 0 }}
+                animate={{ y: "0%", opacity: 1 }}
+                transition={{
+                  duration: skipMotion ? 0 : 0.85 * pace,
+                  delay: skipMotion ? 0 : 0.6 * pace,
+                  ease: LUXURY_EASE,
+                }}
+              >
+                บันทึกกลิ่นธรรมชาติในบ้าน
+              </motion.span>
+            </span>
+            <span className="line-mask">
+              <motion.span
+                initial={skipMotion ? false : { y: "112%", opacity: 0 }}
+                animate={{ y: "0%", opacity: 1 }}
+                transition={{
+                  duration: skipMotion ? 0 : 0.85 * pace,
+                  delay: skipMotion ? 0 : 0.74 * pace,
+                  ease: LUXURY_EASE,
+                }}
+              >
+                จากผิวส้มในมือ ถึงกลิ่นตู้ไม้เก่า
+              </motion.span>
+            </span>
           </p>
-          <div className="actions">
-            <Link className="btn btn-primary" href="/articles">
-              เลือกเรื่องอ่าน <ArrowRight aria-hidden="true" />
+          <motion.div
+            className="actions"
+            initial={skipMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: skipMotion ? 0 : 0.72 * pace,
+              delay: skipMotion ? 0 : 0.88 * pace,
+              ease: LUXURY_EASE,
+            }}
+          >
+            <Link className="btn btn-primary btn-slot" href="/articles">
+              <span className="btn-slot-track">
+                <span className="btn-slot-face">
+                  เลือกเรื่องอ่าน <ArrowRight aria-hidden="true" />
+                </span>
+                <span className="btn-slot-face" aria-hidden="true">
+                  เลือกเรื่องอ่าน <ArrowRight aria-hidden="true" />
+                </span>
+              </span>
             </Link>
             <Link className="quiz-link" href="/quiz">
               ทำแบบสำรวจกลิ่น
             </Link>
-          </div>
+          </motion.div>
         </div>
       </section>
     </div>

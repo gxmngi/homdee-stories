@@ -8,7 +8,7 @@ import { motion } from "motion/react";
 import { LineOaLink } from "@/components/ui/LineOaLink";
 import { ThaiPhrases } from "@/components/ui/ThaiText";
 import { WORKSHOP_ENABLED } from "@/lib/features";
-import { CALM_EASE, DURATION } from "@/lib/motion-tokens";
+import { CALM_EASE } from "@/lib/motion-tokens";
 import { useHydratedReducedMotion } from "@/components/motion/useHydratedReducedMotion";
 import {
   calculateScentTone,
@@ -120,9 +120,9 @@ export function ScentQuizFlow() {
 
     return (
       <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: prefersReducedMotion ? 0 : DURATION.slow, ease: CALM_EASE }}
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 24, scale: 0.985 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: prefersReducedMotion ? 0 : 0.72, ease: CALM_EASE }}
         className="space-y-12"
       >
         <section
@@ -294,12 +294,19 @@ export function ScentQuizFlow() {
           </h2>
 
           <div className="divide-y divide-[var(--color-border-subtle)] border-y border-[var(--color-border-subtle)]">
-            {currentQuestion.options.map((option) => {
+            {currentQuestion.options.map((option, idx) => {
               const isSelected = answers[currentQuestion.id] === option.tone;
               return (
-                <button
+                <motion.button
                   key={option.id}
                   type="button"
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.32,
+                    delay: prefersReducedMotion ? 0 : idx * 0.045,
+                    ease: CALM_EASE,
+                  }}
                   onClick={() => handleSelectOption(currentQuestion.id, option.tone)}
                   aria-pressed={isSelected}
                   className="scent-choice group"
@@ -313,7 +320,7 @@ export function ScentQuizFlow() {
                     </span>
                   </span>
                   <span className="choice-mark" aria-hidden="true" />
-                </button>
+                </motion.button>
               );
             })}
           </div>

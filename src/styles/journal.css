@@ -514,11 +514,6 @@ a.line-contact {
   #featured .story-copy {
     max-width: min(52%, 33rem);
   }
-  .play {
-    position: absolute;
-    right: 20px;
-    top: 20px;
-  }
   @container (max-width: 700px) {
     #featured {
       min-height: clamp(405px, 112cqw, 540px);
@@ -981,13 +976,12 @@ a.line-contact {
     z-index: -1;
     mask-image: linear-gradient(to right, transparent 10%, black 39%);
   }
-  .stage::after {
-    content: "";
+  .stage-unveil,
+  .stage-scale {
     position: absolute;
     inset: 0;
-    pointer-events: none;
-    background: linear-gradient(106deg, var(--cream) 10%, #f9f6f1cf 45%, transparent 90%);
-    opacity: 0;
+    width: 100%;
+    height: 100%;
   }
   .stage img {
     object-fit: cover;
@@ -995,7 +989,24 @@ a.line-contact {
     filter: saturate(0.88) contrast(1.04);
     transform-origin: 65% 70%;
   }
+  .hero-eyebrow {
+    margin-bottom: 0.9rem;
+    font: 600 0.8125rem/1.5 var(--display);
+    letter-spacing: 0.14em;
+    color: var(--sea);
+  }
+  .line-mask {
+    display: block;
+    overflow: clip;
+    padding-block: 0.16em;
+    margin-block: -0.16em;
+  }
+  .line-mask > span {
+    display: block;
+  }
   .copy {
+    position: relative;
+    z-index: 1;
     margin-inline-start: var(--gutter);
     padding-block: clamp(24px, 3cqw, 72px);
     width: min(43%, 780px);
@@ -1004,13 +1015,12 @@ a.line-contact {
     font:
       600 clamp(3.5rem, 7.3cqw, 6rem)/1.27 var(--font-noto-serif-thai),
       serif;
-    margin-bottom: 0.25em;
+    margin-bottom: 0.3em;
   }
-  h1 span {
-    display: block;
+  h1 .line-mask {
     white-space: nowrap;
   }
-  h1 span:last-child {
+  h1 .line-mask:last-child > span {
     color: var(--sea);
   }
   .actions {
@@ -1085,41 +1095,6 @@ a.line-contact {
     .stage img {
       object-position: 90% center;
     }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    &:not([data-revisit="true"]) .stage img {
-      animation: still-life var(--exposure) var(--develop) backwards;
-    }
-    &:not([data-revisit="true"]) .stage::after {
-      animation: window-light var(--exposure) var(--develop) backwards;
-    }
-    &:not([data-revisit="true"]) h1 span {
-      animation: title-settle 0.88s cubic-bezier(0.25, 0.72, 0.32, 1) backwards;
-    }
-    &:not([data-revisit="true"]) h1 span:last-child {
-      animation-delay: 0.17s;
-    }
-  }
-}
-@keyframes window-light {
-  from {
-    opacity: 0.95;
-    transform: translateX(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateX(-42%);
-  }
-}
-@keyframes still-life {
-  from {
-    transform: scale(1.065);
-  }
-}
-@keyframes title-settle {
-  from {
-    opacity: 0.36;
-    transform: translateY(0.32em);
   }
 }
 
@@ -1464,8 +1439,44 @@ a.line-contact {
 
 @keyframes turn-page {
   from {
-    opacity: 0.35;
-    transform: translateY(10px);
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes scroll-editorial-rise {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes scroll-curtain-reveal {
+  from {
+    clip-path: inset(0 0 18% 0 round var(--radius-photo));
+    opacity: 0.15;
+    transform: translateY(24px);
+  }
+  to {
+    clip-path: inset(0 0 0% 0 round var(--radius-photo));
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes scroll-photo-unveil {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 @keyframes open-menu {
@@ -1476,8 +1487,12 @@ a.line-contact {
 }
 @keyframes settle-print {
   from {
-    scale: 1.05;
-    opacity: 0.75;
+    opacity: 0;
+    transform: scale(1.055);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 @keyframes ink-in {
@@ -1496,14 +1511,15 @@ a.line-contact {
 }
 @keyframes sprig {
   from {
-    opacity: 0.4;
-    transform: rotate(-5deg) translateY(4px);
+    opacity: 0;
+    transform: rotate(-10deg) translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) translateY(0);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .journal-opening:not([data-revisit="true"]) .copy p {
-    animation: turn-page 0.68s 0.31s var(--ease) backwards;
-  }
   .film-count > span {
     animation: turn-page var(--reveal) var(--ease);
   }
@@ -1515,11 +1531,11 @@ a.line-contact {
   .journal-frame main > article header h1,
   .survey > header h1,
   .journal-privacy header h1 {
-    animation: turn-page 0.6s var(--ease);
+    animation: turn-page 0.78s var(--ease) both;
   }
   .story-cover img,
   .passport-image {
-    animation: settle-print 1.15s var(--ease);
+    animation: settle-print 1.1s var(--develop) both;
   }
   .series-menu,
   .archive-search {
@@ -1550,20 +1566,38 @@ a.line-contact {
     }
   }
   @supports (animation-timeline: view()) {
-    .journal-home .picks a > div,
-    .journal-home .community-mosaic > div,
-    .journal-home .invitation .story-copy,
+    .journal-home .picks header,
+    .journal-home .community-gallery h2,
+    #scent-community h2,
     .journal-about section > div > h2 {
-      animation: turn-page linear both;
+      animation: scroll-editorial-rise linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 45%;
+      animation-range: entry 5% cover 28%;
+    }
+    .journal-home .picks a > div,
+    .journal-home .invitation {
+      animation: scroll-photo-unveil linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 34%;
+    }
+    .journal-home .community-lead,
+    .journal-home .community-pair > div {
+      animation: scroll-curtain-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 36%;
+    }
+    .journal-home .invitation .story-copy {
+      animation: scroll-editorial-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 38%;
     }
     #scent-community .citrus-sprig {
       animation: sprig linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 95%;
+      animation-range: entry 5% cover 38%;
     }
     .journal-home .picks a:focus-visible > div,
+    .journal-home .invitation:focus-within,
     .invitation .story-copy:focus-within {
       animation: none;
     }

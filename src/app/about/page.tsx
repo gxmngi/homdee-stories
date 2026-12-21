@@ -67,7 +67,7 @@ export default function AboutPage() {
         aria-labelledby="principles-heading"
         className="grid gap-10 border-t border-[var(--color-border-subtle)] pt-12 lg:grid-cols-12 lg:gap-12"
       >
-        <div className="space-y-3 lg:col-span-4">
+        <FadeIn className="space-y-3 lg:col-span-4">
           <p className="editorial-meta">วิธีที่เราทำงาน</p>
           <h2 id="principles-heading" className="text-balance">
             หลักการเขียนของหอมดี
@@ -75,71 +75,77 @@ export default function AboutPage() {
           <p className="text-[length:var(--font-size-sm)] text-[color:var(--color-text-secondary)]">
             สี่เรื่องเรียบง่ายที่เราถือปฏิบัติในทุกบทความและทุกหน้าของเว็บไซต์นี้
           </p>
-        </div>
+        </FadeIn>
 
         <ul className="divide-y divide-[var(--color-border-subtle)] border-y border-[var(--color-border-subtle)] lg:col-span-8">
-          {EDITORIAL_PRINCIPLES.map((item) => (
-            <li key={item.title} className="py-6 first:pt-5 last:pb-5 space-y-2">
-              <h3 className="font-serif text-xl font-normal text-[color:var(--ink)]">
-                {item.title}
-              </h3>
-              <p className="max-w-[58ch] text-[length:var(--font-size-sm)] text-[color:var(--color-text-secondary)]">
-                {item.detail}
-              </p>
+          {EDITORIAL_PRINCIPLES.map((item, idx) => (
+            <li key={item.title} className="py-6 first:pt-5 last:pb-5">
+              <FadeIn delay={idx * 0.08} className="space-y-2">
+                <h3 className="font-serif text-xl font-normal text-[color:var(--ink)]">
+                  {item.title}
+                </h3>
+                <p className="max-w-[58ch] text-[length:var(--font-size-sm)] text-[color:var(--color-text-secondary)]">
+                  {item.detail}
+                </p>
+              </FadeIn>
             </li>
           ))}
         </ul>
       </section>
 
       {/* Transparent Independent Advisor Disclosure */}
-      <section
-        id="disclosure"
-        aria-labelledby="disclosure-heading"
-        className="rounded-[var(--radius-photo)] border border-[var(--color-border-subtle)] bg-[var(--mist)]/55 p-7 sm:p-11 space-y-4"
-      >
-        <p className="editorial-meta text-[color:var(--sea)]">การเปิดเผยบทบาทอย่างโปร่งใส</p>
-        <h2 id="disclosure-heading">บทบาทของผู้จัดทำเว็บไซต์</h2>
-        <p className="max-w-[66ch] text-[color:var(--color-text-primary)]">
-          เว็บไซต์นี้{" "}
-          <strong>
-            จัดทำโดยทีมหอมดี มีเรื่องเล่า ผู้แนะนำผลิตภัณฑ์ doTERRA อย่างอิสระ ไม่ใช่เว็บไซต์ทางการของบริษัท
-          </strong>{" "}
-          เราแบ่งปันความรู้เรื่องกลิ่นและการจัดบรรยากาศบ้าน หน้าเว็บไซต์สาธารณะไม่มีการจำหน่ายสินค้าออนไลน์ ไม่มีราคาสินค้า
-          และไม่มีข้อบังคับให้ผู้อ่านหรือผู้เข้าร่วมเวิร์กช็อปต้องซื้อสินค้าใดๆ
-        </p>
-      </section>
+      <FadeIn>
+        <section
+          id="disclosure"
+          aria-labelledby="disclosure-heading"
+          className="rounded-[var(--radius-photo)] border border-[var(--color-border-subtle)] bg-[var(--mist)]/55 p-7 sm:p-11 space-y-4"
+        >
+          <p className="editorial-meta text-[color:var(--sea)]">การเปิดเผยบทบาทอย่างโปร่งใส</p>
+          <h2 id="disclosure-heading">บทบาทของผู้จัดทำเว็บไซต์</h2>
+          <p className="max-w-[66ch] text-[color:var(--color-text-primary)]">
+            เว็บไซต์นี้{" "}
+            <strong>
+              จัดทำโดยทีมหอมดี มีเรื่องเล่า ผู้แนะนำผลิตภัณฑ์ doTERRA อย่างอิสระ ไม่ใช่เว็บไซต์ทางการของบริษัท
+            </strong>{" "}
+            เราแบ่งปันความรู้เรื่องกลิ่นและการจัดบรรยากาศบ้าน หน้าเว็บไซต์สาธารณะไม่มีการจำหน่ายสินค้าออนไลน์
+            ไม่มีราคาสินค้า และไม่มีข้อบังคับให้ผู้อ่านหรือผู้เข้าร่วมเวิร์กช็อปต้องซื้อสินค้าใดๆ
+          </p>
+        </section>
+      </FadeIn>
 
       {/* Talk to Us */}
-      <section
-        id="contact"
-        aria-labelledby="contact-heading"
-        className="border-t border-[var(--color-border-subtle)] pt-12 space-y-5"
-      >
-        <p className="editorial-meta">ติดต่อเรา</p>
-        <h2 id="contact-heading">คุยกับทีมหอมดี มีเรื่องเล่า</h2>
-        <p className="max-w-[58ch] text-[color:var(--color-text-secondary)]">
-          หากมีคำถามเรื่องกลิ่นธรรมชาติ อยากเล่าถึงมุมพักในบ้าน หรือมีข้อเสนอแนะเกี่ยวกับบทความ ทักมาคุยกับเราทาง LINE
-          ได้เลย
-        </p>
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-2 pt-2">
-          <LineOaLink
-            showIcon
-            fallbackContentId="ABOUT-LINE"
-            prefillMessage="สวัสดีครับ/ค่ะ ติดต่อจากหน้าเกี่ยวกับเรา เว็บไซต์หอมดี มีเรื่องเล่า"
-            className="btn btn-primary"
-          >
-            คุยกับเราทาง LINE OA
-          </LineOaLink>
-          {WORKSHOP_ENABLED && (
-            <Link
-              href="/workshop"
-              className="editorial-link text-[color:var(--color-text-secondary)]"
+      <FadeIn>
+        <section
+          id="contact"
+          aria-labelledby="contact-heading"
+          className="border-t border-[var(--color-border-subtle)] pt-12 space-y-5"
+        >
+          <p className="editorial-meta">ติดต่อเรา</p>
+          <h2 id="contact-heading">คุยกับทีมหอมดี มีเรื่องเล่า</h2>
+          <p className="max-w-[58ch] text-[color:var(--color-text-secondary)]">
+            หากมีคำถามเรื่องกลิ่นธรรมชาติ อยากเล่าถึงมุมพักในบ้าน หรือมีข้อเสนอแนะเกี่ยวกับบทความ ทักมาคุยกับเราทาง LINE
+            ได้เลย
+          </p>
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-2 pt-2">
+            <LineOaLink
+              showIcon
+              fallbackContentId="ABOUT-LINE"
+              prefillMessage="สวัสดีครับ/ค่ะ ติดต่อจากหน้าเกี่ยวกับเรา เว็บไซต์หอมดี มีเรื่องเล่า"
+              className="btn btn-primary"
             >
-              ดูรายละเอียดเวิร์กช็อป
-            </Link>
-          )}
-        </div>
-      </section>
+              คุยกับเราทาง LINE OA
+            </LineOaLink>
+            {WORKSHOP_ENABLED && (
+              <Link
+                href="/workshop"
+                className="editorial-link text-[color:var(--color-text-secondary)]"
+              >
+                ดูรายละเอียดเวิร์กช็อป
+              </Link>
+            )}
+          </div>
+        </section>
+      </FadeIn>
     </Container>
   );
 }
