@@ -9,13 +9,15 @@ import { ScentMemoryCommunitySection } from "@/components/sections/ScentMemoryCo
 import { JournalHome, FeaturedStories } from "@/components/sections/JournalHome";
 import { buildPageMetadata, SITE_CONFIG } from "@/lib/seo";
 
+const HOME_TITLE = "หอมดี มีเรื่องเล่า (Homdee Stories) — บันทึกกลิ่นธรรมชาติและบรรยากาศบ้าน";
+
 export const metadata = {
   ...buildPageMetadata({
-    title: "หน้าแรก",
+    title: HOME_TITLE,
     description: SITE_CONFIG.tagline,
     path: "/",
   }),
-  title: { absolute: "homdeestories" },
+  title: { absolute: HOME_TITLE },
 };
 export default function HomePage() {
   const stories = getAllArticles()
