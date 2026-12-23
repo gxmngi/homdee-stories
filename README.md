@@ -54,13 +54,13 @@ Workflow ที่ [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) ก�
 
 ## โดเมนและ Production
 
-โดเมนเป้าหมายคือ **หอมดีมีเรื่องเล่า.com** หรือ Punycode **`xn--72cz1bbkn0bqe6c1ab1a8je9je.com`** เป้าหมาย Production เมื่อยืนยันโดเมนและ HTTPS แล้วคือ:
+โดเมนภาษาอังกฤษที่เสนอสำหรับ Production รอยืนยันการจดทะเบียนและ HTTPS
 
 ```text
-https://xn--72cz1bbkn0bqe6c1ab1a8je9je.com
+https://homdeestories.com
 ```
 
-ตรวจเมื่อ 10 ธันวาคม 2026 แล้ว ยังไม่พบระเบียนโดเมนใน Verisign RDAP (HTTP 404) และ DNS ตอบว่าไม่มีชื่อโดเมน จึงยังยืนยันการจดทะเบียนไม่ได้ นอกจากนี้ repository ไม่มีข้อมูลว่าใช้ hosting provider ใด และยังไม่มีสิทธิ์ตรวจ DNS หรือ Production environment
+การตั้ง URL สำหรับทดสอบ build ในเครื่องไม่ได้ยืนยันสิทธิ์ในโดเมน ให้ตรวจการจดทะเบียนและ DNS ก่อนเผยแพร่
 
 ขั้นตอนที่เหลือ:
 
@@ -68,7 +68,7 @@ https://xn--72cz1bbkn0bqe6c1ab1a8je9je.com
 2. ยืนยัน hosting provider และสิทธิ์เข้าถึง project/DNS
 3. เพิ่มโดเมนใน hosting แล้วตั้ง DNS ตาม records ที่ provider ระบุ
 4. รอ DNS และตรวจว่าโดเมนเปิดผ่าน HTTPS ได้จริง
-5. ตั้ง `NEXT_PUBLIC_SITE_URL` ใน Production environment เป็น URL Punycode ที่ยืนยันแล้ว และ deploy หลังได้รับอนุญาต
+5. ตั้ง `NEXT_PUBLIC_SITE_URL` ใน Production environment เป็น URL ภาษาอังกฤษ ที่ยืนยันแล้ว และ deploy หลังได้รับอนุญาต
 6. ตรวจ canonical, `og:url`, `sitemap.xml` และ `robots.txt` บนโดเมนจริง
 
 ยังไม่ได้ซื้อโดเมน เปลี่ยน DNS ตั้ง Production environment หรือ deploy; งานเหล่านี้ต้องได้รับอนุญาตและข้อมูลจากเจ้าของก่อน

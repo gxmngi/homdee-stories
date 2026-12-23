@@ -254,12 +254,20 @@
   align-items: center;
   justify-content: center;
   gap: var(--control-gap);
-  transition: transform 380ms cubic-bezier(0.19, 1, 0.22, 1);
+  transition:
+    transform 300ms cubic-bezier(0.19, 1, 0.22, 1),
+    visibility 300ms;
+}
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  .btn-slot-face + .btn-slot-face {
+    display: none;
+  }
 }
 .btn-slot-face + .btn-slot-face {
+  visibility: hidden;
   transform: translateY(130%);
 }
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .btn-slot:focus-visible .lucide-arrow-right {
     transform: none;
   }
@@ -267,6 +275,7 @@
     transform: translateY(-130%);
   }
   .btn-slot:focus-visible .btn-slot-face:last-child {
+    visibility: visible;
     transform: translateY(0%);
   }
   @media (hover: hover) and (pointer: fine) {
@@ -277,6 +286,7 @@
       transform: translateY(-130%);
     }
     .btn-slot:hover .btn-slot-face:last-child {
+      visibility: visible;
       transform: translateY(0%);
     }
   }

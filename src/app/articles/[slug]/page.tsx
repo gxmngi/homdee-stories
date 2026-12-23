@@ -10,7 +10,7 @@ import { getArticleCover } from "@/lib/media";
 import { getAllArticles, getArticleBySlug, getRelatedArticles, PILLAR_LABELS } from "@/lib/mdx";
 import { buildArticleJsonLd, buildPageMetadata, SITE_CONFIG } from "@/lib/seo";
 import { WORKSHOP_ENABLED } from "@/lib/features";
-import { ThaiPhrases } from "@/components/ui/ThaiText";
+import { StoryTitle } from "@/components/ui/ThaiText";
 
 interface ArticleDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -75,7 +75,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
         </Link>
         <header className="mx-auto mt-2 mb-6 max-w-[880px] space-y-1 text-center sm:mt-4 sm:mb-8 sm:space-y-3">
           <h1 className="pt-1 text-balance font-serif text-[1.9375rem] font-normal leading-[1.36] text-[color:var(--ink)] sm:text-[2.375rem]">
-            <ThaiPhrases text={article.title} />
+            <StoryTitle text={article.title} />
           </h1>
 
           <div className="story-byline">
@@ -85,7 +85,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
             >
               {PILLAR_LABELS[article.pillar].series}
             </Link>
-            <SaveStory slug={article.slug} />
+            <SaveStory slug={article.slug} title={article.title} />
           </div>
         </header>
 
@@ -129,11 +129,9 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
               </LineOaLink>
             </p>
 
-            {/* Magazine Credits */}
-            <div className="space-y-1.5 border-t border-[var(--color-border-subtle)] pt-6 font-serif text-[0.9375rem] text-[color:var(--color-text-secondary)]">
-              <p>เรื่องโดย {article.author}</p>
-              <p>ภาพ: {coverPhoto.credit}</p>
-            </div>
+            <p className="border-t border-[var(--color-border-subtle)] pt-6 font-serif text-[0.9375rem] text-[color:var(--color-text-secondary)]">
+              เรื่องโดย {article.author}
+            </p>
 
             <aside className="border-t border-[var(--color-border-subtle)] pt-5 text-[0.875rem] leading-[1.8] text-[color:var(--color-text-secondary)]">
               <span className="font-medium text-[color:var(--color-text-secondary)]">
@@ -183,7 +181,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
                     <div className="space-y-2">
                       <h3 className="font-serif text-[1.25rem] font-normal leading-[1.42]">
                         <Link href={`/articles/${related.slug}`} className="story-title">
-                          {related.title}
+                          <StoryTitle text={related.title} />
                         </Link>
                       </h3>
                       <p className="text-[1.0625rem] font-normal leading-[1.8] text-[color:var(--color-text-secondary)]">

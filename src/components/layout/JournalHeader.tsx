@@ -59,8 +59,8 @@ export function JournalHeader() {
         <Link
           href="/member"
           className="header-member"
-          aria-label="สมาชิก"
-          title="สมาชิก · Coming soon"
+          aria-label="พื้นที่สมาชิก · เร็ว ๆ นี้"
+          title="พื้นที่สมาชิก · เร็ว ๆ นี้"
           aria-current={segment === "member" ? "page" : undefined}
         >
           <UserRound />
@@ -94,7 +94,7 @@ export function JournalHeader() {
           </span>
           {items}
           <Link href="/member" aria-current={segment === "member" ? "page" : undefined}>
-            สมาชิก
+            พื้นที่สมาชิก · เร็ว ๆ นี้
           </Link>
           <AmbientSoundButton variant="menu" />
           <LineOaLink showIcon>คุยทาง LINE</LineOaLink>

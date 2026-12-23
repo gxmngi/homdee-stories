@@ -1,5 +1,18 @@
 # คู่มือสกิลดีไซน์ Homdee
 
+## เลือกตามการตัดสินใจ
+
+เริ่มจากโจทย์ที่ต้องตัดสินใจ ใช้เฉพาะสกิลที่เกี่ยวข้อง งานตรวจอย่างเดียวให้รายงานก่อนและคงไฟล์เว็บเดิม
+
+- กำหนดทิศทางรวมหลายส่วน → [homdee-creative-director](../.agents/skills/homdee-creative-director/SKILL.md)
+- แยกหลักการจากเรฟ → [homdee-reference-analysis](../.agents/skills/homdee-reference-analysis/SKILL.md)
+- เลือกว่าจะทำฟีเจอร์ใดก่อน → [homdee-product-judgment](../.agents/skills/homdee-product-judgment/SKILL.md)
+- วิจารณ์จุดติดขัดบนหน้าจอ → [homdee-design-critique](../.agents/skills/homdee-design-critique/SKILL.md)
+- เทียบส่วนประกอบเดียวกันข้ามหน้า → [homdee-brand-consistency](../.agents/skills/homdee-brand-consistency/SKILL.md)
+- ประเมินผลต่อผู้อ่านหลังเปลี่ยน → [homdee-outcome-review](../.agents/skills/homdee-outcome-review/SKILL.md)
+
+ดู [บุคลิกภาษา](BRAND_PERSONALITY.md) · [เรฟ](REFERENCE_LIBRARY.md) · [การเคลื่อนไหว](MOTION_LANGUAGE.md) · [สถานะโต้ตอบ](INTERACTION_PATTERNS.md) · [เหตุผลที่เลือก](DESIGN_DECISIONS.md)
+
 อ่าน [PRODUCT.md](../PRODUCT.md) และ [DESIGN.md](../DESIGN.md) เป็นฐาน ใช้ชื่อที่ Codex แสดงในรายการสกิล เครื่องที่ตรวจแสดงชื่อระดับโปรเจกต์เป็น `pstack:<ชื่อ>` ถ้าไม่มี namespace ให้เลือกชื่อสั้นหรืออ้างไฟล์จาก .agents/skills โดยตรง
 
 ## ตัวอย่างคำสั่ง

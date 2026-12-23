@@ -937,6 +937,16 @@ a.line-contact {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  /* Motion writes initial styles into the HTML before hydration. */
+  .journal-opening :is(.hero-eyebrow, .line-mask > span, .actions, .stage-scale),
+  .library .story-card,
+  .library .archive-results {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .journal-opening .stage-unveil {
+    clip-path: none !important;
+  }
   .journal-frame *,
   .journal-frame *::before,
   .journal-frame *::after {
@@ -1340,6 +1350,58 @@ a.line-contact {
   object-position: 50% 58%;
 }
 /* The poll and quiz use one selection language */
+.scent-picker {
+  display: grid;
+  min-width: 0;
+}
+.scent-window-preview {
+  overflow: hidden;
+  min-width: 0;
+}
+.scent-diptych {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4px;
+  height: clamp(140px, 42vw, 220px);
+  margin-top: 16px;
+  overflow: hidden;
+  border-radius: var(--radius-photo);
+}
+.scent-diptych > div {
+  position: relative;
+}
+.scent-diptych img {
+  object-fit: cover;
+}
+@media (min-width: 1024px) {
+  .scent-picker {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0fr);
+  }
+  .scent-picker[data-open="true"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  }
+  .scent-diptych {
+    margin: 0 0 0 clamp(14px, 1.5vw, 32px);
+    height: 100%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scent-picker {
+    transition: grid-template-columns 520ms var(--ease);
+  }
+  .scent-diptych > div {
+    animation: scent-slide 560ms var(--ease) both;
+  }
+  .scent-diptych > div + div {
+    animation-delay: 65ms;
+  }
+}
+@keyframes scent-slide {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+}
 .scent-choice {
   width: 100%;
   position: relative;
@@ -1584,7 +1646,7 @@ a.line-contact {
     .journal-home .community-pair > div {
       animation: scroll-curtain-reveal linear both;
       animation-timeline: view();
-      animation-range: entry 5% cover 36%;
+      animation-range: entry 0% cover 20%;
     }
     .journal-home .invitation .story-copy {
       animation: scroll-editorial-rise linear both;
@@ -1615,6 +1677,12 @@ a.line-contact {
   color: var(--ink);
   font-weight: 500;
 }
+.story-card mark {
+  background: var(--sand);
+  color: var(--ink);
+  font-weight: 500;
+}
+
 .story-preview .story-title {
   text-decoration: underline transparent;
   text-underline-offset: 0.25em;
@@ -1708,4 +1776,20 @@ a.line-contact {
 }
 .journal-frame main > article :is(h2, h3):target {
   color: var(--amber);
+}
+
+.journal-frame .story-title,
+.journal-frame main > article h1 {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.journal-frame main > article h1 {
+  line-height: 1.5;
+}
+.journal-frame :is(a, button):focus-visible {
+  outline: 2px solid var(--sea);
+  outline-offset: 4px;
+}
+.journal-frame :is(footer, #featured) :is(a, button):focus-visible {
+  outline-color: currentColor;
 }

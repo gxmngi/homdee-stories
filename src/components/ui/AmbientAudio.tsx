@@ -18,16 +18,18 @@ interface AmbientAudioContextValue {
 
 const AmbientAudioContext = createContext<AmbientAudioContextValue | null>(null);
 
-const TARGET_VOLUME = 0.28;
+const STORAGE_KEY = "homdee:sound";
+const TARGET_VOLUME = 0.25;
 const FADE_IN_MS = 1200;
 const FADE_OUT_MS = 450;
 
 export function AmbientAudioProvider({ children }: { children: ReactNode }) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const fadeFrameRef = useRef<number | null>(null);
-  const enabledRef = useRef(true);
+  const wanted = useRef(true);
+  const pending = useRef(false);
   const cleanupUnlockRef = useRef<(() => void) | null>(null);
-  const [enabled, setEnabled] = useState(true);
+  const [playing, setPlaying] = useState(false);
 
   const cancelFade = useCallback(() => {
     if (fadeFrameRef.current !== null) {
@@ -52,14 +54,22 @@ export function AmbientAudioProvider({ children }: { children: ReactNode }) {
       onDone?: () => void
     ) => {
       cancelFade();
-      const start = performance.now();
-      audio.volume = from;
+      const startTime = performance.now();
+      try {
+        audio.volume = from;
+      } catch {
+        // Ignore read-only volume (e.g. iOS Safari)
+      }
 
       const step = (now: number) => {
-        const elapsed = now - start;
+        const elapsed = now - startTime;
         const progress = Math.min(1, elapsed / durationMs);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        audio.volume = Math.max(0, Math.min(1, from + (to - from) * eased));
+        const eased = (1 - Math.cos(Math.PI * progress)) / 2;
+        try {
+          audio.volume = Math.max(0, Math.min(1, from + (to - from) * eased));
+        } catch {
+          // Ignore read-only volume
+        }
 
         if (progress < 1) {
           fadeFrameRef.current = window.requestAnimationFrame(step);
@@ -74,94 +84,166 @@ export function AmbientAudioProvider({ children }: { children: ReactNode }) {
     [cancelFade]
   );
 
-  const startPlayback = useCallback(() => {
+  const start = useCallback(async (): Promise<boolean> => {
     const audio = audioRef.current;
-    if (!audio || !enabledRef.current) return Promise.resolve(false);
+    if (!audio || document.hidden || !wanted.current) return false;
 
-    cancelFade();
-    if (audio.paused) {
-      audio.volume = 0;
+    if (!audio.paused) {
+      rampVolume(audio, audio.volume, TARGET_VOLUME, FADE_IN_MS);
+      return true;
     }
 
-    const startVol = audio.volume;
-    return audio
-      .play()
-      .then(() => {
-        if (!enabledRef.current) {
-          audio.pause();
-          return false;
-        }
-        rampVolume(audio, startVol, TARGET_VOLUME, FADE_IN_MS);
-        return true;
-      })
-      .catch(() => false);
+    if (pending.current) return false;
+    cancelFade();
+    pending.current = true;
+    try {
+      audio.volume = 0;
+    } catch {
+      // Ignore read-only volume (e.g. iOS Safari)
+    }
+
+    try {
+      await audio.play();
+      if (!wanted.current || document.hidden) {
+        audio.pause();
+        return false;
+      }
+      rampVolume(audio, audio.volume, TARGET_VOLUME, FADE_IN_MS);
+      return true;
+    } catch {
+      // Autoplay was blocked; keep wanted.current true so first interaction can unlock it.
+      return false;
+    } finally {
+      pending.current = false;
+    }
   }, [cancelFade, rampVolume]);
 
   useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
     let active = true;
+    try {
+      if (localStorage.getItem(STORAGE_KEY) === "off") {
+        wanted.current = false;
+      } else {
+        wanted.current = true;
+      }
+    } catch {
+      wanted.current = true;
+    }
 
     const attachUnlockListeners = () => {
-      if (!active || !enabledRef.current || cleanupUnlockRef.current) return;
+      if (!active || !wanted.current || cleanupUnlockRef.current) return;
 
       const handleUnlock = (event: Event) => {
         if (event.target instanceof Element && event.target.closest(".sound-toggle")) {
           return;
         }
-        removeUnlockListeners();
-        if (enabledRef.current) {
-          void startPlayback();
+        if (!wanted.current) {
+          removeUnlockListeners();
+          return;
         }
+        void start().then((started) => {
+          if (started) {
+            removeUnlockListeners();
+          }
+        });
       };
 
-      window.addEventListener("pointerdown", handleUnlock, { capture: true });
-      window.addEventListener("keydown", handleUnlock, { capture: true });
+      const opts: AddEventListenerOptions = { capture: true, passive: true };
+      window.addEventListener("click", handleUnlock, opts);
+      window.addEventListener("touchend", handleUnlock, opts);
+      window.addEventListener("keydown", handleUnlock, opts);
       cleanupUnlockRef.current = () => {
-        window.removeEventListener("pointerdown", handleUnlock, { capture: true });
-        window.removeEventListener("keydown", handleUnlock, { capture: true });
+        window.removeEventListener("click", handleUnlock, opts);
+        window.removeEventListener("touchend", handleUnlock, opts);
+        window.removeEventListener("keydown", handleUnlock, opts);
       };
     };
 
-    void startPlayback().then((started) => {
-      if (!started && active && enabledRef.current) {
-        attachUnlockListeners();
+    const handleVisibility = () => {
+      if (document.hidden) {
+        cancelFade();
+        audio.pause();
+      } else if (wanted.current) {
+        void start().then((started) => {
+          if (started) {
+            removeUnlockListeners();
+          } else {
+            attachUnlockListeners();
+          }
+        });
       }
-    });
+    };
 
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === STORAGE_KEY && event.newValue === "off") {
+        wanted.current = false;
+        removeUnlockListeners();
+        cancelFade();
+        audio.pause();
+      }
+    };
+
+    if (wanted.current) {
+      void start().then((started) => {
+        if (!started && active && wanted.current) {
+          attachUnlockListeners();
+        }
+      });
+    }
+
+    document.addEventListener("visibilitychange", handleVisibility);
+    window.addEventListener("storage", handleStorage);
     return () => {
       active = false;
       removeUnlockListeners();
+      document.removeEventListener("visibilitychange", handleVisibility);
+      window.removeEventListener("storage", handleStorage);
       cancelFade();
     };
-  }, [cancelFade, removeUnlockListeners, startPlayback]);
+  }, [cancelFade, removeUnlockListeners, start]);
 
   const toggle = useCallback(() => {
     const audio = audioRef.current;
     if (!audio) return;
 
-    removeUnlockListeners();
+    const nextWanted = !playing;
+    wanted.current = nextWanted;
+    try {
+      localStorage.setItem(STORAGE_KEY, nextWanted ? "on" : "off");
+    } catch {
+      // Ignore storage restrictions
+    }
 
-    if (enabledRef.current) {
-      enabledRef.current = false;
-      setEnabled(false);
-      rampVolume(audio, audio.volume, 0, FADE_OUT_MS, () => {
-        audio.pause();
+    if (nextWanted) {
+      void start().then((started) => {
+        if (started) {
+          removeUnlockListeners();
+        }
       });
       return;
     }
 
-    enabledRef.current = true;
-    setEnabled(true);
-    void startPlayback();
-  }, [rampVolume, removeUnlockListeners, startPlayback]);
+    removeUnlockListeners();
+    setPlaying(false);
+    rampVolume(audio, audio.volume, 0, FADE_OUT_MS, () => {
+      audio.pause();
+    });
+  }, [playing, rampVolume, removeUnlockListeners, start]);
 
   return (
-    <AmbientAudioContext.Provider value={{ playing: enabled, toggle }}>
+    <AmbientAudioContext.Provider value={{ playing, toggle }}>
       {children}
       <audio
         ref={audioRef}
         src="/audio/homdee-ambient.mp3"
         loop
         preload="auto"
+        onPlaying={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onError={() => setPlaying(false)}
         aria-hidden="true"
       />
     </AmbientAudioContext.Provider>

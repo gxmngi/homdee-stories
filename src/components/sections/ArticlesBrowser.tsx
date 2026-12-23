@@ -1,7 +1,8 @@
 "use client";
 
 import { SaveStory, useSaved } from "@/components/ui/SaveStory";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
+import { StoryTitle } from "@/components/ui/ThaiText";
 import Link from "@/components/ui/NavigationLink";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, Search } from "lucide-react";
@@ -18,7 +19,7 @@ import {
 } from "@/lib/article-types";
 
 interface ArticlesBrowserProps {
-  articles: ArticleSummary[];
+  articles: (ArticleSummary & { passages?: { anchor?: string; text: string }[] })[];
 }
 
 function updateArchive(filters: { pillar?: ArticlePillar | "all"; q?: string }) {
@@ -30,6 +31,42 @@ function updateArchive(filters: { pillar?: ArticlePillar | "all"; q?: string }) 
   if (url.href === window.location.href) return;
   if (filters.pillar) window.history.pushState(null, "", url);
   else window.history.replaceState(null, "", url);
+}
+
+const relatedTerms: Record<string, string[]> = {
+  citrus: ["ซิตรัส"],
+  ส้ม: ["ซิตรัส"],
+  ซิตรัส: ["ผิวส้ม"],
+  แมว: ["สัตว์เลี้ยง"],
+  หมา: ["สัตว์เลี้ยง"],
+  ลาเวนเดอร์: ["ดอกไม้"],
+  มินต์: ["สะระแหน่"],
+  กลิ่นไม้: ["เนื้อไม้"],
+  jasmine: ["มะลิ"],
+  mint: ["สะระแหน่"],
+};
+
+function searchExcerpt(text: string, term: string) {
+  const at = text.toLowerCase().indexOf(term);
+  const after = at + term.length;
+  if (typeof Intl.Segmenter !== "function") return text;
+  const words = new Intl.Segmenter("th", { granularity: "word" }).segment(text);
+  const start = words.containing(Math.max(0, at - 38))?.index ?? 0;
+  const end = words.containing(after + 84)?.index ?? text.length;
+  // Keep tone marks and vowels with their base even for a partial query.
+  const clusters = new Intl.Segmenter("th").segment(text);
+  const first = clusters.containing(at)?.index ?? at;
+  const last = clusters.containing(after - 1);
+  const limit = last ? last.index + last.segment.length : after;
+  return (
+    <>
+      {start > 0 && "…"}
+      {text.slice(start, first).trimStart()}
+      <mark>{text.slice(first, limit)}</mark>
+      {text.slice(limit, end).trimEnd()}
+      {end < text.length && "…"}
+    </>
+  );
 }
 
 export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
@@ -53,6 +90,11 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
   const savedSlugs = new Set(saved.split(","));
   const shelf = onlySaved ? articles.filter((article) => savedSlugs.has(article.slug)) : articles;
   const trimmed = query.trim().toLowerCase();
+  const details = new Map<string, { href: string; excerpt: ReactNode }>();
+  const terms = [
+    trimmed,
+    ...(Object.hasOwn(relatedTerms, trimmed) ? (relatedTerms[trimmed] ?? []) : []),
+  ];
   const matches = shelf.filter((article) => {
     if (!trimmed) return true;
     const searchable = [
@@ -64,7 +106,20 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
     ]
       .join(" ")
       .toLowerCase();
-    return searchable.includes(trimmed);
+    for (const term of terms) {
+      const passage =
+        article.passages?.find((p) => p.anchor && p.text.toLowerCase().includes(term)) ??
+        article.passages?.find((p) => p.text.toLowerCase().includes(term));
+      if (passage) {
+        details.set(article.slug, {
+          href: "/articles/" + article.slug + (passage.anchor ? "#" + passage.anchor : ""),
+          excerpt: searchExcerpt(passage.text, term),
+        });
+        return true;
+      }
+      if (searchable.includes(term)) return true;
+    }
+    return false;
   });
   const filteredArticles =
     selectedPillar === "all"
@@ -148,6 +203,7 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
       </p>
       <motion.div
         key={selectedPillar}
+        className="archive-results"
         initial={prefersReducedMotion ? false : { opacity: 0.65, y: 4 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: prefersReducedMotion ? 0 : 0.16, ease: CALM_EASE }}
@@ -170,6 +226,13 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
             >
               ล้างตัวกรอง
             </button>
+            {trimmed && !onlySaved && (
+              <p>
+                <Link className="editorial-link" href="/articles/understanding-natural-scent-notes">
+                  เริ่มจาก 4 โทนกลิ่นธรรมชาติ →
+                </Link>
+              </p>
+            )}
           </div>
         ) : (
           <div className="grid gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
@@ -186,8 +249,9 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
                 className="group flex flex-col story-card story-preview"
               >
                 <Link
-                  href={`/articles/${article.slug}`}
-                  aria-label={article.title}
+                  href={details.get(article.slug)?.href ?? `/articles/${article.slug}`}
+                  aria-hidden="true"
+                  tabIndex={-1}
                   className="block"
                 >
                   <EditorialImage
@@ -205,13 +269,16 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
                 <div className="mt-5 flex flex-1 flex-col justify-between space-y-5">
                   <div className="space-y-2.5">
                     <h2 className="font-serif text-[1.3125rem] font-normal leading-[1.42]">
-                      <Link href={`/articles/${article.slug}`} className="story-title">
-                        {article.title}
+                      <Link
+                        href={details.get(article.slug)?.href ?? `/articles/${article.slug}`}
+                        className="story-title"
+                      >
+                        <StoryTitle text={article.title} />
                       </Link>
                     </h2>
 
                     <p className="text-[length:var(--font-size-base)] font-normal leading-[1.82] text-[color:var(--color-text-secondary)]">
-                      {article.excerpt}
+                      {details.get(article.slug)?.excerpt ?? article.excerpt}
                     </p>
                   </div>
 
@@ -221,7 +288,7 @@ export function ArticlesBrowser({ articles }: ArticlesBrowserProps) {
                     </span>
                   </div>
                 </div>
-                <SaveStory slug={article.slug} />
+                <SaveStory slug={article.slug} title={article.title} />
               </motion.article>
             ))}
           </div>

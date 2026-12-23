@@ -1,6 +1,7 @@
 "use client";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
+import { PassportShare } from "./PassportShare";
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
 import Link from "@/components/ui/NavigationLink";
@@ -201,6 +202,7 @@ export function ScentQuizFlow() {
               ขอคู่มือเพิ่มเติมทาง LINE
             </LineOaLink>
 
+            <PassportShare key={completedTone} tone={completedTone} />
             <button
               type="button"
               disabled={copyStatus === "copying"}

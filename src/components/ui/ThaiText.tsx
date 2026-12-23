@@ -1,3 +1,16 @@
+/** Keep the two oil names together when there is room for each phrase. */
+export function StoryTitle({ text }: { text: string }) {
+  return text.split(/((?:Essential|Fragrance) Oil)/g).map((part, index) =>
+    index % 2 ? (
+      <span key={index} lang="en" className="inline-block max-w-full wrap-anywhere">
+        {part}
+      </span>
+    ) : (
+      part
+    )
+  );
+}
+
 /**
  * Keeps each short Thai phrase on one line so a heading breaks between phrases,
  * not inside a word. Long phrases stay free to wrap.

@@ -21,7 +21,7 @@ function snapshot() {
 export function useSaved() {
   return useSyncExternalStore(subscribe, snapshot, () => "");
 }
-export function SaveStory({ slug }: { slug: string }) {
+export function SaveStory({ slug, title }: { slug: string; title: string }) {
   const active = useSaved().split(",").includes(slug);
   function toggle() {
     const saved = new Set(snapshot().split(",").filter(Boolean));
@@ -40,6 +40,7 @@ export function SaveStory({ slug }: { slug: string }) {
     <button className="btn save-story" onClick={toggle} aria-pressed={active}>
       <Bookmark size={17} fill={active ? "currentColor" : "none"} />
       {active ? "บันทึกแล้ว" : "เก็บไว้อ่าน"}
+      <span className="sr-only"> เรื่อง {title}</span>
     </button>
   );
 }

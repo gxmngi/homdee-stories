@@ -214,8 +214,8 @@ export const SCENT_PROFILES: Record<ScentToneId, ScentProfile> = {
     exampleNotes: ["ลาเวนเดอร์", "คาโมมายล์โรมัน", "เจอเรเนียม", "กระดังงาอ่อนๆ"],
     safetyTip:
       "กลิ่นดอกไม้มักมีความเข้มข้นสูง ควรเริ่มจากปริมาณน้อยที่สุดเสมอ และสอบถามสมาชิกในบ้านโดยเฉพาะผู้สูงอายุหรือผู้ที่ไวต่อกลิ่นดอกไม้ก่อนใช้ในพื้นที่ส่วนรวม",
-    recommendedArticleSlug: "shared-home-scent-etiquette",
-    recommendedArticleTitle: "กลิ่นกับบ้านที่อยู่ร่วมกันหลายวัย — วิธีจัดบรรยากาศให้ทุกคนสบายจมูก",
+    recommendedArticleSlug: "understanding-natural-scent-notes#floral",
+    recommendedArticleTitle: "กลิ่นดอกไม้ในบ้าน เริ่มจากมะลิ",
     contentId: "QUIZ-FLORAL",
   },
   woody: {
@@ -248,8 +248,8 @@ export const SCENT_PROFILES: Record<ScentToneId, ScentProfile> = {
     exampleNotes: ["โรสแมรี", "สเปียร์มินต์", "ยูคาลิปตัสอ่อนๆ", "ใบโหระพา / สมุนไพรใบเขียว"],
     safetyTip:
       "สมุนไพรบางชนิดที่มีความเย็นสดชื่น (เช่น กลุ่มมินต์หรือยูคาลิปตัส) ควรระมัดระวังเป็นพิเศษในบ้านที่มีเด็กเล็กและสัตว์เลี้ยง ควรอ่านข้อควรระวังก่อนใช้งานเสมอ",
-    recommendedArticleSlug: "safety-basics-children-and-pets",
-    recommendedArticleTitle: "5 ข้อควรรู้ก่อนใช้น้ำมันหอมระเหยในบ้านที่มีเด็กเล็กและสัตว์เลี้ยง",
+    recommendedArticleSlug: "understanding-natural-scent-notes#herbal",
+    recommendedArticleTitle: "กลิ่นสมุนไพรจากใบสะระแหน่",
     contentId: "QUIZ-HERBAL",
   },
 };

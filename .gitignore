@@ -42,7 +42,27 @@ yarn-error.log*
 next-env.d.ts
 
 # local agent tools & scratch directories
-/.agents/
+/.agents/*
+!/.agents/skills/
+/.agents/skills/*
+!/.agents/skills/homdee-creative-director/
+/.agents/skills/homdee-creative-director/*
+!/.agents/skills/homdee-creative-director/SKILL.md
+!/.agents/skills/homdee-reference-analysis/
+/.agents/skills/homdee-reference-analysis/*
+!/.agents/skills/homdee-reference-analysis/SKILL.md
+!/.agents/skills/homdee-product-judgment/
+/.agents/skills/homdee-product-judgment/*
+!/.agents/skills/homdee-product-judgment/SKILL.md
+!/.agents/skills/homdee-design-critique/
+/.agents/skills/homdee-design-critique/*
+!/.agents/skills/homdee-design-critique/SKILL.md
+!/.agents/skills/homdee-brand-consistency/
+/.agents/skills/homdee-brand-consistency/*
+!/.agents/skills/homdee-brand-consistency/SKILL.md
+!/.agents/skills/homdee-outcome-review/
+/.agents/skills/homdee-outcome-review/*
+!/.agents/skills/homdee-outcome-review/SKILL.md
 /.superdesign/
 /evidence/
 /output/

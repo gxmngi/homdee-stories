@@ -1,3 +1,4 @@
+import { StoryTitle } from "@/components/ui/ThaiText";
 import { collections } from "@/lib/featured-stories";
 import { BotanicalIndex } from "@/components/sections/BotanicalIndex";
 import Image from "next/image";
@@ -47,21 +48,24 @@ export default function HomePage() {
                     sizes="(max-width:700px) 100vw,60vw"
                   />
                 </div>
-                <h3 className="story-title">{title}</h3>
+                <h3 className="story-title">
+                  <StoryTitle text={title} />
+                </h3>
                 <p>{excerpt}</p>
               </Link>
             ))}
           </div>
         </section>
         <section className="community-gallery" aria-labelledby="community-heading">
-          <h2 id="community-heading">บรรยากาศเวิร์กช็อป</h2>
+          <h2 id="community-heading">เวิร์กช็อปของหอมดี</h2>
+          <p className="mb-5 text-[color:var(--sea)]">ภาพจำลองแสดงแนวคิดกิจกรรมเรียนรู้กลิ่นจากพืช</p>
           <div className="community-mosaic">
             <div className="community-lead">
               <Image
                 src="/story/community-table.webp"
                 alt="ผู้เข้าร่วมกิจกรรมนั่งล้อมโต๊ะไม้ในแสงแดดอ่อน ทดลองดมกลิ่นจากเปลือกส้ม สมุนไพรสด และกระดาษทดลองกลิ่นร่วมกันอย่างเป็นกันเอง"
                 fill
-                sizes="(max-width: 700px) 100vw, 92vw"
+                unoptimized
                 className="editorial-film"
               />
             </div>
@@ -71,7 +75,7 @@ export default function HomePage() {
                   src="/story/community-moments.webp"
                   alt="ผู้เข้าร่วมสองคนยิ้มและพูดคุยกันขณะทดลองดมกลิ่นสมุนไพรสดและจดบันทึกลงสมุดบนโต๊ะไม้"
                   fill
-                  sizes="(max-width: 700px) 100vw, 56vw"
+                  unoptimized
                   className="editorial-film"
                 />
               </div>
@@ -80,7 +84,7 @@ export default function HomePage() {
                   src="/story/community-hands.webp"
                   alt="มือของผู้เข้าร่วมกำลังปอกผิวส้มสดและจัดเตรียมวัตถุดิบพฤกษศาสตร์บนชามเซรามิกและผ้าลินินในแสงบ่าย"
                   fill
-                  sizes="(max-width: 700px) 100vw, 38vw"
+                  unoptimized
                   className="editorial-film"
                 />
               </div>
