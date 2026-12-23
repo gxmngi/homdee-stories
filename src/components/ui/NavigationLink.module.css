@@ -16,6 +16,11 @@
 .veil > span {
   --mark-size: clamp(4rem, 20vw, 5rem);
 }
+@media (min-width: 64rem) {
+  .veil > span {
+    --mark-size: clamp(6.5rem, 7vw, 7rem);
+  }
+}
 .veil[data-visible="false"] [data-loading] {
   background: var(--ink);
 }
