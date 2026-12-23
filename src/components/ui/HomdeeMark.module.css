@@ -18,14 +18,19 @@
 }
 
 .mark[data-loading] {
-  background: var(--sky);
+  background: #b4c6cc;
 }
 .mark[data-loading]::before {
   content: "";
   position: absolute;
   inset: -40% 0;
-  background: linear-gradient(165deg, transparent 4%, var(--sea) 17%, var(--ink) 30%);
-  animation: draw-ink 1.85s cubic-bezier(0.42, 0, 0.32, 1) infinite;
+  background: radial-gradient(
+    ellipse 105% 53% at 32% 88%,
+    var(--ink) 68%,
+    var(--sea) 84%,
+    transparent 100%
+  );
+  animation: draw-ink 1.85s cubic-bezier(0.38, 0.03, 0.24, 1) infinite;
 }
 @keyframes draw-ink {
   0% {
@@ -48,14 +53,6 @@
   }
   .mark[data-loading]::before {
     display: none;
-  }
-  .preview .mark[data-loading] {
-    background: var(--sky);
-  }
-  .preview .mark[data-loading]::before {
-    display: block;
-    animation-name: draw-ink !important;
-    animation-iteration-count: 2;
   }
 }
 @media (forced-colors: active) {

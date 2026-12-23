@@ -1,8 +1,8 @@
-import { HomdeeLoading } from "@/components/ui/HomdeeMark";
+import { NavigationIndicator } from "@/components/ui/NavigationLink";
 export default function ArticleLoading() {
   return (
     <div className="story-loading">
-      <HomdeeLoading label="กำลังเปิดเรื่องเล่า…" />
+      <NavigationIndicator />
     </div>
   );
 }

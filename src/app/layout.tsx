@@ -4,6 +4,7 @@ import "@/styles/globals.css";
 import { fontVariablesClass } from "@/lib/fonts";
 import { SITE_CONFIG, buildOrganizationJsonLd, buildWebsiteJsonLd } from "@/lib/seo";
 import { Providers } from "@/components/layout/Providers";
+import { NavigationFeedback } from "@/components/ui/NavigationLink";
 import { JournalHeader } from "@/components/layout/JournalHeader";
 import "@/styles/journal.css";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -43,13 +44,15 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
         <Providers>
-          <div className="journal-frame">
-            <JournalHeader />
-            <main id="main-content" tabIndex={-1}>
-              {children}
-            </main>
-            <SiteFooter />
-          </div>
+          <NavigationFeedback>
+            <div className="journal-frame">
+              <JournalHeader />
+              <main id="main-content" tabIndex={-1}>
+                {children}
+              </main>
+              <SiteFooter />
+            </div>
+          </NavigationFeedback>
         </Providers>
       </body>
     </html>

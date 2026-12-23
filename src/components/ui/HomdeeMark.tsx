@@ -11,7 +11,7 @@ export function HomdeeLoading({ label, preview = false }: { label: string; previ
       className={preview ? `${styles.loading} ${styles.preview}` : styles.loading}
     >
       <HomdeeMark loading />
-      <span>{label}</span>
+      <span className="sr-only">{label}</span>
     </span>
   );
 }

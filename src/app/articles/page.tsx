@@ -1,4 +1,4 @@
-import { HomdeeLoading } from "@/components/ui/HomdeeMark";
+import { NavigationIndicator } from "@/components/ui/NavigationLink";
 import { Suspense } from "react";
 import { Container } from "@/components/ui/Container";
 import { ArticlesBrowser } from "@/components/sections/ArticlesBrowser";
@@ -39,7 +39,7 @@ export default function ArticlesPage() {
       <Suspense
         fallback={
           <div className="story-loading">
-            <HomdeeLoading label="กำลังเปิดคลังเรื่องเล่า…" />
+            <NavigationIndicator />
           </div>
         }
       >

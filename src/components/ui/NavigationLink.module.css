@@ -1,30 +1,47 @@
-.notice {
+.veil {
   position: fixed;
+  inset: 0;
   z-index: 60;
-  inset-inline-start: 50%;
-  inset-block-end: calc(1.5rem + env(safe-area-inset-bottom));
-  padding: 0.85rem 1.4rem;
-  border-radius: var(--radius-photo);
-  background: var(--cream);
-  box-shadow: 0 4px 24px #192d391a;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--cream) 89%, transparent);
+  backdrop-filter: blur(5px);
+  opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  translate: -50% 0;
-  animation: reveal var(--feedback) var(--ease) 180ms backwards;
+  transition:
+    opacity 320ms ease-out,
+    visibility 0s 320ms;
 }
-.notice > span {
-  --mark-size: 3.25rem;
-  gap: 0.2rem;
+.veil > span {
+  --mark-size: clamp(4rem, 20vw, 5rem);
 }
-@keyframes reveal {
+.veil[data-visible="false"] [data-loading] {
+  background: var(--ink);
+}
+.veil[data-visible="false"] [data-loading]::before {
+  animation: none;
+  display: none;
+}
+.veil[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity var(--feedback) ease-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .veil[data-visible="true"] > span {
+    animation: arrive 550ms var(--ease) both;
+  }
+}
+@keyframes arrive {
   from {
-    opacity: 0;
+    opacity: 0.2;
+    transform: translateY(4px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .notice {
-    animation-duration: 0s;
+  .veil {
+    transition: none;
   }
-}
-body:has(:global(.story-loading)) .notice {
-  display: none;
 }
